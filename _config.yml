@@ -16,15 +16,14 @@ github:
   username: midopa-dept
 
 twitter:
-  username: # X 계정을 정하면 채움
+  username: # X 계정을 만들면 채움
 
 social:
-  name: Junha Kang
-  email: # 비워 둠(주소 수집·스팸 방지)
+  name: midopa-dept # 전역 뒤 실명으로 바꿀 자리
+  email: # 비워 둠
   fediverse_handle:
   links:
     - https://github.com/midopa-dept
-    - https://orcid.org/0009-0006-9062-8353
 
 webmaster_verifications:
   google:
