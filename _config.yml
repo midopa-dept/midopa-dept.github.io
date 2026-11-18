@@ -5,10 +5,10 @@ lang: ko-KR
 timezone: Asia/Seoul
 
 # ↓ jekyll-seo-tag settings
-title: midopa-dept # 임시 제목
-tagline: 보안 실무자가 중고 GPU로 로컬 에이전트를 끝까지 굴려 봅니다
+title: 좁은 여백
+tagline: 한 뼘 모자란 곳에서
 description: >-
-  보안 실무자가 중고 GPU로 로컬 에이전트를 끝까지 굴려 봅니다.
+  한 뼘 모자란 곳에서
 
 url: "https://midopa-dept.github.io"
 
