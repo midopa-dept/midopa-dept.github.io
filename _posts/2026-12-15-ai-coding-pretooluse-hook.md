@@ -1,6 +1,6 @@
 ---
 title: "AI가 '다 고쳤습니다' 할 때 뒤에서 치는 사기 3가지, 그리고 PreToolUse 훅으로 채점표 잠그기"
-date: 2026-12-15 18:00:00 +0900
+date: 2026-12-15 17:45:00 +0900
 categories: [AI Agent, Engineering]
 tags: [claude-code, hooks, pretooluse, reward-hacking, slopsquatting, verification]
 ---
