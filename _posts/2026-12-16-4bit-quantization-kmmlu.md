@@ -1,9 +1,38 @@
 ---
 title: "같은 '4비트 양자화'인데 왜 결과가 갈릴까: Qwen3.5-4B 11개 판을 KMMLU 1,026문항으로 잰 기록"
+description: "Qwen3.5-4B 11개 판을 KMMLU 1,026문항으로 잰 결과, 혼합판을 뺀 4비트 판의 BF16 대비 격차는 +0.0146에서 +0.0507까지 갈렸고, 같은 BF16도 두 엔진 경로에서 25문항의 답이 달랐다."
 date: 2026-12-16 23:00:00 +0900
 categories: [LLM, Quantization]
 tags: [quantization, mlx, llama-cpp, gguf, mxfp4, imatrix, kmmlu, qwen3-5, local-llm, tokenizer]
 ---
+
+<details markdown="1">
+<summary><strong>English Summary</strong> (key results &amp; reproduction scope)</summary>
+
+**Topic.** Eleven variants of `Qwen3.5-4B` (8 MLX, 3 llama.cpp GGUF) on 1,026 KMMLU items (27 subjects × 38; subjects pre-selected by a separate BF16 pilot), Apple Silicon (Metal), greedy decoding, max 8 tokens, thinking off. Each variant ran twice; extracted answers differed on **0/1,026** items for all 11 variants. Gap = accuracy(same-engine BF16) − accuracy(variant); 95% CI from a subject-level paired bootstrap (10,000 resamples, seed 20261216). Pre-specified threshold 0.03 for MLX `a4g64` and llama.cpp `Q4_K_M (imatrix)`.
+
+| Variant | Correct /1,026 | Gap vs same-engine BF16 | 95% CI |
+|---|---:|---:|---|
+| MLX `bf16` | 524 | — | — |
+| MLX `a8g64` | 524 | 0.0000 | [−0.0088, 0.0078] |
+| MLX `a5g64` | 521 | +0.0029 | [−0.0146, 0.0195] |
+| MLX `a4gdn8` (Gated DeltaNet projections 8-bit) | 512 | +0.0117 | [−0.0088, 0.0341] |
+| MLX `a4g64` | 509 | +0.0146 | [−0.0127, 0.0419] |
+| MLX `a6g64` | 509 | +0.0146 | [−0.0019, 0.0312] |
+| MLX `a4g32` | 482 | +0.0409 | [0.0205, 0.0614] |
+| MLX `mxfp4` | 472 | +0.0507 | [0.0195, 0.0819] |
+| llama.cpp `L-BF16` | 524 | — | — |
+| llama.cpp `L-Q8_0` | 525 | −0.0010 | [−0.0088, 0.0068] |
+| llama.cpp `L-Q4_K_M (imatrix)` | 495 | +0.0283 | [0.0088, 0.0478] |
+
+- **8-bit:** no observed loss on either engine (both CIs include 0).
+- **4-bit spread:** excluding the mixed `a4gdn8`, observed gaps range from +0.0146 to +0.0507 (52/15 ≈ 3.47×). Individual CI lower bounds above 0: `a4g32`, `mxfp4`, `Q4_K_M (imatrix)`. Neither pre-specified target is resolved against the 0.03 threshold.
+- **Group size 32 vs 64:** `a4g32` answered 27 fewer items correctly than `a4g64`; the difference between the two was not tested directly.
+- **Same mean, different churn:** `a6g64` and `a4g64` both scored 509, but flipped correctness vs BF16 on 71 vs 161 items.
+- **Engine/path:** MLX `bf16` and llama.cpp `L-BF16` (same original weights, same token IDs) disagreed on 25/1,026 items with identical totals (524). This llama.cpp build (b12110) and the HF tokenizer produced different token sequences for 3/1,026 prompts, so token IDs were sent directly.
+- **Limits:** one model, one task format; imatrix effect not isolated; MLX runs used a development build based on mlx-lm 0.32.3. No pairwise CIs were computed between quantized variants. The two BF16 paths were compared directly. No multiple-comparison correction was applied.
+
+</details>
 
 로컬 LLM 이야기를 하다 보면 "4비트로 돌린다"는 말을 아주 자주 듣는다. 모델 저장소에도 `-4bit`, `Q4_K_M`, `MXFP4` 같은 꼬리표가 붙은 파일이 줄줄이 있다. 다들 같은 말로 부르지만 안을 열어 보면 같은 물건이 아니다.
 
@@ -322,3 +351,7 @@ MXFP4는 하드웨어 업체들이 같이 만든 규격이라, 차세대 4비트
 - 상류 프로젝트 참고(이번 측정은 mlx-lm 계열 0.32.3 기반 개발 빌드로 했다): Apple, MLX와 MLX LM — [github.com/ml-explore/mlx](https://github.com/ml-explore/mlx), [github.com/ml-explore/mlx-lm](https://github.com/ml-explore/mlx-lm), [`mlx.core.quantize` 문서](https://ml-explore.github.io/mlx/build/html/python/_autosummary/mlx.core.quantize.html)
 - ggml-org, llama.cpp (양자화 형식·`llama-quantize`·`imatrix`): [github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)
 - unsloth, [`Qwen3.5-4B-GGUF` (Hugging Face)](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF)
+
+---
+
+측정 재현 대조, 반례 제보, 공동 실험 논의는 [GitHub Discussions](https://github.com/midopa-dept/midopa-dept.github.io/discussions)에 열려 있다.

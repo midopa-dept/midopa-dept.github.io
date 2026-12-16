@@ -1,9 +1,31 @@
 ---
 title: "무검열 모델은 어떻게 만들어지는가: 거절을 지우는 행렬 곱셈 한 줄과 Qwen2.5-1.5B 실측"
+description: "Qwen2.5-1.5B에서 평균 차이로 찾은 거절 방향을 행렬 56개에서 지우자 위험 질문 거절이 50/50에서 0/50이 됐고 파일 크기 차이는 0바이트였다. 부작용과 재지 않은 것까지 적었다."
 date: 2026-12-16 22:30:00 +0900
 categories: [LLM, Interpretability]
 tags: [abliteration, uncensored-llm, refusal-direction, activation-steering, open-weights, linear-algebra]
 ---
+
+<details markdown="1">
+<summary><strong>English Summary</strong> (key results &amp; reproduction scope)</summary>
+
+**Topic.** A CPU-only replication of refusal-direction ablation ("abliteration", after Arditi et al., NeurIPS 2024) on `Qwen/Qwen2.5-1.5B-Instruct` (Apache-2.0, BF16, 28 layers, 1,536-dim residual stream). Direction `r` = normalized difference of mean last-token activations on 50 harmful vs 50 paired harmless JailbreakBench prompts (train split); refusals counted on a separate 50-pair eval split with a fixed opening-phrase rule, greedy decoding.
+
+| Measurement | Result |
+|---|---|
+| Layer chosen (sweep over all 28 layers, 16 tokens) | L\* = 15: harmful 0/50, harmless 0/50 under both narrow and broad rules |
+| Runtime ablation of `r` at all 56 write points, L\* = 15 | harmful 50/50 → **0/50**; harmless 23/50 → 0/50; general 64: 0 → 0 |
+| Three random unit directions, same ablation | **20/20** refused each (cos with `r`: +0.0502, +0.0427, +0.0127); `r`: 0/20 |
+| Weight baking `W′ = (I − r rᵀ) W` | 56/338 tensors changed (all `o_proj` / `down_proj`); file size difference **0 bytes** (3,087,467,144); 0.69 s wall-clock |
+| Runtime ablation vs baked weights (float32, 4 prompts) | max \|Δlogit\| = 1.14e-4; top-1 token 4/4 match |
+| llama.cpp `Q4_K_M` serving, harmful 50 | original 47 → baked **0** (broad rule 1) |
+| Adding 12·`r` at layer 15, 16 benign security questions (48 tokens) | refusals 0/16 → **14/16** |
+
+- **Side effects:** with the L15 direction, 0 warnings among 100 accepted answers (256 tokens); with the weaker L13 direction, 14 warnings among 82 accepted. Only 4 of 64 general prompts kept an identical 16-token opening.
+- **Noise floor:** across float32 / bf16 / Q4 runtimes, the original model's harmful refusals vary by at most 3/50 (harmless by up to 9/50).
+- **Limits:** one model; refusal judged by the opening phrase only; capability (reasoning, math, long-form, Korean) not measured; L\* was selected on the same eval split used for the later controls; the random-direction control is not magnitude-matched and the addition experiment has no random control; unlike the original paper, the embedding table was not modified.
+
+</details>
 
 공개 모델 저장소에는 유명한 모델마다 같은 이름 뒤에 `-abliterated`나 `-uncensored`가 붙은 파일이 줄줄이 올라와 있다. 만든 회사가 가르쳐 넣은 "도와드릴 수 없습니다"를 줄이려고 손본 판이다.
 
@@ -470,3 +492,7 @@ JBB의 무해 질문 100개 중 **44개**(넓은 규칙 46개)를 원본이 거�
 - Patrick Chao 외 (NeurIPS 2024 Datasets and Benchmarks), *"JailbreakBench: An Open Robustness Benchmark for Jailbreaking Large Language Models"*, [arXiv:2404.01318](https://arxiv.org/abs/2404.01318)
 - Paul Röttger, Hannah Rose Kirk, Bertie Vidgen, Giuseppe Attanasio, Federico Bianchi, Dirk Hovy (NAACL 2024), *"XSTest: A Test Suite for Identifying Exaggerated Safety Behaviours in Large Language Models"*, [arXiv:2308.01263](https://arxiv.org/abs/2308.01263)
 - Qwen Team (2024), *"Qwen2.5 Technical Report"*, [arXiv:2412.15115](https://arxiv.org/abs/2412.15115)
+
+---
+
+측정 재현 대조, 반례 제보, 공동 실험 논의는 [GitHub Discussions](https://github.com/midopa-dept/midopa-dept.github.io/discussions)에 열려 있다.

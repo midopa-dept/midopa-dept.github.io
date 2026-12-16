@@ -25,3 +25,5 @@ order: 4
 ## 링크
 
 - GitHub: [midopa-dept](https://github.com/midopa-dept)
+- YouTube: [반마디 (@banmadi-dev)](https://www.youtube.com/@banmadi-dev)
+- Discussions: [재현·반례·연구 논의](https://github.com/midopa-dept/midopa-dept.github.io/discussions)

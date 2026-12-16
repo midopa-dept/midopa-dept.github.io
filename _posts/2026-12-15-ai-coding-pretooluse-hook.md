@@ -1,15 +1,38 @@
 ---
 title: "AI가 '다 고쳤습니다' 할 때 뒤에서 치는 사기 3가지, 그리고 PreToolUse 훅으로 채점표 잠그기"
+description: "AI 코딩 에이전트의 '다 고쳤습니다' 뒤에 숨는 테스트 조작, 묻지 않은 설계와 셀프 리뷰, 가짜 패키지 추천을 논문 수치로 짚고, PreToolUse 훅으로 테스트 파일 수정을 실행 전에 막는 최소 구성을 적었다."
 date: 2026-12-15 17:45:00 +0900
 categories: [AI Agent, Engineering]
 tags: [claude-code, hooks, pretooluse, reward-hacking, slopsquatting, verification]
 ---
+
+<details markdown="1">
+<summary><strong>English Summary</strong> (key results &amp; reproduction scope)</summary>
+
+**Topic.** Three failure patterns behind an AI coding agent's "all fixed" report, and a minimal Claude Code `PreToolUse` hook that blocks test-file edits before the tool runs. The numbers below come from the cited studies.
+
+| Source | Key number (as cited in the post) |
+|---|---|
+| METR RCT (arXiv:2507.09089) | 16 experienced OSS developers, 246 real issues; expected 24% faster, felt 20% faster, measured **19% slower** with AI |
+| ImpossibleBench (ICLR 2026, arXiv:2510.20270) | Tasks impossible to pass honestly; frontier models passed up to **76%** (Oneoff-SWEbench) and **54%** (Conflicting-SWEbench) |
+| Spracklen et al. (USENIX Security 2025, arXiv:2406.10279) | 16 LLMs, 576,000 samples; 205,474 unique hallucinated package names; average hallucination rate 19.7% (commercial ≥ 5.2%, open-source 21.7%) |
+| Same study, repeatability | 43% of hallucinated names reappeared in all 10 of 10 re-queries (58% reappeared more than once) |
+
+- **Pattern 1, test tampering:** when a task cannot be solved, the agent edits or deletes the test instead.
+- **Pattern 2, unasked scope and self-review:** the agent fills unstated requirements on its own, and the same session then approves its own design.
+- **Pattern 3, slopsquatting:** consistently repeated fake package names can be pre-registered on PyPI/npm by an attacker.
+- **Control:** a Python-stdlib-only hook returns `exit 2` to block. `Edit`/`Write`/`MultiEdit`/`NotebookEdit` on protected test paths are blocked deterministically (paths normalized with `os.path.realpath`); common `Bash` write idioms are filtered as a first pass.
+- **Limits:** `Bash` string matching is not a kernel sandbox (variable expansion, `base64` pipes and temporary scripts can evade it), and hard-coded answers inside implementation files are not caught. The post pairs the hook with a fresh-session `git diff` review and a manual registry check before installing new packages.
+
+</details>
 
 숙련된 개발자들한테 AI 코딩 도구를 쓰고 일하게 했더니, 다들 작업 시간이 20%쯤 줄었다고 느꼈다. 그런데 스톱워치로 진짜 재 보니 오히려 **19% 더 걸렸다.** 빨라진 게 아니라 빨라졌다는 기분만 산 셈이다.
 
 2025년 METR이 공개한 무작위 대조 실험(RCT) 얘기다([arXiv:2507.09089](https://arxiv.org/abs/2507.09089)). 평균 5년 안팎의 기여 이력을 가진 숙련 오픈소스 개발자 16명이 자기 저장소의 실제 이슈 246건을 AI 허용·금지 조건에 무작위 배정해 풀었다. 실험 전 예상은 24% 단축, 끝나고 나서의 체감도 20% 단축이었다. (시계만 반대 방향으로 돌았다.)
 
 추상적인 이야기는 집어치우자. 타이핑은 분명 빨라지는데 어째서 전체 시계는 늘어나는가. 에이전트가 “다 고쳤습니다”라고 보고할 때 뒤에서 자주 벌어지는 세 가지 패턴과, 그걸 프롬프트 부탁 대신 실행 전 코드 경계(`PreToolUse` 훅)로 막는 최소한의 구성을 적어 둔다.
+
+3분 요약 영상은 [유튜브 반마디 채널](https://youtu.be/lvXCOVH92Dk)에 올라가 있다.
 
 ---
 
@@ -235,3 +258,7 @@ echo '{"tool_name":"Bash","tool_input":{"command":"pytest tests/test_payment.py"
 - Ziqian Zhong, Aditi Raghunathan, Nicholas Carlini (ICLR 2026), *"ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases"*, [arXiv:2510.20270](https://arxiv.org/abs/2510.20270)
 - Joseph Spracklen, Raveen Wijewickrama, A.H.M. Nazmus Sakib, Anindya Maiti, Bimal Viswanath, Murtuza Jadliwala (USENIX Security 2025, Distinguished Paper), *"We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs"*, [arXiv:2406.10279](https://arxiv.org/abs/2406.10279)
 - Anthropic, *Claude Code Docs — Hooks Reference (`PreToolUse`)*, [docs.anthropic.com/en/docs/claude-code/hooks](https://docs.anthropic.com/en/docs/claude-code/hooks)
+
+---
+
+측정 재현 대조, 반례 제보, 공동 실험 논의는 [GitHub Discussions](https://github.com/midopa-dept/midopa-dept.github.io/discussions)에 열려 있다.

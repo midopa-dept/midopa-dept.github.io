@@ -1,9 +1,35 @@
 ---
 title: "12GB VRAM에서 35B 로컬 모델 돌리기: --ple-direct와 디스크 읽기 10분의 1 실측"
+description: "12GB GPU에서 35B MoE 모델의 n-gram 임베딩 표를 --ple-direct로 읽자 생성 속도가 32.3% 빨라지고 디스크 읽기는 약 7.0–9.7배 줄었다. 41GB BF16 표는 품질 문턱을 넘지 못했다."
 date: 2026-12-15 12:00:00 +0900
 categories: [Local LLM, Serving]
 tags: [qwen4, moe, ple-direct, rocm, benchmark, day-for-night]
 ---
+
+<details markdown="1">
+<summary><strong>English Summary</strong> (key results &amp; reproduction scope)</summary>
+
+**Question.** Can `Qwen4-35B-A3B` (sparse MoE, 3B active; `UD-Q4_K_XL` weights 24.7 GB) be served on one consumer box (`RX 6700 XT 12 GB`, `i3-12100`, `DDR4-2400 32 GB`, `NVMe PCIe 3.0 x4`) when its per-token n-gram embedding table (PLE) competes with the weights for the 32 GB page cache?
+
+**Setup.** Engine `PolyStrata v0.2.20-poly.12` (official HIP RDNA2 release, `ROCm 10.2`), unmodified. Two variables: PLE table (`IQ4_NL` 11.5 GB vs `BF16` 41.0 GB) and read path (default `mmap` vs `O_DIRECT + row cache`, `--ple-direct`). Four cells, a fresh server each, run once in the order `C → A → B → A2`; `A2` repeats `A` to measure the noise floor. Decision rule fixed before the run: A table effect required mean KL8 above twice the noise floor plus 0.001 and mean top-1 agreement at least 1 percentage point below the C-vs-C baseline.
+
+**CPU pre-check.** Over 6 long agent contexts (123,828 tokens), 1,981,248 row requests touched only 14,879 unique rows: 99.2% of requests re-read a row already read.
+
+| Cell | Table · read path | Chat decode (tok/s) | 36K prefill (tok/s) | Engine disk read | Major page faults |
+|---|---|---:|---:|---:|---:|
+| C | BF16 · direct | 68.2 | 1,216.8 | 2.05 GiB | 938 |
+| A | IQ4_NL · mmap | 50.5 | 1,215.2 | 29.11 GiB | 335,801 |
+| B | IQ4_NL · direct | 69.4 | 1,208.1 | 2.99 GiB | 16,267 |
+| A2 | IQ4_NL · mmap | 58.8 | 1,193.4 | 21.02 GiB | 256,960 |
+
+- **Decode:** `B` vs the pooled `A + A2` median (52.45 tok/s) = ×1.323 (+32.3%). Prefill is flat (36K medians within about 1.961%).
+- **Quality (989 teacher-forced positions):** noise floor `A vs A2` KL8 = 0.00923; `A vs B` = 0.00806 (inside the floor, neutral); `C vs A/A2` mean = 0.01193 (1.293× the floor, below the pre-set threshold 0.01945).
+- **Decision:** cell `B` (`IQ4_NL` + `--ple-direct`) is the serving candidate; the 41.0 GB `BF16` table was not adopted.
+- **Limits:** a single sequential pass (not alternating pairs); actual inputs were 9K/36K, not the planned 4K/16K; speculative decoding on, thinking off; results are tied to `v0.2.20-poly.12`. The page-cache eviction explanation is a hypothesis, not directly measured.
+
+Raw speed/distribution/resource data and the tally script: [midopa-dept/day-for-night — `results/2026-12-14-ple-direct.md`](https://github.com/midopa-dept/day-for-night/blob/main/results/2026-12-14-ple-direct.md)
+
+</details>
 
 35B 파라미터짜리 모델을 12GB 그래픽카드 한 장에 얹으려 하면, 먼저 부딪히는 건 계산 속도가 아니라 메모리 경계다.
 
@@ -122,3 +148,7 @@ GPU를 켜기 전에 CPU만으로 두 표의 차이와 접근 패턴을 먼저 �
 
 - 저장소: [midopa-dept/day-for-night — `results/2026-12-14-ple-direct.md`](https://github.com/midopa-dept/day-for-night/blob/main/results/2026-12-14-ple-direct.md)
 - 검산 명령: `PYTHONHASHSEED=0 python3 -s -B tools/ple_tally.py results/data/2026-12-14-ple-direct`
+
+---
+
+측정 재현 대조, 반례 제보, 공동 실험 논의는 [GitHub Discussions](https://github.com/midopa-dept/midopa-dept.github.io/discussions)에 열려 있다.

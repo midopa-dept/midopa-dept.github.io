@@ -1,9 +1,34 @@
 ---
 title: "AI 에이전트에게 터미널을 쥐여 주며 만든 최소 권한 울타리: 권한 규칙이 뚫린 자리와 4겹 방어"
+description: "Claude Code에 셸을 맡기며 권한 규칙, git-guard 훅, Seatbelt 샌드박스, GitHub 원격 설정의 4겹 울타리를 쌓고, 접두 매칭과 cwd 쓰기 허용처럼 실제로 뚫린 자리를 시험으로 기록했다."
 date: 2026-12-16 08:30:00 +0900
 categories: [AI Agent, Security]
 tags: [claude-code, managed-settings, sandbox, seatbelt, pretooluse, git-guard, least-privilege]
 ---
+
+<details markdown="1">
+<summary><strong>English Summary</strong> (key results &amp; reproduction scope)</summary>
+
+**Topic.** A least-privilege setup for letting Claude Code run a shell on a personal Mac, built from four layers (permission rules → `PreToolUse` git-guard hook → Seatbelt sandbox → GitHub ruleset and a minimal-scope token), each tested for where it actually failed.
+
+| Item | Value |
+|---|---|
+| Test date / environment | 2026-11-01 (20-step managed-settings test); macOS 26.2, Apple Silicon; Claude Code 2.1.309; gh 2.103.3 / git 2.56.0 |
+| git-guard hook local test | 70 of 70 as expected (47 blocked, 23 allowed); re-run on 2026-12-16: `OK 70, FAIL 0` |
+
+- **F1, prefix matching:** permission rules match the start of the command string, so `git -C <path>` forms slipped past the force-push deny rules; every git deny/ask now has a `git -C *` twin.
+- **F2:** `:*` is a wildcard only at the end of a pattern; the mid-pattern `:*` rule blocked nothing. A rule with a startup warning is effectively no rule.
+- **F4, git-guard:** an ~80-line `/bin/sh` hook splits commands on `;` `|` `&` and newlines, skips git global options, and blocks forced pushes, remote deletes, hard resets, `clean`, `branch -D` and more, including `/usr/bin/git`, `sh -c` and `$(…)` forms. False positives are kept on purpose. Without `onFailure: "block"`, a missing or timed-out hook lets the command through.
+- **F5:** the session `cwd` is automatically write-allowed in the sandbox, even inside a denyRead folder; rule adopted: every denyRead path also goes into denyWrite.
+- **F6:** a `Read(…)` deny also applies to reads inside the sandbox and broke `gh`/git credential reads; that deny was removed, so the agent can read its own token file.
+- **Gaps outside the sandbox:** WebSearch/WebFetch ignored `allowedDomains`; `gh` runs outside the sandbox; SSH push fails inside it (remotes switched to HTTPS).
+- **F10:** a repo-local `.claude/settings.json` hook or `.mcp.json` server is a supply-chain path; with `allowManagedHooksOnly` and related settings, neither ran even after folder trust and MCP approval.
+- **Last line of defense is remote:** a fine-grained PAT (Contents, Pull requests, Issues read/write; Metadata read) plus a default-branch ruleset (no deletion, no force push, empty bypass list).
+- **Limits:** not full isolation (same UID); observations are tied to the versions above; in-session block results for the first public config were not recorded.
+
+Settings and test records: [midopa-dept/agent-workspace-hardening](https://github.com/midopa-dept/agent-workspace-hardening)
+
+</details>
 
 [지난 글](/posts/ai-coding-pretooluse-hook/)은 `PreToolUse` 훅으로 테스트 파일을 잠그는 데서 끝났다. 그리고 마지막 절에 이렇게 적고 넘어갔다. “`Bash` 문자열 검사는 커널 샌드박스가 아니다.”
 
@@ -345,3 +370,7 @@ jq -r '.sandbox.filesystem as $f | $f.denyRead[] | select(. as $p | ($f.denyWrit
 - Anthropic, *Claude Code Docs — Hooks Reference*, [code.claude.com/docs/en/hooks](https://code.claude.com/docs/en/hooks)
 - GitHub Docs, *About rulesets*, [docs.github.com — about rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)
 - GitHub Docs, *Managing your personal access tokens*, [docs.github.com — personal access tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)
+
+---
+
+측정 재현 대조, 반례 제보, 공동 실험 논의는 [GitHub Discussions](https://github.com/midopa-dept/midopa-dept.github.io/discussions)에 열려 있다.
