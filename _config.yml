@@ -47,7 +47,7 @@ analytics:
     id:
     domain:
   cloudflare:
-    id:
+    id: "e54d3fada4c5419cb1fab3779b3fb366"
   fathom:
     id:
 
