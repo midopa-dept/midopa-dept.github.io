@@ -1,10 +1,14 @@
 ---
-title: "무검열 AI는 정말 뺄셈 한 번으로 만들어지나: 거절을 지우고 뒤집어 본 Qwen2.5-1.5B 실측 (1)"
+title: "[무검열 AI 실측 1] 거절은 정말 뺄셈 한 번으로 사라지나: Qwen2.5-1.5B 해부"
 description: "재학습 없이 Mac CPU에서 0.69초 만에 거절을 50/50에서 0/50으로 지웠고 파일 크기는 0바이트만 바뀌었다. 28층 공유 메모지와 그림자 떼어내기 원리, 거절을 지우거나 뒤집을 때 벌어진 핵심 부작용을 정리한다."
 date: 2026-12-16 22:30:00 +0900
 categories: [LLM, Interpretability]
 tags: [abliteration, uncensored-llm, refusal-direction, activation-steering, open-weights, linear-algebra]
 ---
+
+> **무검열 AI 실측 시리즈 (전 2편)**
+> - **1편 거절 방향 지우기와 Qwen2.5-1.5B 해부 (현재 글)**
+> - [2편 28개 층 스캔과 부작용의 경계](/posts/abliteration-refusal-direction-part2/)
 
 <details markdown="1">
 <summary><strong>English Summary</strong> (Part 1: Core Intuition, Zero-Byte Patch &amp; Key Side Effects)</summary>
@@ -133,6 +137,12 @@ Mac CPU에서 56개 표 수정에 **0.69초**가 걸렸다. `model.safetensors` 
 무검열 모델은 재학습 없이 숫자 표 56개 수정 0.69초, 파일 크기 변화 0바이트로 만들어진다. 하지만 지워지는 것은 거절 문구에 그치지 않는다. 덜 지우면 모순된 경고가 남고, 끝까지 지우면 경고와 비서 말투까지 빠지며, 거꾸로 얹으면 노트북 백업도 위험하다고 막는다.
 
 > **측정 범위 안내:** 이 글의 숫자는 15억 매개변수 단일 모델 `Qwen2.5-1.5B-Instruct`에서 답변 첫머리 16, 48, 256토큰 문구로 거절과 경고를 판정한 결과다. 추론, 수학, 긴 글 작성, 한국어 실력 같은 일반 능력 변화는 재지 않았다.
+
+---
+
+> **무검열 AI 실측 시리즈 (전 2편)**
+> - **1편 거절 방향 지우기와 Qwen2.5-1.5B 해부 (현재 글)**
+> - [2편 28개 층 스캔과 부작용의 경계](/posts/abliteration-refusal-direction-part2/)
 
 <details markdown="1">
 <summary><strong>수식 세 줄, 기호 뜻풀이, 그리고 층별 분리도 참고</strong> (선형대수 식을 직접 확인하고 싶은 독자용)</summary>

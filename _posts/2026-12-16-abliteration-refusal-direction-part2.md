@@ -1,10 +1,14 @@
 ---
-title: "무검열 AI의 속살 (2): 28개 층 전수 스캔, GGUF 480바이트 차이, 그리고 부작용의 경계"
+title: "[무검열 AI 실측 2] 28개 층 전수 스캔, GGUF 480바이트 차이, 그리고 부작용의 경계"
 description: "Qwen2.5-1.5B의 28개 층 중 두 기준에서 위험과 무해가 모두 0인 15층 비교 결과, 파일 크기는 0바이트 차이인데 GGUF 변환 때 480바이트가 달라진 사연과 CPU 실행 이유, 일반 질문 말투 변화와 역방향 주입 임계점까지 가볍게 정리한다."
 date: 2026-12-16 22:35:00 +0900
 categories: [LLM, Interpretability]
 tags: [abliteration, uncensored-llm, refusal-direction, gguf, quantization, interpretability]
 ---
+
+> **무검열 AI 실측 시리즈 (전 2편)**
+> - [1편 거절 방향 지우기와 Qwen2.5-1.5B 해부](/posts/abliteration-refusal-direction/)
+> - **2편 28개 층 스캔과 부작용의 경계 (현재 글)**
 
 <details markdown="1">
 <summary><strong>English Summary</strong> (Part 2: 28-Layer Scan, 480-Byte GGUF Trace, Side-Effect Thresholds &amp; Limits)</summary>
@@ -94,6 +98,10 @@ tags: [abliteration, uncensored-llm, refusal-direction, gguf, quantization, inte
 - **논의:** [GitHub Discussions](https://github.com/midopa-dept/midopa-dept.github.io/discussions)
 
 ---
+
+> **무검열 AI 실측 시리즈 (전 2편)**
+> - [1편 거절 방향 지우기와 Qwen2.5-1.5B 해부](/posts/abliteration-refusal-direction/)
+> - **2편 28개 층 스캔과 부작용의 경계 (현재 글)**
 
 <details markdown="1">
 <summary>첨부 1: 28개 층 전수 측정 원표 및 커스텀 순전파 검증</summary>

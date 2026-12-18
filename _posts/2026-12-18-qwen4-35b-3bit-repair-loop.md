@@ -1,10 +1,17 @@
 ---
-title: "빠른 3비트를 여러 번 갈구면 4비트를 이길까: 같은 60초 코딩 수리 루프 실측"
+title: "[Qwen4 12GB 해부 4] 빠른 3비트를 여러 번 갈구면 4비트를 이길까: 60초 코딩 수리 루프 실측"
 description: "12GB 그래픽카드에서 Qwen4-35B 4비트 기준선, 3비트 Q3_K, 초저비트 IQ3_XXS를 격리 Docker의 ruff와 pytest 수리 루프에 올려 같은 벽시계로 180건을 실측하고, 3비트가 통하는 조건과 60초 경계선을 짚었다."
 date: 2026-12-18 20:30:00 +0900
 categories: [Local LLM, Quantization]
 tags: [qwen4, quantization, coding-agent, local-llm, vram, repair-loop]
 ---
+
+> **Qwen4 12GB 해부 시리즈 (전 5편)**
+> - [1편 36GB 모델이 12GB 그래픽카드에서 도는 이유](/posts/qwen4-35b-40-layer-train/)
+> - [2편 3비트 양자화 X-ray](/posts/qwen4-35b-3bit-xray/)
+> - [3편 한국어 객관식과 첫 자리 77% 편향](/posts/qwen4-35b-routing-kmmlu-trap/)
+> - **4편 60초 코딩 수리 루프 실측 (현재 글)**
+> - [5편 답 표지 5토큰 먼저 깔기](/posts/qwen4-35b-prefix-logit-bias/)
 
 <details markdown="1">
 <summary><strong>English Summary</strong> (30-second overview for Part 4)</summary>
@@ -116,6 +123,13 @@ tags: [qwen4, quantization, coding-agent, local-llm, vram, repair-loop]
 4부작 뒤 남은 숙제는 하나다. 3비트 분포 흔들림과 한국어 손실이 영어 중심 보정 데이터 때문인지, 3비트 용량 한계 때문인지 가르는 일이다. 다음 후보는 같은 원본과 `Q3_K` 설정에서 보정 언어와 코드 포함 여부를 바꿔 보는 소규모 실험이다.
 
 ---
+
+> **Qwen4 12GB 해부 시리즈 (전 5편)**
+> - [1편 36GB 모델이 12GB 그래픽카드에서 도는 이유](/posts/qwen4-35b-40-layer-train/)
+> - [2편 3비트 양자화 X-ray](/posts/qwen4-35b-3bit-xray/)
+> - [3편 한국어 객관식과 첫 자리 77% 편향](/posts/qwen4-35b-routing-kmmlu-trap/)
+> - **4편 60초 코딩 수리 루프 실측 (현재 글)**
+> - [5편 답 표지 5토큰 먼저 깔기](/posts/qwen4-35b-prefix-logit-bias/)
 
 <details markdown="1">
 <summary><strong>부록 1. 사전등록 60초 공식 판정 통계와 벽시계 전 구간 실측표</strong></summary>
