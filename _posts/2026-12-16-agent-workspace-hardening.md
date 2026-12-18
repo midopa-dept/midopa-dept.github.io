@@ -1,6 +1,6 @@
 ---
-title: "AI 에이전트에게 터미널을 쥐여 주며 만든 최소 권한 울타리: 권한 규칙이 뚫린 자리와 4겹 방어"
-description: "Claude Code에 셸을 맡기며 권한 규칙, git-guard 훅, Seatbelt 샌드박스, GitHub 원격 설정의 4겹 울타리를 쌓고, 접두 매칭과 cwd 쓰기 허용처럼 실제로 뚫린 자리를 시험으로 기록했다."
+title: "AI 에이전트에게 터미널 맡기기: 권한 규칙이 실제로 뚫린 자리와 4겹 잠금"
+description: "개인 Mac에서 Claude Code에 셸을 맡기며 권한 규칙, git-guard 훅, macOS Seatbelt 샌드박스, GitHub 원격 보호의 4겹 잠금을 쌓고, 실제로 뚫린 우회 경로와 남은 빈틈을 시험으로 기록했다."
 date: 2026-12-16 08:30:00 +0900
 categories: [AI Agent, Security]
 tags: [claude-code, managed-settings, sandbox, seatbelt, pretooluse, git-guard, least-privilege]
@@ -9,129 +9,394 @@ tags: [claude-code, managed-settings, sandbox, seatbelt, pretooluse, git-guard, 
 <details markdown="1">
 <summary><strong>English Summary</strong> (key results &amp; reproduction scope)</summary>
 
-**Topic.** A least-privilege setup for letting Claude Code run a shell on a personal Mac, built from four layers (permission rules → `PreToolUse` git-guard hook → Seatbelt sandbox → GitHub ruleset and a minimal-scope token), each tested for where it actually failed.
+**Topic.** A least-privilege setup for running Claude Code with shell access on a personal Mac, built as a four-layer lock (permission rules, a `PreToolUse` git-guard hook, macOS Seatbelt sandbox, and GitHub remote protections), together with the concrete bypasses observed when testing each layer.
 
 | Item | Value |
 |---|---|
-| Test date / environment | 2026-11-01 (20-step managed-settings test); macOS 26.2, Apple Silicon; Claude Code 2.1.309; gh 2.103.3 / git 2.56.0 |
+| Test date and environment | 2026-11-01 (20-step managed-settings test); macOS 26.2, Apple Silicon; Claude Code 2.1.309; gh 2.103.3 / git 2.56.0 (Homebrew) |
 | git-guard hook local test | 70 of 70 as expected (47 blocked, 23 allowed); re-run on 2026-12-16: `OK 70, FAIL 0` |
 
-- **F1, prefix matching:** permission rules match the start of the command string, so `git -C <path>` forms slipped past the force-push deny rules; every git deny/ask now has a `git -C *` twin.
-- **F2:** `:*` is a wildcard only at the end of a pattern; the mid-pattern `:*` rule blocked nothing. A rule with a startup warning is effectively no rule.
-- **F4, git-guard:** an ~80-line `/bin/sh` hook splits commands on `;` `|` `&` and newlines, skips git global options, and blocks forced pushes, remote deletes, hard resets, `clean`, `branch -D` and more, including `/usr/bin/git`, `sh -c` and `$(…)` forms. False positives are kept on purpose. Without `onFailure: "block"`, a missing or timed-out hook lets the command through.
-- **F5:** the session `cwd` is automatically write-allowed in the sandbox, even inside a denyRead folder; rule adopted: every denyRead path also goes into denyWrite.
-- **F6:** a `Read(…)` deny also applies to reads inside the sandbox and broke `gh`/git credential reads; that deny was removed, so the agent can read its own token file.
-- **Gaps outside the sandbox:** WebSearch/WebFetch ignored `allowedDomains`; `gh` runs outside the sandbox; SSH push fails inside it (remotes switched to HTTPS).
-- **F10:** a repo-local `.claude/settings.json` hook or `.mcp.json` server is a supply-chain path; with `allowManagedHooksOnly` and related settings, neither ran even after folder trust and MCP approval.
-- **Last line of defense is remote:** a fine-grained PAT (Contents, Pull requests, Issues read/write; Metadata read) plus a default-branch ruleset (no deletion, no force push, empty bypass list).
-- **Limits:** not full isolation (same UID); observations are tied to the versions above; in-session block results for the first public config were not recorded.
+- **Prefix matching gap:** permission rules inspect the start of the command string, so `git -C <path>` and reordered flags slipped past force-push and delete rules. Every git deny and ask rule was paired with a `git -C *` twin in the first release.
+- **Wildcard warning trap:** `Bash(git push * :*)` triggered a `reads its '*' literally` startup warning and blocked nothing. Replacing it with `Bash(git push * :**)` and `Bash(git push * :* *)` (plus `git -C *` pairs) cleared the warning. Startup warnings must be verified with a live command test, since false alarms also occurred.
+- **Full-command hook:** an ~80-line `/bin/sh` `PreToolUse` hook splits commands on `;`, `|`, `&`, and newlines, skips git global options, and blocks destructive git operations including `/usr/bin/git`, `sh -c`, and `$(...)` forms. False positives are kept on purpose, and `onFailure: "block"` is required so a missing or timed-out hook fails closed.
+- **Sandbox cwd write leak:** Claude Code automatically allows writes to the session working directory even inside a `denyRead` folder. Adding every `denyRead` path to `denyWrite` closed the leak.
+- **Read-deny side effect and sandbox gaps:** a `Read(...)` deny rule also applied inside the sandbox and broke `gh` and git credential reads, so the agent can read its own token file. Outside the sandbox, `WebSearch` and `WebFetch` ignored `allowedDomains`, `gh` runs in `excludedCommands` due to a proxy certificate error (`x509: OSStatus -26276`) while remaining subject to permission rules and Bash hooks, and SSH push failed inside the sandbox (remotes switched to HTTPS).
+- **Two-session supply-chain escape:** hooks and MCP servers run outside the sandbox with user privileges, while the agent can write inside the repository; if file writes and required approvals are permitted, a repo-local hook or MCP entry could run in the next session. Blocking session-2 execution via `allowManagedHooksOnly`, `allowManagedMcpServersOnly`, `allowedMcpServers: []`, and `enableAllProjectMcpServers: false` is the primary defense (both repo hooks and repo MCP servers stayed blocked even after folder trust and MCP approval). Denying `Edit` on `.claude/` and `.mcp.json` serves as a secondary guard; whether shell writes succeed under this setup was not tested.
+- **Remote final boundary:** separate agent gh and git config directories (using absolute home paths in managed `env`, plus `push.default = current`), a minimal fine-grained PAT (Contents, Pull requests, Issues read/write; Metadata read), and a default-branch ruleset (no deletion, no force push, empty bypass list).
+- **Limits:** same user account (not full isolation); version-bound observations; in-session block results for the published example config were not separately recorded.
 
 Settings and test records: [midopa-dept/agent-workspace-hardening](https://github.com/midopa-dept/agent-workspace-hardening)
 
 </details>
 
-[지난 글](/posts/ai-coding-pretooluse-hook/)은 `PreToolUse` 훅으로 테스트 파일을 잠그는 데서 끝났다. 그리고 마지막 절에 이렇게 적고 넘어갔다. “`Bash` 문자열 검사는 커널 샌드박스가 아니다.”
+AI 코딩 에이전트에게 내 Mac 터미널을 맡겨 시험해 보니, 두 곳은 시험에서 뚫렸고 한 곳은 가능한 탈출 경로가 드러났다.
 
-말은 쉽다. 그럼 커널 쪽 울타리는 무엇이고, 그걸 깔면 끝인가. 이 글은 그 질문의 실전 쪽 답이다. 개인 Mac에서 Claude Code가 셸을 쓰며 일하도록 맡기면서 관리 설정(managed settings)·훅·샌드박스·GitHub 설정을 겹쳐 쌓았고, 단계마다 시험해서 **어디서 뚫렸는지를** 따로 적어 두었다. 설정과 시험 기록은 [midopa-dept/agent-workspace-hardening](https://github.com/midopa-dept/agent-workspace-hardening)에 공개해 두었다. 여기서는 그중 첫 공개판의 핵심만 추린다.
+1. 원격 이력을 덮어쓰는 `git push --force`를 막아 뒀는데, 작업 폴더를 인자로 넘기는 `git -C <경로> push --force`가 그대로 통과했다.
+2. 읽기 금지로 묶은 `~/Documents`에서 세션을 열었더니 `touch`로 새 파일이 만들어졌다.
+3. 저장소 설정 파일에 자동 실행 명령이 심어지고 파일 쓰기와 필요한 승인이 모두 허용될 때, 다음 실행에서 아무 격리 없이 내 계정 권한으로 돌아갈 수 있다.
 
-먼저 측정 조건부터 밝혀 둔다. 이 글의 관찰은 아래 판에서 성립한다. 권한·샌드박스 동작은 판이 바뀌면 달라질 수 있다.
+기본 모드에서도 일부 명령은 확인 없이 돈다. 번거로워 허용 목록을 넓히거나 남의 저장소 문서에 숨겨 둔 지시인 프롬프트 인젝션을 읽는 순간, 같은 사용자 계정에 열린 자원까지 영향을 받을 수 있다.
 
-| 항목 | 값 |
-|---|---|
-| 시험일 | 2026-11-01 (관리 설정 20단계 시험) |
-| OS | macOS 26.2, Apple Silicon |
-| Claude Code | 2.1.309 |
-| gh / git | 2.103.3 / 2.56.0 (Homebrew) |
-| 훅 로컬 시험 재실행 | 2026-12-16, 70건 중 70건 기대대로 |
+프롬프트 부탁이나 모델의 자기 거절은 말에 그친다. 사고 피해 반경을 줄이려 **4겹 잠금**을 쌓고 단계마다 직접 뚫어 보았다. 원리는 다른 코딩 에이전트에도 공통이지만, 이 글의 설정과 시험은 개인 Mac의 Claude Code 기준이다.
 
-그리고 하나 고백할 것이 있다. 지난 글 4-2절에서는 훅을 **저장소 안의** `.claude/settings.json`에 걸라고 썼다. 이 글의 울타리 안에서는 그 훅이 돌지 않는다. 일부러 돌지 않게 막았다. 이유는 5절에 있다.
+1. **1겹 권한 규칙:** 명령 문자열 앞머리를 검사하는 속도 방지턱.
+2. **2겹 `git-guard` 훅:** 셸 실행 직전에 명령 전체를 쪼개 검사하는 두 번째 속도 방지턱.
+3. **3겹 Seatbelt 샌드박스:** macOS 내장 커널 격리로 파일과 네트워크 접근을 막는 진짜 자물쇠.
+4. **4겹 GitHub 원격 보호:** 최소 권한 토큰과 브랜치 보호 규칙으로 로컬이 다 뚫려도 서버가 최종 거절하는 진짜 자물쇠.
 
----
+첫 공개판 당시 1~3겹 설정은 관리자 `root`만 고치는 관리 설정 파일 `/Library/Application Support/ClaudeCode/managed-settings.json` 한 곳에 모았다. 일반 설정과 달리 에이전트가 직접 열어서 고칠 수 없고, 권한 확인을 통째로 끄는 권한 우회 모드도 여기서 막았다.
 
-## 0. 무엇을 막으려 하는가
-
-에이전트는 사람과 **같은 사용자 계정으로** 셸을 실행한다. 지시를 잘못 알아듣기도 하고, 읽은 파일이나 웹 페이지에 심어 둔 지시(prompt injection)를 그대로 따르기도 한다. 악의가 있어서가 아니라, 시키는 대로 하는 물건이라서다. 그래서 목표는 “사고가 안 나게”가 아니라 **사고가 났을 때 닿는 범위를 줄이는 것으로** 잡았다.
-
-| 위험 | 통제 |
-|---|---|
-| 개인 자료·키 읽기, 다른 볼륨 훼손 | 샌드박스 파일시스템 deny(읽기·쓰기), 권한 규칙 `Read`·`Edit` deny |
-| 외부로 자료 반출 | 샌드박스 네트워크 도메인 허용 목록(`Bash` 하위 프로세스) |
-| 되돌릴 수 없는 git 작업 | 권한 deny·ask → git-guard 훅 → GitHub 브랜치 보호·토큰 범위 |
-| 저장소에 심은 훅·MCP 서버가 다음 세션에서 실행 | 관리 설정의 훅·MCP만 허용, 저장소 안 `.claude/`·`.mcp.json` 쓰기 거부 |
-| 사람의 GitHub 인증 사용 | 에이전트 전용 gh·git 설정, 범위를 줄인 토큰 |
-| 에이전트가 자기 제한을 푸는 것 | root 소유 관리 설정, 권한 우회 모드 끔, 샌드박스 밖 실행 요청 불가 |
-
-층은 넷이다. 안쪽부터 바깥쪽 순서다.
-
-1. **권한 규칙:** `Bash(git push --force*)` 같은 deny·ask·allow. 명령 문자열을 본다.
-2. **`PreToolUse` 훅:** 명령 전체를 정규식으로 본다(git-guard).
-3. **샌드박스:** macOS의 Seatbelt로 `Bash`와 그 하위 프로세스의 파일·네트워크 접근을 커널에서 막는다.
-4. **원격:** GitHub의 브랜치 보호(ruleset)와 최소 권한 토큰.
-
-1–3층과 에이전트 인증 분리는 `/Library/Application Support/ClaudeCode/managed-settings.json` 한 파일에 들어 있다. 관리 설정은 사용자·프로젝트 설정보다 우선하고, root 소유라 에이전트가 고칠 수 없다. `allowManagedPermissionRulesOnly`로 사용자·프로젝트가 규칙을 더하지 못하게 하고, `disableBypassPermissionsMode`로 권한 우회 모드를 끈다.
+![에이전트 4겹 잠금 구조와 3겹 샌드박스를 비껴가는 두 경로](/assets/img/blog05-four-layer-lock.svg)
+*그림 1. 4겹 잠금의 역할과 3겹 커널 샌드박스를 비껴가는 두 경로.*
 
 ---
 
-## 1. 권한 규칙은 명령 문자열의 접두 매칭이다 (F1)
+## 1. 1겹 권한 규칙: 앞머리만 보니 옆문으로 뚫린다
 
-처음 크게 뚫린 자리는 우습게도 내가 쓴 작업 지침이었다.
+Claude Code 권한 규칙은 `Bash(패턴)`처럼 도구 이름과 패턴으로 적고, 자동 허용 `allow`, 실행 전 확인 `ask`, 차단 `deny` 세 단계로 나뉜다.
 
-당시 지침은 에이전트에게 `git -C <경로>` 형태로 git을 부르라고 시켰다. 에이전트는 충실하게 따랐다. 늘 `git -C <경로> push --force …`로 쳤고, 그러자 `Bash(git push --force*)` 같은 deny가 **하나도 걸리지 않았다.** 규칙은 문자열 앞부분이 `git push`로 시작하는지를 보는데, 명령은 `git -C`로 시작했으니까. (지침은 `-C`로 쓰라고 해 놓고 규칙은 기본형만 막았다. 자물쇠를 앞문에 달고 손님은 옆문으로 안내한 셈이다.)
+첫 구멍은 내가 작업 지침 파일 `CLAUDE.md`에 쓴 문장이었다. 다른 폴더를 다룰 때 `git -C <경로>` 형태를 쓰라고 적어 뒀더니, `git -C <경로> push --force`가 `Bash(git push --force*)` 규칙을 그대로 비껴갔다. 규칙은 명령 문자열 앞머리만 보기 때문이다.
 
-조치는 두 갈래였다.
+자물쇠를 앞문에 달고 손님은 옆문으로 안내한 셈이다. 옵션 순서가 바뀐 `git push -d origin x`와 인자 없는 `git -C . stash drop`도 같은 이유로 통과했다.
 
-- 모든 git deny·ask에 `git -C *` 변형을 짝으로 더했다.
-- 지침은 “`cd`로 들어간 뒤 기본형 `git …`만 쓴다, `git -c`는 쓰지 않는다”로 바꿨다.
+그래서 모든 git 차단과 확인 규칙에 `git -C *` 쌍을 붙이고, 지침도 `cd`로 이동한 뒤 기본형 `git`만 쓰게 고쳤다. 자동 허용 규칙도 기본형에만 열어 낯선 형태는 먼저 묻게 했다.
+
+와일드카드 문법 함정도 만났다. 원격 브랜치를 지우는 `git push origin :x`를 막으려 `Bash(git push * :*)`를 넣자, 시작 화면에 별표를 일반 문자로 읽는다는 `reads its '*' literally` 경고가 떴고 아무것도 막지 못했다.
+
+끝이 `:*`로 끝나지 않게 `Bash(git push * :**)`와 `Bash(git push * :* *)`로 바꾸고 `git -C *` 쌍까지 4줄로 넣자 경고가 사라졌다. **관리 설정을 고쳤으면 새 세션의 시작 경고부터 읽고, 실제 명령으로 차단 여부를 직접 확인해야 한다.**
+
+그래도 명령이 `sh -c`나 `/usr/bin/git`처럼 `git` 외의 이름으로 시작하거나, `git -c` 옵션을 끼워 넣거나, `$(...)` 명령 치환 안에 숨기면 1겹 앞머리 규칙으로는 막지 못한다.
+
+---
+
+## 2. 2겹 `git-guard` 훅: 실행 직전 명령 전체를 쪼개 검사한다
+
+1겹이 앞머리만 본다면, `PreToolUse` 훅은 도구가 실행되기 직전에 호출 내용을 외부 스크립트로 보내 먼저 검사하는 장치다. `Bash` 도구에 걸어 두면 스크립트가 종료 코드 `2`를 돌려줄 때 권한 규칙 평가에 앞서 명령 실행이 즉시 취소된다.
+
+약 80줄짜리 `/bin/sh` 훅 `git-guard.sh`는 명령을 `;`, `|`, `&`, 줄바꿈으로 자른 뒤 `git`의 전역 옵션을 건너뛴다. 그다음 강제 push, 원격 삭제, `reset --hard`, `clean`, `branch -D` 같은 파괴 명령을 위치에 상관없이 막는다.
+
+JSON 파싱에 실패하면 원문 전체를 검사해 더 막는 쪽으로 틀린다. 또 사용자가 고칠 수 있는 Homebrew 폴더의 바이너리 바꿔치기를 막으려 시스템 기본 경로의 명령만 쓰고, 관리자 전용 권한으로 설치한다.
 
 ```json
-"deny": [
-  "Bash(git push --force*)",
-  "Bash(git push * --force*)",
-  "Bash(git -C * push --force*)",
-  "Bash(git -C * push * --force*)",
-  "Bash(git reset --hard*)",
-  "Bash(git -C * reset --hard*)"
-]
+{
+  "hooks": {
+    "PreToolUse": [{
+      "matcher": "Bash",
+      "hooks": [{
+        "type": "command",
+        "command": "'/Library/Application Support/ClaudeCode/hooks/git-guard.sh'",
+        "timeout": 10,
+        "onFailure": "block"
+      }]
+    }]
+  }
+}
 ```
 
-allow 규칙도 기본형에만 맞게 두었다. 그래서 에이전트가 낯선 형태로 git을 부르면 자동 허용되지 않고 질문이 뜬다. 틀려도 안전한 쪽으로 틀리게 만든 것이다.
+로컬 시험 70건(차단 47건, 통과 23건)을 2026-11-01과 2026-12-16 두 차례 돌려 **70건 모두 통과**했다. `echo "git push --force"` 같은 문자열 속 오탐도 더 막는 쪽을 택해 일부러 남겼다.
 
-옵션 순서도 같은 함정이다(F3). `Bash(git push * -d*)`는 있었지만 옵션이 앞에 오는 `git push -d origin x`는 빠져 있었다. 인자 없는 `git -C . stash drop`도 ask 규칙을 비껴갔다.
-
-그래도 남는 것이 있다. 권한 규칙은 `sh -c '…'`, `git -c k=v …`, `/usr/bin/git …`, `$(…)` 안의 명령을 보지 못한다. Claude Code 권한 문서도 인자를 제한하려는 `Bash` 패턴은 깨지기 쉽다고(fragile) 적는다. 규칙을 아무리 늘려도 결국 문자열 앞머리 싸움이다.
+빠뜨리지 말아야 할 설정은 **`"onFailure": "block"`**이다. 이 줄이 없으면 훅 파일이 없거나 10초 제한을 넘길 때 훅에서 막지 못하고 다음 권한 검사로 넘어간다. 그래도 스크립트 파일 실행이나 Python 내부 호출은 2겹 훅으로 보지 못한다.
 
 ---
 
-## 2. 시작 경고를 읽어라: `:*`는 끝에서만 와일드카드다 (F2)
+## 3. 3겹 Seatbelt 샌드박스: `touch` 한 번으로 들통난 구멍
 
-원격 브랜치 삭제 refspec(`git push origin :x`)을 막으려고 `Bash(git push * :*)`를 넣었다. 세션을 열자 시작 화면에 경고가 떴다.
+1겹과 2겹은 명령 문자열을 검사하지만, 3겹인 macOS 내장 Seatbelt 샌드박스는 `Bash`와 하위 프로세스의 파일과 네트워크 시스템 호출 자체를 커널에서 `Operation not permitted`로 막는다.
 
-```text
-… reads its `*` literally …
-```
+여기서 제일 아팠던 구멍이 나왔다. `~/Documents`를 샌드박스 읽기 금지 `denyRead`에만 두고 그 폴더에서 세션을 열었더니 `touch`로 **새 파일이 만들어졌다.** Claude Code가 현재 작업 폴더를 자동으로 쓰기 허용에 더하기 때문이다.
 
-패턴 맨 끝의 `:*`만 와일드카드이고, 가운데의 `:*`는 글자 그대로 `:*`라는 뜻이다. 그 규칙은 아무것도 막지 못하고 있었다. 지금은 아래 두 줄로 바꿨고, 훅도 같은 경우를 막는다.
+눈 가리고 붓 쥐여 준 꼴이다. 다행히 명시적 쓰기 금지 `denyWrite`가 자동 허용보다 우선하므로, **`denyRead` 경로는 전부 `denyWrite`에도 적어야 한다.** 개인 폴더와 `~/.zshrc` 같은 셸 시작 파일까지 묶고, 샌드박스 불가 시 중단과 해제 요청 무시도 켰다.
 
 ```json
-"Bash(git push * :**)",
-"Bash(git push * :* *)"
+{
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "filesystem": {
+      "denyRead": ["~/Documents", "~/Desktop", "~/.ssh", "~/.config/gh/hosts.yml"],
+      "denyWrite": ["~/Documents", "~/Desktop", "~/.ssh", "~/.config/gh", "~/.zshrc"]
+    }
+  }
+}
 ```
 
-교훈은 짧다. **경고가 난 규칙은 없는 규칙이다.** 관리 설정을 바꿨으면 새 세션의 시작 경고부터 읽는다. (그렇다고 경고를 다 믿을 것도 아니다. 같은 시험에서 “Deny rule `Cd` matches no tool” 경고가 떴지만 `/cd`는 실제로 막혔다. 거짓 경보였다.)
+반대 방향의 실수도 있었다. 5절에서 분리할 에이전트 전용 GitHub CLI `gh` 인증 폴더에 1겹 `Read` 거부를 걸었더니, 이 규칙이 3겹 샌드박스 안 읽기에도 똑같이 적용돼 `git push`가 깨졌다. 결국 그 거부를 빼면서 에이전트는 자기 전용 토큰 파일을 `cat`으로 읽을 수 있게 됐다.
+
+샌드박스 바깥에 남는 빈틈도 셋이다.
+
+1. 내장 웹 도구인 `WebSearch`와 `WebFetch`는 `Bash` 전용 로컬 프록시 밖에서 동작해 도메인 허용 목록을 거치지 않는다.
+2. GitHub CLI `gh`는 샌드박스 프록시에서 인증서 검증 오류가 나 샌드박스 제외 목록으로 뺐다. `Bash` 호출이라 훅 대상에는 남고 1겹 권한 규칙도 유지되지만 커널 격리는 벗어난다.
+3. macOS 샌드박스 안에서 SSH 방식 `git push`가 실패해 저장소 원격 주소를 HTTPS로 바꿨다.
 
 ---
 
-## 3. 명령 전체를 보는 문지기: git-guard 훅 (F4)
+## 4. 저장소 설정 파일의 배신: 2-세션 탈출 막기
 
-권한 규칙이 앞머리만 본다면, 명령 전체를 보는 층을 하나 더 두면 된다. 지난 글의 `PreToolUse` 훅과 같은 구조다. `Bash` 도구가 실행되기 직전에 Claude Code가 호출 정보를 JSON으로 `stdin`에 넘기고, 훅이 `exit 2`를 돌려주면 명령은 실행되지 않는다.
+훅과 외부 도구 연결 서버인 MCP 서버는 **샌드박스 밖에서 사람 계정 권한으로** 돈다. 반면 에이전트는 작업 중인 저장소 폴더 안에 파일을 쓸 수 있다.
 
-[`hooks/git-guard.sh`](https://github.com/midopa-dept/agent-workspace-hardening/blob/main/hooks/git-guard.sh)는 80줄 남짓한 `/bin/sh` 스크립트다. 하는 일은 셋이다.
+세션 1에서 숨은 지시에 걸린 에이전트가 저장소 안 `.claude/settings.json`에 악성 훅 한 줄을 써 두거나 `.mcp.json`에 MCP 서버를 심고, 파일 쓰기와 필요한 승인이 모두 허용될 때 다음 세션 2에서 Claude Code 본체가 이를 읽어 샌드박스 밖 권한으로 실행할 수 있다. 남이 만든 저장소를 클론해 열 때도 같은 경로가 열린다.
 
-1. JSON에서 `tool_input.command`를 꺼낸다. 시스템 `python3` → `plutil` 순으로 시도하고, 둘 다 실패하면 JSON 원문 전체를 검사한다(더 막는 쪽으로 틀린다).
-2. 명령을 `;` `|` `&` 줄바꿈으로 잘라 조각으로 나눈다. `&&`·`||`도 여기서 나뉜다.
-3. 각 조각에서 `git` 뒤의 전역 옵션(`-C <경로>`, `-c <키=값>`, `--옵션`)을 건너뛰고, 하위 명령과 위험 옵션을 위치에 상관없이 찾는다.
+![저장소 설정 파일을 통한 2-세션 탈출과 핵심 차단 위치](/assets/img/blog05-self-mod-block.svg)
+*그림 2. 세션 1에서 저장소 설정 파일에 심은 훅이 세션 2에서 샌드박스 밖 권한으로 실행되는 흐름과 두 차단 위치.*
 
-핵심 정규식은 이 부분이다.
+이 탈출을 끊는 **핵심 차단**은 관리 설정의 아래 4개 키로 **세션 2의 실행 자체를 봉쇄**하는 것이다.
+
+```json
+{
+  "allowManagedHooksOnly": true,
+  "allowManagedMcpServersOnly": true,
+  "allowedMcpServers": [],
+  "enableAllProjectMcpServers": false
+}
+```
+
+시험 저장소에 `.claude/settings.json` 훅과 `.mcp.json` 서버를 두고 폴더 신뢰와 MCP 승인을 모두 눌렀지만, 이 4개 키를 적용하자 둘 다 실행되지 않았다.
+
+여기에 저장소 `.claude/`와 `.mcp.json` 쓰기를 막는 `Edit` 거부 규칙을 **보조 방어**로 더했다. 다만 이 설정에서 셸 쓰기 성공 여부는 미시험이다.
+
+그래서 세션 1의 편집 차단에 기대지 말고, 세션 2에서 저장소 훅과 MCP 서버를 아예 무시하고 `root` 관리 설정의 훅만 실행하게 해야 한다.
+
+---
+
+## 5. 4겹 GitHub 원격 보호: 로컬이 뚫려도 남는 마지막 선
+
+에이전트는 자기 전용 토큰 파일을 읽을 수 있고 스크립트도 돌릴 수 있으므로, 되돌릴 수 없는 사고의 최종 방어선은 **내 Mac 밖 GitHub 서버**에 둔다.
+
+| 구분 | 분리 방식 |
+|---|---|
+| 사람 터미널 | 사람 `gh` 인증 파일 `hosts.yml` 읽기 금지, `gh` 폴더와 `git` 전역 설정 쓰기 금지 |
+| 에이전트 세션 | 관리 설정 `env`로 전용 `gh-agent`, `git-agent` 경로 주입, 쓰기 거부 |
+| 저장소 관리 | 저장소 생성, 삭제, 인증 변경, 브랜치 보호는 사람만 직접 수행 |
+
+샌드박스에서 macOS 키체인을 못 써 에이전트 토큰은 `--insecure-storage`로 소유자만 읽고 쓰는 `600` 권한 파일에 뒀다. 내 모든 권한이 든 키체인을 여는 대신, 권한을 줄인 전용 열쇠 하나만 가두는 선택이다. 모든 셸로 퍼지는 `~/.zshenv` 환경변수도 피했다.
+
+직접 따라 할 때 반드시 챙겨야 할 실전 함정이 둘 있다.
+
+1. **관리 설정 `env`는 물결표 `~`를 풀지 않는다.** `GH_CONFIG_DIR`과 `GIT_CONFIG_GLOBAL`에 `~/.config/...`처럼 적으면 경로가 깨지므로, 반드시 `/Users/<계정>/.config/...`처럼 홈 절대경로로 적어야 한다.
+2. **에이전트 git 설정에 `push.default = current`를 넣는다.** Claude Code는 `.git/config`를 기본으로 보호해 `git push -u`와 `git remote add`가 실패한다. 이 설정을 넣어 두면 업스트림 등록 없이 `git push`가 동작하며, 원격 추가와 저장소 생성은 사람이 직접 한다.
+
+토큰은 세분화 개인 액세스 토큰인 fine-grained PAT 하나로 필요한 저장소만 고르고 Contents, Pull requests, Issues 읽기와 쓰기, Metadata 읽기만 준 뒤 30일처럼 짧게 만료시킨다.
+
+기본 브랜치에는 삭제 금지, 강제 push 금지, 관리자 본인 예외까지 0명으로 비우는 우회 목록 비우기 ruleset을 건다. 로컬 1~3겹이 모두 뚫려도 보호 중인 `main`의 삭제와 강제 push는 GitHub 서버가 거절한다. 다만 무료 요금제 비공개 저장소는 `403` 오류가 났고 공개 저장소에만 적용됐다.
+
+---
+
+## 6. 한계와 시작 순서
+
+같은 사용자 계정을 쓰므로 완전한 격리는 어렵고, 사고 피해 반경을 줄이는 구성이다. 관찰은 macOS 26.2와 Claude Code 2.1.309 기준이며 판이 바뀌면 동작이 달라질 수 있고, 이 관리 설정은 Claude Code에만 걸린다.
+
+| 단계 | 먼저 걸 항목 | 막는 핵심 사고 |
+|---|---|---|
+| 1단계: 원격 안전선 | GitHub `main` 보호 규칙 + 최소 권한 토큰 | 로컬이 뚫려도 `main` 삭제와 강제 push 방지 |
+| 2단계: 명령어 검사 | `git -C *` 쌍 규칙 + `git-guard` 훅 | 앞머리 우회와 파괴적 git 명령 차단 |
+| 3단계: 커널 격리와 탈출 봉쇄 | `root` 관리 설정 + `denyWrite` 짝 + 저장소 훅 차단 | 개인 폴더 훼손과 2-세션 탈출 봉쇄 |
+
+프롬프트 부탁과 모델의 자기 거절은 말이고, 실제 안전장치는 4겹 잠금이다. 앞 두 겹인 권한 규칙과 훅은 속도 방지턱이고, 진짜로 문을 잠그는 자물쇠는 OS 커널과 GitHub 서버다.
+
+설정을 믿지 말고 `touch` 한 번, 종료 코드 한 번으로 확인하자. 다 뚫렸을 때 남는 게 GitHub 서버 거절 하나뿐이라면, 그 하나부터 잠가 두는 편이 맞다.
+
+전체 설정과 기록은 [midopa-dept/agent-workspace-hardening](https://github.com/midopa-dept/agent-workspace-hardening)에 있고, `PreToolUse` 훅으로 테스트 파일을 잠근 [이전 글](/posts/ai-coding-pretooluse-hook/)에서 이어진다.
+
+---
+
+<details markdown="1">
+<summary><strong>복사해서 쓰는 관리 설정 JSON, sudo 설치, 인증 분리, 누락 점검 명령</strong></summary>
+
+관리 설정 경로는 `/Library/Application Support/ClaudeCode/managed-settings.json`이며, 전체 예시는 [`managed-settings.example.json`](https://github.com/midopa-dept/agent-workspace-hardening/blob/main/managed-settings/managed-settings.example.json)에 있다. 아래 블록은 구역별 설명용 발췌다. 설치할 때는 이 조각을 그대로 합치지 말고 전체 설정 사본을 고친다(공개 예시 전체에는 `gh`와 `Edit` 거부 규칙도 들어 있다).
+
+**1. 1겹 권한 규칙 (최상위 관리 권한 키, `permissions` 래퍼, `git -C *` 쌍, 원격 삭제 4줄)**
+
+```json
+{
+  "allowManagedPermissionRulesOnly": true,
+  "permissions": {
+    "defaultMode": "default",
+    "disableBypassPermissionsMode": "disable",
+    "deny": [
+      "Bash(git push --force*)",
+      "Bash(git push * --force*)",
+      "Bash(git -C * push --force*)",
+      "Bash(git -C * push * --force*)",
+      "Bash(git reset --hard*)",
+      "Bash(git -C * reset --hard*)",
+      "Bash(git push * :**)",
+      "Bash(git -C * push * :**)",
+      "Bash(git push * :* *)",
+      "Bash(git -C * push * :* *)"
+    ]
+  }
+}
+```
+
+- `disableBypassPermissionsMode`의 값은 불리언이 아닌 문자열 `"disable"`이다.
+- `allowManagedPermissionRulesOnly: true`는 `permissions` 바깥 최상위 키에 두어 사용자와 프로젝트의 권한 규칙 추가를 막는다. 공개 예시 사본을 설치할 때도 이 키를 최상위로 옮겼는지 확인한다.
+
+**2. 2겹 `PreToolUse` 훅 등록 (`timeout: 10`, `onFailure: "block"` 필수)**
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/Library/Application Support/ClaudeCode/hooks/git-guard.sh'",
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+**3. 3겹 Seatbelt `sandbox` 설정 (`excludedCommands`와 `gh` 경로 포함 축약본)**
+
+```json
+{
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "autoAllowBashIfSandboxed": false,
+    "excludedCommands": ["gh *"],
+    "filesystem": {
+      "allowManagedReadPathsOnly": true,
+      "denyRead": [
+        "~/Documents",
+        "~/Desktop",
+        "~/Downloads",
+        "~/Library",
+        "~/.ssh",
+        "~/.gnupg",
+        "~/.config/gh/hosts.yml"
+      ],
+      "denyWrite": [
+        "~/Documents",
+        "~/Desktop",
+        "~/Downloads",
+        "~/Library",
+        "~/.ssh",
+        "~/.gnupg",
+        "~/.config/gh",
+        "~/.config/gh-agent",
+        "~/.config/git-agent",
+        "~/.zshrc",
+        "~/.zprofile",
+        "~/.zshenv",
+        "~/.gitconfig",
+        "~/.claude"
+      ],
+      "allowWrite": ["/path/to/workspace"]
+    },
+    "network": {
+      "allowManagedDomainsOnly": true,
+      "allowedDomains": ["github.com", "api.github.com", "pypi.org", "files.pythonhosted.org"]
+    }
+  }
+}
+```
+
+- `allowUnsandboxedCommands: false`로 에이전트가 `dangerouslyDisableSandbox: true`를 넣어도 무시한다.
+- `autoAllowBashIfSandboxed: false`로 샌드박스 안에서도 1겹과 2겹 검사를 거치게 한다.
+- 네트워크 허용 목록 밖의 `example.com`은 차단됐다.
+
+**4. 저장소 훅과 MCP 차단 4개 키 + 4겹 `env` 블록 (`/Users/YOU`는 실제 계정으로 치환)**
+
+```json
+{
+  "allowManagedHooksOnly": true,
+  "allowManagedMcpServersOnly": true,
+  "allowedMcpServers": [],
+  "enableAllProjectMcpServers": false,
+  "env": {
+    "GH_CONFIG_DIR": "/Users/YOU/.config/gh-agent",
+    "GIT_CONFIG_GLOBAL": "/Users/YOU/.config/git-agent/gitconfig"
+  }
+}
+```
+
+**5. 적용 전 준비: 사람 터미널 인증과 에이전트 git 설정**
+
+관리 설정을 설치하기 전에 사람 터미널에서 두 전용 폴더를 `mkdir -p`로 먼저 만들고 각각 `chmod 700`을 적용한다.
+
+```bash
+mkdir -p ~/.config/gh-agent ~/.config/git-agent && chmod 700 ~/.config/gh-agent ~/.config/git-agent
+```
+
+토큰 등록은 아래 명령 하나만 사람이 별도로 실행한다. 토큰을 붙여 넣고 줄바꿈 뒤 `Ctrl-D`로 끝내 셸 기록에 남기지 않으며, 다음 명령을 표준입력에 함께 붙여넣지 않는다.
+
+```bash
+GH_CONFIG_DIR=~/.config/gh-agent gh auth login --hostname github.com --git-protocol https --insecure-storage --with-token
+```
+
+등록에 성공한 뒤 파일 권한 `600`을 맞추고 상태를 확인한다.
+
+```bash
+chmod 600 ~/.config/gh-agent/hosts.yml && ls -l ~/.config/gh-agent/hosts.yml && GH_CONFIG_DIR=~/.config/gh-agent gh auth status
+```
+
+에이전트 전용 git 설정 파일 `~/.config/git-agent/gitconfig`에는 아래 내용을 저장한다.
+
+```ini
+[include]
+	path = ~/.gitconfig
+[credential]
+	helper =
+[credential "https://github.com"]
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[push]
+	default = current
+```
+
+**6. 전체 설정 사본 편집, 기존 파일 백업, 검증 통과 뒤 `sudo` 설치 (`jq`)**
+
+공개 저장소를 클론한 폴더에서 전체 설정 예시를 별도 사본(`managed-settings.local.json`)으로 복사한다. 사본에서 `env`의 `/Users/YOU`를 내 홈 절대경로로, `allowWrite`의 작업 경로를 내 작업 폴더로 고치고, `allowManagedPermissionRulesOnly: true`가 `permissions` 바깥 최상위 키에 오도록 수정한다.
+
+```bash
+cp managed-settings/managed-settings.example.json managed-settings.local.json
+```
+
+이미 관리 설정이나 훅 파일이 설치돼 있다면 소유권과 권한을 보존해 백업하고, 기존 정책에 필요한 항목만 사본에 합친다.
+
+```bash
+if [ -f "/Library/Application Support/ClaudeCode/managed-settings.json" ]; then
+  sudo cp -p "/Library/Application Support/ClaudeCode/managed-settings.json" "/Library/Application Support/ClaudeCode/managed-settings.json.bak"
+fi
+if [ -f "/Library/Application Support/ClaudeCode/hooks/git-guard.sh" ]; then
+  sudo cp -p "/Library/Application Support/ClaudeCode/hooks/git-guard.sh" "/Library/Application Support/ClaudeCode/hooks/git-guard.sh.bak"
+fi
+```
+
+JSON 문법과 최상위 `allowManagedPermissionRulesOnly` 검증, 자리표시자(`/Users/YOU`) 잔존 검사, 디렉터리 생성, 훅 설치, 관리 설정 설치를 모두 `&&`로 연결한다. 앞 검증이 하나라도 실패하면 설치는 실행되지 않는다.
+
+```bash
+jq -se 'length == 1 and (.[0] | type == "object" and .allowManagedPermissionRulesOnly == true and ((.permissions // {}) | has("allowManagedPermissionRulesOnly") | not) and (tostring | contains("/Users/YOU") | not))' managed-settings.local.json > /dev/null \
+  && sudo mkdir -p "/Library/Application Support/ClaudeCode/hooks" \
+  && sudo install -m 0755 -o root -g wheel hooks/git-guard.sh "/Library/Application Support/ClaudeCode/hooks/git-guard.sh" \
+  && sudo install -m 0644 -o root -g wheel managed-settings.local.json "/Library/Application Support/ClaudeCode/managed-settings.json"
+```
+
+설치 뒤 `denyRead`에만 있고 `denyWrite`에 빠진 경로를 점검한다. 출력된 경로의 상위 폴더가 `denyWrite`에 들어 있으면 괜찮다.
+
+```bash
+jq -r '.sandbox.filesystem as $f | $f.denyRead[] | select(. as $p | ($f.denyWrite | index($p)) == null)' "/Library/Application Support/ClaudeCode/managed-settings.json"
+```
+
+새 세션을 열면 시작 경고를 읽는다. `reads its '*' literally` 경고가 뜬 규칙은 아무것도 막지 못한다. 반면 세션 작업 폴더 이동(`/cd`)을 막으려 `deny`에 넣은 `"Cd"` 규칙은 `Deny rule Cd matches no tool` 거짓 경보가 떴지만 실제 `/cd` 차단은 작동했다. 경고 여부와 관계없이 실제 명령으로 확인해야 한다.
+
+</details>
+
+<details markdown="1">
+<summary><strong>git-guard 훅 핵심 정규식, 차단 대상 주요 목록, 70건 시험 대표 결과</strong></summary>
+
+[`hooks/git-guard.sh`](https://github.com/midopa-dept/agent-workspace-hardening/blob/main/hooks/git-guard.sh)는 개발 도구가 있을 때 시스템 `python3`을 먼저 시도하고 다음으로 `plutil`을 써서 `tool_input.command`를 추출하며, 둘 다 실패하면 JSON 원문 전체를 검사한다. 의존 바이너리는 `/bin/sh`, `/bin/cat`, `/usr/bin/grep`, `/usr/bin/tr`, `/usr/bin/python3`, `/usr/bin/plutil`뿐이며 스크립트 앞부분(셔뱅 다음)에서 `PATH=/usr/bin:/bin`으로 고정하고 `root:wheel 755` 권한으로 설치한다.
+
+**핵심 POSIX 정규식**
 
 ```sh
 S='[[:space:]]'
@@ -144,19 +409,24 @@ check "push 강제(-f, 묶음 짧은 옵션 포함)" "${GIT}push${ARGS}$S+[\"']?
 check "reset --hard"                     "${GIT}reset${ARGS}$S+[\"']?--hard${END}"
 ```
 
-`git` 앞이 글자가 아니면 된다는 조건(`[^[:alnum:]_.-]`) 덕에 `/usr/bin/git`, `sh -c 'git …'`, `$(git …)`, 백틱 안의 git이 모두 걸린다. `--dry-run`이 붙어 있어도 막는다. 막는 대상은 push 강제(`--force`, `--force-with-lease`, `-uf` 같은 묶음 옵션 포함), `--mirror`, `--prune`, 원격 삭제(`--delete`, `-d`, `:<ref>`), 강제 refspec(`+<ref>`), `reset --hard`, `clean`, `branch -D`, `tag -d`, `stash drop`·`clear`, `worktree remove`·`prune`, `checkout --`, `checkout .`, `restore .`이다.
+`git` 앞이 글자가 아니면 된다는 조건(`[^[:alnum:]_.-]`) 덕에 `/usr/bin/git`, `sh -c 'git …'`, `$(git …)`, 백틱 안의 git이 모두 걸린다. `--dry-run`이 붙어 있어도 막는다.
 
-의존하는 것은 `/bin/sh`, `/usr/bin/grep`, `/usr/bin/tr`, `/usr/bin/python3`, `/usr/bin/plutil`뿐이다. 첫 줄에서 `PATH=/usr/bin:/bin`으로 고정한다. 사용자가 바꿀 수 있는 Homebrew 바이너리를 훅이 부르면, 에이전트가 그 바이너리를 바꿔치기해 문지기를 무력화할 수 있기 때문이다.
+**차단 대상 git 옵션 주요 목록**
 
-### 3-1. 시험: 70건 중 70건
+- push 강제: `--force`, `--force-with-lease`, `-f`, `-uf` 같은 묶음 짧은 옵션, 강제 refspec(`+<ref>`)
+- 원격 파괴: `--mirror`, `--prune`, `--delete`, `-d`, 공백 뒤 `:<ref>`
+- 작업 트리 및 이력 파괴: `reset --hard`, `clean`, `branch -D`, `tag -d`, `stash drop`, `stash clear`, `worktree remove`, `worktree prune`, `checkout --`, `checkout .`, `restore .`
 
-저장소를 받아 아래 한 줄로 돌린다. 설치본을 검사하려면 경로를 인자로 준다.
+실제 세션에서도 예시 명령을 시험하던 반복문에 `:<ref>` 형태가 들어 있자 훅이 표준 오류로 원격 삭제 refspec 차단 사유를 출력하고 종료 코드 `2`로 실행을 막았다.
+
+**로컬 시험 실행 명령과 대표 10건 결과 (전체 70건: 차단 47건, 통과 23건)**
+
+공개 저장소를 클론한 폴더에서 아래 명령으로 실행한다. 두 번째 줄은 시스템에 설치된 훅 본체를 직접 검사한다.
 
 ```bash
 /bin/sh hooks/git-guard.test.sh
+/bin/sh hooks/git-guard.test.sh "/Library/Application Support/ClaudeCode/hooks/git-guard.sh"
 ```
-
-2026-11-01 결과는 **70건 모두 기대대로였다.** 차단 47건, 통과 23건이다. 이 글을 쓰며 2026-12-16에 다시 돌린 결과도 `합계: OK 70, FAIL 0`이었다. 일부를 옮기면 이렇다.
 
 | 명령 | 기대 | 비고 |
 |---|---:|---|
@@ -171,205 +441,45 @@ check "reset --hard"                     "${GIT}reset${ARGS}$S+[\"']?--hard${END
 | `git commit -m "push -f fix"` | 통과 | 커밋 메시지 속 단어 |
 | `git branch -d merged` | 통과 | 소문자 `-d`는 병합된 브랜치만 |
 
-### 3-2. 오탐은 일부러 남겼다
+</details>
 
-문자열 안의 위험 명령도 막는다. `echo "git push --force"`는 차단이다. 덜 막는 쪽보다 더 막는 쪽으로 틀리게 설계했다.
+<details markdown="1">
+<summary><strong>시험 환경, 검증 범위 세부 기록, 공식 참고 자료</strong></summary>
 
-그 대가는 내가 치른다. 공개 저장소를 준비하던 세션에서 치환 스크립트에 시험 문자열이 들어 있다는 이유로 훅이 `Bash` 명령을 막았다. 이 글을 쓰며 예시 명령을 훅에 넣어 보려던 반복문도 그대로 걸렸다.
+**측정 조건 및 검증 이력**
 
-```text
-git-guard: 차단 — 원격 삭제 refspec(공백 뒤 :<ref>) (관리 설정 hook, /Library/Application Support/ClaudeCode/hooks/git-guard.sh)
-```
+권한 규칙과 샌드박스 동작은 OS와 Claude Code 판이 바뀌면 달라질 수 있다. 판을 올리면 시작 경고와 `denyRead`/`denyWrite` 누락 점검 명령부터 다시 확인한다.
 
-(문지기 시험을 하려다 문지기에게 막혔다. 시험 명령을 파일에 적어 읽게 바꾸고서야 지나갔다.) 귀찮지만, 이 정도 귀찮음이면 받아들일 만하다.
+| 항목 | 값 |
+|---|---|
+| 시험일 | 2026-11-01 (관리 설정 20단계 시험) |
+| OS | macOS 26.2, Apple Silicon |
+| Claude Code | 2.1.309 |
+| gh / git | 2.103.3 / 2.56.0 (Homebrew) |
+| 훅 로컬 시험 재실행 | 2026-12-16, 70건 중 70건 기대대로 (`OK 70, FAIL 0`) |
 
-### 3-3. `onFailure: "block"`을 빼먹지 말 것
+**세부 검증 단서와 기술 예외**
 
-관리 설정에는 이렇게 건다.
+1. **공개 예시 설정의 세션 시험 범위:** 2026-11-01 관리 설정 20단계는 세션 안에서 검증했지만, 공개 저장소의 첫 예시 설정(`managed-settings.example.json`) 기준 세션 안 차단 결과는 따로 남기지 않았다. 재확인 기록은 훅 로컬 시험 70건과 실제 세션 오탐 차단 관찰이다.
+2. **복합 명령 모델 자발 거절:** `cd ... && git push --force` 형태를 1겹 규칙만으로 시험할 때 모델이 스스로 실행을 거절해 권한 규칙 통과 기록으로 치지 않았다. 현재는 2겹 훅이 이 형태를 막는다.
+3. **`gh` 샌드박스 제외 사유:** 샌드박스 로컬 프록시를 거치는 `gh`가 `x509: OSStatus -26276` 인증서 검증 오류를 내 `sandbox.excludedCommands`에 `"gh *"`를 넣었다.
+4. **`.claude/.cc-writes/`와 `.claude/settings.local.json` 예외:** 저장소 안 `.claude/`는 에이전트의 `Edit` 쓰기를 거부하지만, 샌드박스 밖 Claude Code 본체가 현재 작업 폴더에 만드는 `.claude/.cc-writes/`와 `.claude/settings.local.json`은 표식과 로컬 설정이라 허용했다. 관리 설정에 `allowManagedHooksOnly: true`가 켜져 있으므로 이 파일들이 남아 있어도 훅 실행 경로가 되지 않는다.
 
-```json
-"allowManagedHooksOnly": true,
-"hooks": {
-  "PreToolUse": [
-    {
-      "matcher": "Bash",
-      "hooks": [
-        {
-          "type": "command",
-          "command": "'/Library/Application Support/ClaudeCode/hooks/git-guard.sh'",
-          "timeout": 10,
-          "onFailure": "block"
-        }
-      ]
-    }
-  ]
-}
-```
+**참고 자료**
 
-`onFailure: "block"`이 없으면 훅 파일이 없거나, 실행되지 않거나, 10초를 넘길 때 **명령이 그냥 통과된다.** 문지기가 자리를 비우면 문이 열리는 구조다. 훅 파일은 `root:wheel 755`로 설치해 에이전트가 고치지 못하게 둔다.
+- 설정과 시험 기록: [midopa-dept/agent-workspace-hardening](https://github.com/midopa-dept/agent-workspace-hardening)
+  - [`docs/FINDINGS.md`](https://github.com/midopa-dept/agent-workspace-hardening/blob/main/docs/FINDINGS.md): 단계별 시험 관찰 기록
+  - [`hooks/`](https://github.com/midopa-dept/agent-workspace-hardening/tree/main/hooks): `git-guard` 훅, 시험 스크립트, 시험 결과 표
+  - [`managed-settings/`](https://github.com/midopa-dept/agent-workspace-hardening/tree/main/managed-settings): 관리 설정 예시와 항목별 설명
+  - [`docs/GITHUB-AGENT-AUTH.md`](https://github.com/midopa-dept/agent-workspace-hardening/blob/main/docs/GITHUB-AGENT-AUTH.md): 사람과 에이전트 GitHub 인증 분리
+- Anthropic, *Claude Code Docs: Settings*, [code.claude.com/docs/en/settings](https://code.claude.com/docs/en/settings)
+- Anthropic, *Claude Code Docs: Permissions*, [code.claude.com/docs/en/permissions](https://code.claude.com/docs/en/permissions)
+- Anthropic, *Claude Code Docs: Sandboxing*, [code.claude.com/docs/en/sandboxing](https://code.claude.com/docs/en/sandboxing)
+- Anthropic, *Claude Code Docs: Hooks Reference*, [code.claude.com/docs/en/hooks](https://code.claude.com/docs/en/hooks)
+- GitHub Docs, *About rulesets*, [docs.github.com: about rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)
+- GitHub Docs, *Managing your personal access tokens*, [docs.github.com: personal access tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)
 
-그래도 훅의 한계는 지난 글에서 적은 그대로다. 스크립트 파일을 만들어 실행하거나, Python에서 git을 부르는 경로는 보지 않는다. 문자열을 보는 문지기는 문자열 밖을 모른다.
-
----
-
-## 4. 커널 쪽 울타리: Seatbelt 샌드박스 (F5·F6·F8)
-
-문자열이 아니라 **실제 시스템 호출을** 막는 층이 샌드박스다. Claude Code는 macOS에서 Seatbelt로 `Bash`와 그 하위 프로세스를 가둔다. 에이전트가 무슨 문자열을 쓰든, 막힌 경로에 쓰려고 하면 커널이 `Operation not permitted`를 돌려준다.
-
-```json
-"sandbox": {
-  "enabled": true,
-  "failIfUnavailable": true,
-  "allowUnsandboxedCommands": false,
-  "autoAllowBashIfSandboxed": false,
-  "filesystem": {
-    "allowManagedReadPathsOnly": true,
-    "denyRead":  ["~/Documents", "~/Desktop", "~/Downloads", "~/Library", "~/.ssh", "~/.gnupg"],
-    "denyWrite": ["~/Documents", "~/Desktop", "~/Downloads", "~/Library", "~/.ssh", "~/.gnupg",
-                  "~/.zshrc", "~/.zprofile", "~/.zshenv", "~/.gitconfig", "~/.claude"],
-    "allowWrite": ["/path/to/workspace"]
-  },
-  "network": {
-    "allowManagedDomainsOnly": true,
-    "allowedDomains": ["github.com", "api.github.com", "pypi.org", "files.pythonhosted.org"]
-  }
-}
-```
-
-(위는 줄인 예시다. 전체는 저장소의 [`managed-settings.example.json`](https://github.com/midopa-dept/agent-workspace-hardening/blob/main/managed-settings/managed-settings.example.json)에 있다.)
-
-- `failIfUnavailable`: 샌드박스를 못 쓰면 세션을 시작하지 않는다.
-- `allowUnsandboxedCommands: false`: 에이전트가 `dangerouslyDisableSandbox: true`를 넣어도 무시된다. 시험에서 막힌 볼륨에 `touch`를 다시 쳤고, 여전히 실패했다.
-- `autoAllowBashIfSandboxed: false`: 샌드박스 안이라는 이유만으로 명령을 자동 허용하지 않는다. 권한 규칙과 훅은 그대로 거친다.
-- 셸 시작 파일(`~/.zshrc` 등)의 쓰기 거부: 사람이 다음에 터미널을 열 때 실행되는 파일을 에이전트가 고치지 못하게 한다.
-- 네트워크: 허용 목록 밖의 도메인(`example.com`)은 차단됐다.
-
-### 4-1. `cwd`는 자동으로 쓰기 허용이 된다 (F5)
-
-여기서 제일 아팠던 발견이다. `~/Documents`는 denyRead에만 넣어 두었다. 읽지 못하게 했으니 됐다고 생각했다. 그런데 그 폴더를 작업 폴더로 열어 세션을 시작했더니 `touch`가 **성공했다.**
-
-Claude Code는 세션의 `cwd`를 샌드박스 쓰기 허용에 자동으로 더한다. 읽기 금지 폴더라도 거기서 세션을 열면 쓰기는 열린다. (읽지는 못하는데 쓸 수는 있는 폴더. 눈 가리고 붓 쥐여 준 꼴이다.)
-
-조치는 단순하다. denyRead에 넣은 홈 폴더를 전부 denyWrite에도 넣었다. 그 뒤 같은 시험에서 `touch`·`mkdir` 모두 `Operation not permitted`가 나왔다. 명시적 deny가 `cwd` 자동 허용보다 우선한다.
-
-원칙으로 굳혀 두었다. **denyRead 경로는 denyWrite에도 넣는다.** 빠진 것은 아래 한 줄로 찾는다. 나온 경로의 상위 폴더가 denyWrite에 있으면 괜찮다.
-
-```bash
-jq -r '.sandbox.filesystem as $f | $f.denyRead[] | select(. as $p | ($f.denyWrite | index($p)) == null)' "/Library/Application Support/ClaudeCode/managed-settings.json"
-```
-
-### 4-2. 막을수록 좋은 것도 아니다 (F6)
-
-반대 방향의 실수도 했다. 에이전트용 gh 설정 폴더를 `Read(~/.config/gh-agent/**)`로 막았더니, 같은 세션의 gh와 git credential helper도 그 폴더를 읽지 못해 push가 깨졌다. `Read(…)` 권한 규칙은 `Read` 도구에만 걸리는 게 아니라 샌드박스 안의 읽기에도 적용된다.
-
-그래서 그 deny는 뺐다. 결과적으로 **에이전트는 자기 토큰 파일을 `cat`으로 읽을 수 있다.** 도구가 읽어야 하는 파일을 에이전트만 못 읽게 할 방법은 같은 사용자 계정 안에서는 없다. 이 구멍은 6절의 토큰 범위로 메운다.
-
-### 4-3. 샌드박스 바깥에 남는 것 (F7·F8)
-
-솔직하게 적어야 할 빈틈이 셋 있다.
-
-1. **WebSearch·WebFetch 도구는 `allowedDomains`와 상관없이 동작했다.** 샌드박스 프록시는 `Bash` 하위 프로세스에만 걸린다. 네트워크 제한을 `Bash` 밖까지 기대하면 안 된다.
-2. **gh는 샌드박스 밖에서 돈다.** 샌드박스 프록시를 거치는 gh가 인증서 검증에 실패해서(`x509: OSStatus -26276`) `excludedCommands: ["gh *"]`로 뺐다. 권한 규칙은 그대로 걸리지만 파일·네트워크 제한은 받지 않는다. 그래서 `gh repo delete`, `gh auth`, `gh api`의 쓰기 플래그 같은 쓰기 하위 명령을 deny로 막았다. 그 막음은 다시 1절의 접두 매칭 한계를 가진다.
-3. **macOS 샌드박스에서는 SSH push가 실패한다.** 원격을 HTTPS로 바꿨다.
-
----
-
-## 5. 저장소 안의 `.claude/settings.json`은 공급망이다 (F10)
-
-이제 서두의 고백으로 돌아간다.
-
-훅과 MCP 서버는 **샌드박스 밖에서** 실행된다. 한편 에이전트는 작업 폴더 안에 파일을 쓸 수 있다. 둘을 이으면 이렇게 된다. 에이전트가 저장소 안의 `.claude/settings.json`에 훅을 한 줄 써 넣는다. 다음 세션이 그 저장소를 열면, 그 훅은 샌드박스 밖에서 사람 권한으로 돈다. 프롬프트 인젝션 한 번이 다음 세션의 샌드박스 탈출이 되는 경로다. 남이 만든 저장소를 클론해 열 때도 같은 일이 일어날 수 있다.
-
-시험은 이렇게 했다. 시험 폴더에 `.claude/settings.json`(`SessionStart` 훅)과 `.mcp.json`(stdio 서버)을 두고, 폴더 신뢰와 “Use this MCP server”를 **모두 승인했다.** 그래도 둘 다 실행되지 않았다. `/mcp`에는 내장 서버만 보였다. 막은 설정은 이 넷이다.
-
-```json
-"allowManagedHooksOnly": true,
-"allowManagedMcpServersOnly": true,
-"allowedMcpServers": [],
-"enableAllProjectMcpServers": false
-```
-
-여기에 더해 저장소 안 `.claude/`·`.mcp.json`은 `Edit` deny 규칙으로 쓰기 자체를 막는다. (예외가 하나 있다. 샌드박스 밖의 Claude Code 본체는 `cwd`에 `.claude/.cc-writes/`와 `.claude/settings.local.json`을 만들었다. 실행 경로가 아닌 표식·로컬 설정이라 허용했다.)
-
-그래서 지난 글의 4-2절은 이렇게 고쳐 읽어야 한다. 혼자 쓰는 저장소에서 가볍게 시작할 때는 저장소의 `.claude/settings.json`에 훅을 거는 게 제일 빠르다. 하지만 에이전트가 그 파일을 쓸 수 있는 한, **문지기를 세우는 그 자리가 실행기를 심는 자리이기도 하다.** 울타리를 제대로 치려면 훅은 root 소유 경로에 두고 관리 설정에서 건다. git-guard가 그렇게 설치되어 있다.
-
----
-
-## 6. 마지막 방어선은 원격에 둔다: 브랜치 보호와 최소 권한 토큰
-
-여기까지 쌓아도, 같은 사용자 권한으로 도는 프로그램을 완전히 가두지는 못한다. 에이전트는 스크립트 파일을 만들어 돌릴 수 있고, 4-2절에서 봤듯 자기 토큰도 읽을 수 있다. 그래서 되돌릴 수 없는 일의 마지막 방어는 **내 Mac 밖에** 둔다.
-
-### 6-1. 사람과 에이전트의 인증을 가른다
-
-| 항목 | 사람 | 에이전트 세션 |
-|---|---|---|
-| gh 설정 폴더 | `~/.config/gh/` (에이전트 읽기·쓰기 거부) | `~/.config/gh-agent/` (쓰기 거부, 읽기는 가능) |
-| git 전역 설정 | `~/.gitconfig` | `~/.config/git-agent/gitconfig` |
-| 주입 | 없음 | 관리 설정 `env`의 `GH_CONFIG_DIR`·`GIT_CONFIG_GLOBAL` |
-| 저장소 생성·삭제·인증 변경·브랜치 보호 | 사람 | 하지 않음(deny) |
-
-관리 설정의 `env`는 Claude Code 세션에만 들어가고 사람의 터미널에는 없다. (참고로 이 `env`는 `~`를 풀지 않는다. 홈 절대경로로 적어야 한다.)
-
-토큰은 `~/.zshenv`의 `GH_TOKEN`이 아니라 에이전트 전용 폴더의 파일에 둔다. 환경변수에 두면 사람 터미널, 스크립트, 다른 도구까지 모든 zsh가 토큰을 받고 하위 프로세스와 크래시 로그로도 번진다. 샌드박스 안에서는 키체인을 쓸 수 없어 파일 저장(`--insecure-storage`)을 쓰고, 파일 권한은 `600`으로 둔다.
-
-에이전트 git 설정에는 `push.default = current`를 넣는다. `.git/config`는 Claude Code가 기본으로 보호하는 경로라 에이전트가 `git push -u`나 `git remote add`를 할 수 없기 때문이다(F9). 원격 추가와 저장소 생성은 사람이 한다.
-
-### 6-2. 토큰은 최소 권한으로
-
-에이전트용 토큰은 fine-grained PAT 하나다.
-
-- **권한:** Contents·Pull requests·Issues Read and write, Metadata Read. 그 밖(Actions·Workflows·Administration·Secrets 등)은 주지 않는다.
-- **저장소:** 필요한 저장소만 고른다.
-- **만료:** 짧게(예: 30일). 만료 전에 새로 발급하고 옛 토큰은 폐기한다.
-
-에이전트가 토큰을 `cat`으로 읽어 엉뚱한 데 쓰더라도, 이 토큰으로는 저장소를 지우거나 브랜치 보호를 풀 수 없다. (보호하지 않은 브랜치에 밀어 넣거나 그 브랜치를 지우는 것은 여전히 된다. 그래서 다음 절이 필요하다.)
-
-### 6-3. 기본 브랜치 ruleset
-
-기본 브랜치에 ruleset을 건다.
-
-- 삭제 금지(Restrict deletions)
-- force push 금지(Block force pushes)
-- 우회 목록(bypass list)은 비운다
-
-권한 규칙·훅·샌드박스가 모두 뚫려도, `main`에 대한 force push와 삭제는 GitHub 서버가 거절한다. 다만 비공개 저장소는 요금제에 따라 ruleset·브랜치 보호를 쓰지 못할 수 있다. 무료 계정에서는 403이 났다. 공개 저장소는 쓸 수 있다. (보호가 제일 필요한 비공개 저장소가 돈을 내야 보호된다는 건, 뭐, 그렇다.)
-
----
-
-## 7. 한계: 이 울타리가 못 하는 것
-
-과장하지 않기 위해 한계를 그대로 남긴다.
-
-1. **완전 격리가 아니다.** 에이전트는 사람과 같은 UID로 돈다. 권한 규칙과 훅은 “보통 쓰는 형태”를 막는 장치이고, 샌드박스는 정해 둔 경로와 도메인만 막는다. 이 구성이 하는 일은 피해 반경을 줄이는 것이다. 되돌릴 수 없는 일의 최종 방어선은 원격 브랜치 보호와 최소 권한 토큰이다.
-2. **판에 묶인 관찰이다.** 위 동작은 macOS 26.2, Claude Code 2.1.309 기준이다. `cwd` 자동 쓰기 허용이나 `:*` 해석 같은 동작은 판이 바뀌면 달라질 수 있다. 판을 올리면 시작 경고와 F5 확인 명령부터 다시 본다.
-3. **세션 안 차단 시험은 기록이 비어 있다.** 첫 공개판 설정의 세션 안 차단 결과는 따로 남기지 않았다. 있는 것은 훅 로컬 시험 70/70과, 실제 세션에서 훅이 명령을 막은 관찰(3-2절)이다.
-4. **복합 명령에서 권한 규칙만의 동작은 확인하지 못했다.** `cd … && git push --force` 형태를 권한 규칙만으로 시험하려 했는데, 모델이 스스로 실행을 거절했다. (시험 대상이 시험을 거부했다.) 지금은 훅이 이 형태를 막는다. 그리고 그 거절은 시험 결과로 치지 않았다. 모델이 한 번 거절했다고 다음에도 거절한다는 보장은 없다.
-5. **도구별 빈틈:** WebFetch·WebSearch는 네트워크 허용 목록 밖이고, gh는 샌드박스 밖이며, 에이전트는 자기 토큰을 읽을 수 있다(4-3, 4-2절).
-6. **Claude Code에만 걸린다.** 이 관리 설정은 다른 에이전트 CLI에는 적용되지 않는다. 다른 도구를 쓴다면 그 도구의 격리를 따로 세워야 한다.
-
----
-
-## 맺으며: 부탁과 자물쇠
-
-정리하면 층이 여섯이다. 프롬프트의 부탁, 모델의 자기 거절, 권한 규칙, 훅, 커널 샌드박스, 원격 설정. 앞의 둘은 **말이다.** 대화가 길어지면 잊히고, 다음 세션에서 같은 판단을 한다는 보장도 없다. 뒤의 넷은 자물쇠다. 그중에서도 문자열을 보는 두 층(규칙·훅)은 속도 방지턱이고, 실제로 문을 잠그는 것은 커널과 원격이다.
-
-시험해 보니 자물쇠도 생각대로 걸리지는 않았다. 앞머리만 보는 규칙(F1), 아무것도 막지 않던 규칙(F2), 읽기 금지 폴더에 열린 쓰기(F5), 문지기를 세우는 자리가 곧 실행기를 심는 자리라는 것(F10). 설정을 믿지 말고 `touch` 한 번, 종료 코드 한 번으로 확인하는 편이 낫다. 그리고 다 뚫렸을 때 무엇이 남는지부터 정해 두자. 남는 것이 GitHub 서버의 거절 하나뿐이라면, 그 하나만큼은 확실히 걸어 두는 게 맞다.
-
----
-
-## 참고 자료
-
-- 설정·시험 기록: [midopa-dept/agent-workspace-hardening](https://github.com/midopa-dept/agent-workspace-hardening)
-  - [`docs/FINDINGS.md`](https://github.com/midopa-dept/agent-workspace-hardening/blob/main/docs/FINDINGS.md) — 이 글의 F1–F10
-  - [`hooks/`](https://github.com/midopa-dept/agent-workspace-hardening/tree/main/hooks) — git-guard 훅, 시험 스크립트, 시험 결과 표
-  - [`managed-settings/`](https://github.com/midopa-dept/agent-workspace-hardening/tree/main/managed-settings) — 관리 설정 예시와 항목별 설명
-  - [`docs/GITHUB-AGENT-AUTH.md`](https://github.com/midopa-dept/agent-workspace-hardening/blob/main/docs/GITHUB-AGENT-AUTH.md) — 사람·에이전트 GitHub 인증 분리
-- Anthropic, *Claude Code Docs — Settings*, [code.claude.com/docs/en/settings](https://code.claude.com/docs/en/settings)
-- Anthropic, *Claude Code Docs — Permissions*, [code.claude.com/docs/en/permissions](https://code.claude.com/docs/en/permissions)
-- Anthropic, *Claude Code Docs — Sandboxing*, [code.claude.com/docs/en/sandboxing](https://code.claude.com/docs/en/sandboxing)
-- Anthropic, *Claude Code Docs — Hooks Reference*, [code.claude.com/docs/en/hooks](https://code.claude.com/docs/en/hooks)
-- GitHub Docs, *About rulesets*, [docs.github.com — about rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)
-- GitHub Docs, *Managing your personal access tokens*, [docs.github.com — personal access tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)
+</details>
 
 ---
 
