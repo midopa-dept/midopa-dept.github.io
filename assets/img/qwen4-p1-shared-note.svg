@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1204" width="720" height="1204" role="img" aria-labelledby="t2 d2">
+  <title id="t2">공유 메모지 1장: 지우지 않고 계속 덧붙인다</title>
+  <desc id="d2">“파이썬에서 리스트를 뒤집는 법” 질문이 1호차부터 40호차까지 지나는 동안, 각 칸은 그 칸의 안내원이 그 칸 전문가 256명 중 8명만 불러 계산하고 그 결과를 공유 메모지 아래에 한 줄씩 더한다. 앞 줄은 지우지 않는다. 마지막에 다 쌓인 메모지를 보고 reverse를 출력한다.</desc>
+  <defs>
+    <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="ag2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#15803D"/>
+    </marker>
+  </defs>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+    <rect x="1" y="1" width="718" height="1202" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+
+    <text x="36" y="54" font-size="24" font-weight="700" fill="#0F172A">공유 메모지 1장, 지우지 않고 덧붙인다</text>
+
+    <!-- 오해 vs 실제 -->
+    <rect x="36" y="76" width="300" height="54" rx="10" fill="#FEF2F2" stroke="#FCA5A5"/>
+    <circle cx="64" cy="103" r="14" fill="#DC2626"/>
+    <path d="M58,97 L70,109 M70,97 L58,109" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+    <text x="88" y="110" font-size="19" fill="#991B1B">칸마다 지우고 새로 쓴다</text>
+    <rect x="352" y="76" width="332" height="54" rx="10" fill="#F0FDF4" stroke="#86EFAC"/>
+    <circle cx="380" cy="103" r="14" fill="#15803D"/>
+    <circle cx="380" cy="103" r="6.5" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+    <text x="404" y="110" font-size="19" fill="#14532D">앞 줄은 두고 아래에 덧붙인다</text>
+
+    <!-- 열 제목 -->
+    <text x="36" y="164" font-size="17" font-weight="700" fill="#475569">기차 칸</text>
+    <text x="440" y="164" font-size="17" font-weight="700" fill="#B45309">공유 메모지</text>
+
+    <!-- 메모지 (한 장, 아래로 길어짐) -->
+    <rect x="440" y="176" width="244" height="826" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+
+    <!-- 0. 출발 -->
+    <rect x="36" y="176" width="364" height="70" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="56" y="203" font-size="16" fill="#475569">출발 질문</text>
+    <text x="56" y="232" font-size="18" font-weight="700" fill="#0F172A">“파이썬에서 리스트를 뒤집는 법”</text>
+    <line x1="402" y1="217" x2="436" y2="217" stroke="#475569" stroke-width="2.5" marker-end="url(#ah2)"/>
+    <text x="458" y="223" font-size="17" fill="#0F172A">질문 첫 단서</text>
+
+    <line x1="218" y1="248" x2="218" y2="272" stroke="#475569" stroke-width="2.5" marker-end="url(#ah2)"/>
+
+    <!-- 1. 1호차 (요약) 확대 -->
+    <rect x="36" y="276" width="364" height="212" rx="10" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.5"/>
+    <text x="56" y="309" font-size="20" font-weight="700" fill="#0369A1">1호차 · 요약 칸</text>
+    <text x="56" y="342" font-size="17" fill="#0F172A">① 앞 문맥 요약을 읽는다</text>
+    <line x1="402" y1="336" x2="436" y2="336" stroke="#15803D" stroke-width="2.5" marker-end="url(#ag2)"/>
+    <circle cx="460" cy="336" r="11" fill="#15803D"/>
+    <path d="M454,336 H466 M460,330 V342" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="478" y="342" font-size="17" font-weight="700" fill="#14532D">1호차 문맥 몫</text>
+    <text x="56" y="374" font-size="17" fill="#0F172A">② <tspan font-weight="700" fill="#0369A1">1호차 안내원</tspan>이 256명 중 8명만 부른다</text>
+    <g fill="#2563EB">
+      <rect x="56" y="386" width="24" height="24" rx="5"/>
+      <rect x="85" y="386" width="24" height="24" rx="5"/>
+      <rect x="114" y="386" width="24" height="24" rx="5"/>
+      <rect x="143" y="386" width="24" height="24" rx="5"/>
+      <rect x="172" y="386" width="24" height="24" rx="5"/>
+      <rect x="201" y="386" width="24" height="24" rx="5"/>
+      <rect x="230" y="386" width="24" height="24" rx="5"/>
+      <rect x="259" y="386" width="24" height="24" rx="5"/>
+    </g>
+    <text x="294" y="404" font-size="17" font-weight="700" fill="#2563EB">출근 8명</text>
+    <rect x="56" y="418" width="324" height="26" rx="5" fill="#E2E8F0"/>
+    <text x="218" y="437" font-size="16" fill="#334155" text-anchor="middle">나머지 248명은 휴식</text>
+    <text x="56" y="474" font-size="17" fill="#0F172A">③ 8명이 계산한 값을 메모에 더한다</text>
+    <line x1="402" y1="468" x2="436" y2="468" stroke="#15803D" stroke-width="2.5" marker-end="url(#ag2)"/>
+    <circle cx="460" cy="468" r="11" fill="#15803D"/>
+    <path d="M454,468 H466 M460,462 V474" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="478" y="474" font-size="17" font-weight="700" fill="#14532D">1호차 전문가 몫</text>
+
+    <line x1="218" y1="490" x2="218" y2="514" stroke="#475569" stroke-width="2.5" marker-end="url(#ah2)"/>
+
+    <!-- 2. 2·3호차 (요약) -->
+    <rect x="36" y="518" width="364" height="56" rx="10" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="56" y="553" font-size="18" fill="#0F172A"><tspan font-weight="700" fill="#0369A1">2·3호차 (요약)</tspan>  같은 방식</text>
+    <line x1="402" y1="547" x2="436" y2="547" stroke="#15803D" stroke-width="2.5" marker-end="url(#ag2)"/>
+    <circle cx="460" cy="547" r="11" fill="#15803D"/>
+    <path d="M454,547 H466 M460,541 V553" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="478" y="553" font-size="17" font-weight="700" fill="#14532D">2·3호차 몫</text>
+
+    <line x1="218" y1="576" x2="218" y2="600" stroke="#475569" stroke-width="2.5" marker-end="url(#ah2)"/>
+
+    <!-- 3. 4호차 (정독) -->
+    <rect x="36" y="604" width="364" height="214" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="56" y="637" font-size="20" font-weight="700" fill="#1D4ED8">4호차 · 정독 칸</text>
+    <text x="56" y="670" font-size="17" fill="#0F172A">① 앞 문맥에서 필요한 구간을 골라 대조</text>
+    <line x1="402" y1="664" x2="436" y2="664" stroke="#15803D" stroke-width="2.5" marker-end="url(#ag2)"/>
+    <circle cx="460" cy="664" r="11" fill="#15803D"/>
+    <path d="M454,664 H466 M460,658 V670" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="478" y="670" font-size="17" font-weight="700" fill="#14532D">원문 대조 몫</text>
+    <text x="78" y="696" font-size="16" fill="#334155">‘파이썬’ + ‘뒤집는’ 연결</text>
+    <text x="56" y="728" font-size="17" fill="#0F172A">② <tspan font-weight="700" fill="#1D4ED8">4호차 안내원</tspan> → 전문가 8명 출근</text>
+    <g fill="#2563EB">
+      <rect x="56" y="740" width="24" height="24" rx="5"/>
+      <rect x="85" y="740" width="24" height="24" rx="5"/>
+      <rect x="114" y="740" width="24" height="24" rx="5"/>
+      <rect x="143" y="740" width="24" height="24" rx="5"/>
+      <rect x="172" y="740" width="24" height="24" rx="5"/>
+      <rect x="201" y="740" width="24" height="24" rx="5"/>
+      <rect x="230" y="740" width="24" height="24" rx="5"/>
+      <rect x="259" y="740" width="24" height="24" rx="5"/>
+    </g>
+    <text x="294" y="758" font-size="17" font-weight="700" fill="#2563EB">출근 8명</text>
+    <text x="56" y="798" font-size="17" fill="#0F172A">③ 8명이 계산한 값을 메모에 더한다</text>
+    <line x1="402" y1="792" x2="436" y2="792" stroke="#15803D" stroke-width="2.5" marker-end="url(#ag2)"/>
+    <circle cx="460" cy="792" r="11" fill="#15803D"/>
+    <path d="M454,792 H466 M460,786 V798" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="478" y="798" font-size="17" font-weight="700" fill="#14532D">.reverse() 단서</text>
+
+    <line x1="218" y1="820" x2="218" y2="844" stroke="#475569" stroke-width="2.5" marker-end="url(#ah2)"/>
+
+    <!-- 4. 5~39호차 -->
+    <rect x="36" y="848" width="364" height="56" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="56" y="883" font-size="18" fill="#0F172A"><tspan font-weight="700" fill="#475569">5~39호차</tspan>  같은 방식</text>
+    <line x1="402" y1="877" x2="436" y2="877" stroke="#15803D" stroke-width="2.5" marker-end="url(#ag2)"/>
+    <circle cx="460" cy="877" r="11" fill="#15803D"/>
+    <path d="M454,877 H466 M460,871 V883" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="478" y="883" font-size="17" font-weight="700" fill="#14532D">5~39호차 몫</text>
+
+    <line x1="218" y1="906" x2="218" y2="930" stroke="#475569" stroke-width="2.5" marker-end="url(#ah2)"/>
+
+    <!-- 5. 40호차 (정독) -->
+    <rect x="36" y="934" width="364" height="68" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="56" y="975" font-size="20" font-weight="700" fill="#1D4ED8">40호차 · 정독 칸</text>
+    <line x1="402" y1="969" x2="436" y2="969" stroke="#15803D" stroke-width="2.5" marker-end="url(#ag2)"/>
+    <circle cx="460" cy="969" r="11" fill="#15803D"/>
+    <path d="M454,969 H466 M460,963 V975" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="478" y="975" font-size="17" font-weight="700" fill="#14532D">40호차 몫</text>
+
+    <!-- 출력 -->
+    <line x1="562" y1="1004" x2="562" y2="1032" stroke="#475569" stroke-width="2.5" marker-end="url(#ah2)"/>
+    <rect x="452" y="1036" width="220" height="52" rx="26" fill="#0F172A"/>
+    <text x="562" y="1069" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">출력: reverse</text>
+    <text x="36" y="1052" font-size="17" fill="#334155">40칸 몫이 다 쌓인 메모지를 보고</text>
+    <text x="36" y="1078" font-size="17" fill="#334155">다음 조각 하나를 고른다</text>
+
+    <!-- 하단 못 박기 -->
+    <rect x="36" y="1110" width="648" height="70" rx="10" fill="#F0FDF4" stroke="#86EFAC"/>
+    <circle cx="64" cy="1145" r="14" fill="#15803D"/>
+    <circle cx="64" cy="1145" r="6.5" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+    <text x="88" y="1152" font-size="19" fill="#14532D">지운 줄 <tspan font-weight="700">0개</tspan> · 덧붙인 칸 <tspan font-weight="700">40개</tspan></text>
+    <text x="664" y="1152" font-size="16" fill="#334155" text-anchor="end">잔차 스트림</text>
+  </g>
+</svg>

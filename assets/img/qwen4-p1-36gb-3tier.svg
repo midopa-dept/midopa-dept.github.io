@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1170" width="720" height="1170" role="img" aria-labelledby="t3 d3">
+  <title id="t3">36.2GB 모델 파일이 그래픽카드, 메인 램, SSD 세 곳에 나눠 놓이는 배치</title>
+  <desc id="d3">모델 파일 36.2GB는 40칸 핵심 부품과 입출력·가속층 3.3GB(GDN 30칸과 Attention 10칸 1.4GB, 안내원·공유 전문가 40쌍 0.2GB, 기본 단어장, 출력과 미리 짐작 가속층 등 1.7GB), 자주 쓰는 전문가 3,705명 7.7GB, 나머지 전문가 6,535명 13.7GB, 층별 단어 보조표 11.5GB로 나뉜다. 앞의 둘(약 11GB)은 12GB 그래픽카드에, 나머지 전문가는 32GB 메인 램에, 단어 보조표는 SSD에 두고 2호차에서 필요한 16개 행만 즉시 읽는다. 전문가 호출의 79.7%가 그래픽카드에서 처리되고, 전용 엔진(PolyStrata) 기준 순수 계산 47.7 tok/s, 본체가 검산하는 미리 짐작 가속을 켠 채팅 69.3 tok/s가 나온다.</desc>
+  <defs>
+    <marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+    <rect x="1" y="1" width="718" height="1168" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+
+    <text x="36" y="54" font-size="24" font-weight="700" fill="#0F172A">36.2GB 모델, 세 곳에 나눠 놓기</text>
+
+    <text x="36" y="98" font-size="17" font-weight="700" fill="#475569">모델 파일 36.2 GB</text>
+    <text x="412" y="98" font-size="17" font-weight="700" fill="#475569">놓이는 곳</text>
+
+    <!-- 왼쪽: 모델 파일 구성 -->
+    <!-- A -->
+    <rect x="36" y="112" width="340" height="176" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+    <circle cx="62" cy="138" r="13" fill="#2563EB"/>
+    <text x="62" y="144" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">A</text>
+    <text x="84" y="144" font-size="18" font-weight="700" fill="#0F172A">40칸 핵심 부품 + 입출력·가속층</text>
+    <text x="52" y="176" font-size="16" fill="#334155">GDN 30 + Attention 10 (1.4 GB)</text>
+    <text x="52" y="201" font-size="16" fill="#334155">안내원·공유전문가 40쌍 (0.2 GB)</text>
+    <text x="52" y="226" font-size="16" fill="#334155">기본 단어장, 출력과 미리 짐작</text>
+    <text x="52" y="251" font-size="16" fill="#334155">가속층 등 (1.7 GB)</text>
+    <text x="360" y="272" font-size="24" font-weight="700" fill="#1D4ED8" text-anchor="end">3.3 GB</text>
+    <!-- B -->
+    <rect x="36" y="296" width="340" height="200" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+    <circle cx="62" cy="322" r="13" fill="#0284C7"/>
+    <text x="62" y="328" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">B</text>
+    <text x="84" y="328" font-size="18" font-weight="700" fill="#0F172A">자주 쓰는 전문가</text>
+    <text x="84" y="356" font-size="17" fill="#334155">3,705명</text>
+    <text x="360" y="478" font-size="24" font-weight="700" fill="#0369A1" text-anchor="end">7.7 GB</text>
+    <!-- C -->
+    <rect x="36" y="520" width="340" height="250" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+    <circle cx="62" cy="546" r="13" fill="#D97706"/>
+    <text x="62" y="552" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">C</text>
+    <text x="84" y="552" font-size="18" font-weight="700" fill="#0F172A">나머지 대기 전문가</text>
+    <text x="84" y="580" font-size="17" fill="#334155">6,535명</text>
+    <text x="360" y="752" font-size="24" font-weight="700" fill="#B45309" text-anchor="end">13.7 GB</text>
+    <!-- D -->
+    <rect x="36" y="794" width="340" height="220" rx="10" fill="#DCFCE7" stroke="#15803D" stroke-width="1.5"/>
+    <circle cx="62" cy="820" r="13" fill="#15803D"/>
+    <text x="62" y="826" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">D</text>
+    <text x="84" y="826" font-size="18" font-weight="700" fill="#0F172A">층별 단어 보조표</text>
+    <text x="360" y="996" font-size="24" font-weight="700" fill="#15803D" text-anchor="end">11.5 GB</text>
+
+    <!-- 수평 연결 (교차 없음) -->
+    <line x1="378" y1="200" x2="407" y2="200" stroke="#475569" stroke-width="2.5" marker-end="url(#ah3)"/>
+    <line x1="378" y1="396" x2="407" y2="396" stroke="#475569" stroke-width="2.5" marker-end="url(#ah3)"/>
+    <line x1="378" y1="645" x2="407" y2="645" stroke="#475569" stroke-width="2.5" marker-end="url(#ah3)"/>
+    <line x1="378" y1="904" x2="407" y2="904" stroke="#475569" stroke-width="2.5" marker-end="url(#ah3)"/>
+
+    <!-- 오른쪽: VRAM -->
+    <rect x="412" y="112" width="272" height="384" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="428" y="145" font-size="19" font-weight="700" fill="#1D4ED8">12GB 그래픽카드 (VRAM)</text>
+    <text x="428" y="180" font-size="18" fill="#0F172A">A 3.3 + B 7.7 = <tspan font-weight="700">약 11 GB</tspan></text>
+    <text x="428" y="210" font-size="16" fill="#475569">남는 자리는 대화 작업공간</text>
+    <rect x="428" y="366" width="240" height="110" rx="8" fill="#2563EB"/>
+    <text x="548" y="400" font-size="16" fill="#DBEAFE" text-anchor="middle">전문가 호출의</text>
+    <text x="548" y="433" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">79.7%</text>
+    <text x="548" y="460" font-size="16" fill="#DBEAFE" text-anchor="middle">여기서 바로 처리</text>
+
+    <!-- 오른쪽: RAM -->
+    <rect x="412" y="520" width="272" height="250" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+    <text x="428" y="553" font-size="19" font-weight="700" fill="#B45309">32GB 메인 램 (RAM)</text>
+    <text x="428" y="587" font-size="18" fill="#0F172A">C <tspan font-weight="700">13.7 GB</tspan> 대기</text>
+    <text x="428" y="621" font-size="16" fill="#475569">필요할 때만</text>
+    <text x="428" y="645" font-size="16" fill="#475569">CPU가 꺼내 계산</text>
+
+    <!-- 오른쪽: SSD -->
+    <rect x="412" y="794" width="272" height="220" rx="10" fill="#F0FDF4" stroke="#15803D" stroke-width="2"/>
+    <text x="428" y="827" font-size="19" font-weight="700" fill="#15803D">SSD (직접 읽기)</text>
+    <text x="428" y="861" font-size="18" fill="#0F172A">D <tspan font-weight="700">11.5 GB</tspan> 통째로 안 올림</text>
+    <text x="428" y="895" font-size="16" fill="#475569">2호차에서 필요한</text>
+    <text x="428" y="919" font-size="16" fill="#475569">16개 행만 즉시 읽기</text>
+
+    <!-- 합계 -->
+    <text x="36" y="1054" font-size="20" font-weight="700" fill="#0F172A">3.3 + 7.7 + 13.7 + 11.5 = 36.2 GB</text>
+
+    <!-- 속도 -->
+    <rect x="36" y="1074" width="648" height="78" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="56" y="1102" font-size="16" fill="#475569">전용 엔진(PolyStrata) 기준</text>
+    <text x="56" y="1134" font-size="19" fill="#0F172A">순수 계산 <tspan font-weight="700">47.7</tspan> → 미리 짐작 가속 채팅 <tspan font-weight="700" fill="#2563EB">69.3 tok/s</tspan> <tspan font-size="16" fill="#475569">(본체 검산)</tspan></text>
+  </g>
+</svg>
