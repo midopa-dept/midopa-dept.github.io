@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1194" width="720" height="1194" role="img" aria-labelledby="tp3 dp3">
+  <title id="tp3">1GB의 역설: 전문가를 790명 더 올린 IQ3_XXS가 실제 채팅에서는 느려졌다</title>
+  <desc id="dp3">12GB 그래픽카드에 올린 선택 전문가는 4비트 기준선 3,705명, Q3_K 6,358명, IQ3_XXS 7,148명이다. VRAM 적중률은 79.70%에서 89.55%로 9.85%p 올랐지만 IQ3_XXS에서는 790명을 더 올리고도 90.85%로 1.30%p만 올랐다. 토큰당 CPU 전문가 처리 시간은 5.85ms에서 2.15ms로 줄었다가 IQ3_XXS에서 3.05ms로 42% 늘었다. 실제 채팅 속도는 69.30, 88.00, 83.20 tok/s로 IQ3_XXS가 Q3_K보다 4.80 tok/s 느렸다. 미리 짐작 가속을 끈 순수 계산 속도는 47.73, 55.86, 57.96 tok/s였다. CPU 전문가 시간에는 압축 해제 외 다른 연산도 포함된다.</desc>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+    <rect x="1" y="1" width="718" height="1192" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="36" y="54" font-size="24" font-weight="700" fill="#0F172A">1GB의 역설: 전문가는 늘었는데 느려졌다</text>
+    <text x="36" y="86" font-size="17" fill="#475569">12GB 그래픽카드(RX 6700 XT), 같은 엔진에서 잰 실측값</text>
+    <rect x="46" y="110" width="22" height="22" rx="4" fill="#94A3B8"/>
+    <text x="78" y="128" font-size="18" fill="#334155">4비트 기준선</text>
+    <rect x="236" y="110" width="22" height="22" rx="4" fill="#1D4ED8"/>
+    <text x="268" y="128" font-size="18" fill="#334155">Q3_K</text>
+    <rect x="376" y="110" width="22" height="22" rx="4" fill="#EA580C"/>
+    <text x="408" y="128" font-size="18" fill="#334155">IQ3_XXS</text>
+    <rect x="36" y="168" width="648" height="436" rx="12" fill="#F8FAFC" stroke="#BFDBFE" stroke-width="1.5"/>
+    <text x="56" y="206" font-size="20" font-weight="700" fill="#1D4ED8">기대한 이득: 갈수록 작아졌다</text>
+    <text x="56" y="248" font-size="19" font-weight="700" fill="#0F172A">VRAM에 올린 선택 전문가</text>
+    <text x="664" y="248" font-size="16" fill="#475569" text-anchor="end">전체 10,240명</text>
+    <text x="164" y="293" font-size="18" fill="#334155" text-anchor="end">4비트 기준선</text>
+    <rect x="176" y="268" width="280" height="34" rx="4" fill="#E2E8F0"/>
+    <rect x="176" y="268" width="101.309" height="34" rx="4" fill="#94A3B8"/>
+    <text x="468" y="293" font-size="18" font-weight="700" fill="#0F172A">3,705명</text>
+    <text x="164" y="339" font-size="18" fill="#334155" text-anchor="end">Q3_K</text>
+    <rect x="176" y="314" width="280" height="34" rx="4" fill="#E2E8F0"/>
+    <rect x="176" y="314" width="173.852" height="34" rx="4" fill="#1D4ED8"/>
+    <text x="468" y="339" font-size="18" font-weight="700" fill="#0F172A">6,358명</text>
+    <text x="664" y="339" font-size="18" font-weight="700" fill="#1D4ED8" text-anchor="end">+2,653명</text>
+    <text x="164" y="385" font-size="18" fill="#334155" text-anchor="end">IQ3_XXS</text>
+    <rect x="176" y="360" width="280" height="34" rx="4" fill="#E2E8F0"/>
+    <rect x="176" y="360" width="195.453" height="34" rx="4" fill="#EA580C"/>
+    <text x="468" y="385" font-size="18" font-weight="700" fill="#0F172A">7,148명</text>
+    <text x="664" y="385" font-size="18" font-weight="700" fill="#EA580C" text-anchor="end">+790명</text>
+    <text x="56" y="432" font-size="19" font-weight="700" fill="#0F172A">VRAM 적중률</text>
+    <text x="664" y="432" font-size="16" fill="#475569" text-anchor="end">전문가 호출 중 VRAM 처리 비율</text>
+    <text x="164" y="477" font-size="18" fill="#334155" text-anchor="end">4비트 기준선</text>
+    <rect x="176" y="452" width="280" height="34" rx="4" fill="#E2E8F0"/>
+    <rect x="176" y="452" width="223.16" height="34" rx="4" fill="#94A3B8"/>
+    <text x="468" y="477" font-size="18" font-weight="700" fill="#0F172A">79.70%</text>
+    <text x="164" y="523" font-size="18" fill="#334155" text-anchor="end">Q3_K</text>
+    <rect x="176" y="498" width="280" height="34" rx="4" fill="#E2E8F0"/>
+    <rect x="176" y="498" width="250.74" height="34" rx="4" fill="#1D4ED8"/>
+    <text x="468" y="523" font-size="18" font-weight="700" fill="#0F172A">89.55%</text>
+    <text x="664" y="523" font-size="18" font-weight="700" fill="#1D4ED8" text-anchor="end">+9.85%p</text>
+    <text x="164" y="569" font-size="18" fill="#334155" text-anchor="end">IQ3_XXS</text>
+    <rect x="176" y="544" width="280" height="34" rx="4" fill="#E2E8F0"/>
+    <rect x="176" y="544" width="254.38" height="34" rx="4" fill="#EA580C"/>
+    <text x="468" y="569" font-size="18" font-weight="700" fill="#0F172A">90.85%</text>
+    <text x="664" y="569" font-size="18" font-weight="700" fill="#EA580C" text-anchor="end">+1.30%p뿐</text>
+    <rect x="36" y="628" width="648" height="436" rx="12" fill="#FFFFFF" stroke="#FECACA" stroke-width="1.5"/>
+    <text x="56" y="666" font-size="20" font-weight="700" fill="#B91C1C">실제 결과: 속도가 거꾸로 돌아섰다</text>
+    <text x="56" y="708" font-size="19" font-weight="700" fill="#0F172A">CPU 전문가 처리 시간</text>
+    <text x="664" y="708" font-size="16" fill="#475569" text-anchor="end">ms/tok, 짧을수록 좋음</text>
+    <text x="164" y="753" font-size="18" fill="#334155" text-anchor="end">4비트 기준선</text>
+    <rect x="176" y="728" width="280" height="34" rx="4" fill="#94A3B8"/>
+    <text x="468" y="753" font-size="18" font-weight="700" fill="#0F172A">5.85</text>
+    <text x="164" y="799" font-size="18" fill="#334155" text-anchor="end">Q3_K</text>
+    <rect x="176" y="774" width="102.906" height="34" rx="4" fill="#1D4ED8"/>
+    <text x="468" y="799" font-size="18" font-weight="700" fill="#0F172A">2.15</text>
+    <text x="164" y="845" font-size="18" fill="#334155" text-anchor="end">IQ3_XXS</text>
+    <rect x="176" y="820" width="145.983" height="34" rx="4" fill="#EA580C"/>
+    <text x="468" y="845" font-size="18" font-weight="700" fill="#0F172A">3.05</text>
+    <text x="664" y="845" font-size="18" font-weight="700" fill="#B91C1C" text-anchor="end">+42%</text>
+    <text x="56" y="892" font-size="19" font-weight="700" fill="#0F172A">실제 채팅 속도</text>
+    <text x="664" y="892" font-size="16" fill="#475569" text-anchor="end">tok/s, 빠를수록 좋음</text>
+    <text x="164" y="937" font-size="18" fill="#334155" text-anchor="end">4비트 기준선</text>
+    <rect x="176" y="912" width="194.04" height="34" rx="4" fill="#94A3B8"/>
+    <text x="468" y="937" font-size="18" font-weight="700" fill="#0F172A">69.30</text>
+    <text x="164" y="983" font-size="18" fill="#334155" text-anchor="end">Q3_K</text>
+    <rect x="176" y="958" width="246.4" height="34" rx="4" fill="#1D4ED8"/>
+    <text x="468" y="983" font-size="18" font-weight="700" fill="#0F172A">88.00</text>
+    <text x="664" y="983" font-size="18" font-weight="700" fill="#1D4ED8" text-anchor="end">+27%</text>
+    <text x="164" y="1029" font-size="18" fill="#334155" text-anchor="end">IQ3_XXS</text>
+    <rect x="176" y="1004" width="232.96" height="34" rx="4" fill="#EA580C"/>
+    <text x="468" y="1029" font-size="18" font-weight="700" fill="#0F172A">83.20</text>
+    <text x="664" y="1029" font-size="18" font-weight="700" fill="#B91C1C" text-anchor="end">-4.80 역전</text>
+    <rect x="36" y="1088" width="648" height="86" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="56" y="1122" font-size="17" fill="#334155">순수 계산(미리 짐작 가속 끔)은 47.73, 55.86, 57.96 tok/s로</text>
+    <text x="56" y="1152" font-size="17" fill="#334155">IQ3_XXS가 근소하게 빨랐다. CPU 시간에는 다른 연산도 포함된다.</text>
+  </g>
+</svg>

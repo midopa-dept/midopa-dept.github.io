@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1130" width="720" height="1130" role="img" aria-labelledby="t21 d21">
+  <title id="t21">같은 32GB 메인 램에서 기본 읽기와 직접 읽기(--ple-direct)의 차이</title>
+  <desc id="d21">12GB VRAM, 32GB 메인 램, SSD로 된 PC에서 4비트 본체 24.7GB와 층별 단어 보조표 11.5GB를 합치면 36.2GB로 메인 램 32GB보다 크다. 기본 읽기는 보조표를 운영체제 페이지 캐시에 맡겨 본체와 보조표가 램 자리를 두고 밀어내고, 쫓겨난 조각을 SSD에서 다시 읽는다. 엔진 디스크 읽기는 21.02~29.11 GiB, 채팅 생성은 6회 중앙값 52.45 tok/s였다. 직접 읽기(--ple-direct)는 운영체제 캐시를 건너뛰고 SSD에서 필요한 줄만 읽어 엔진 즐겨찾기 캐시에 붙잡는다. 보조표가 페이지 캐시를 거치지 않는다. 캐시 적중률 90.5%, 엔진 디스크 읽기 2.99 GiB(7.0~9.7배 감소), 채팅 생성 69.4 tok/s(+32.3%)였다. 밀어내기 해석은 관측에 바탕을 둔 가설이다.</desc>
+  <defs>
+    <marker id="ah21" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/>
+    </marker>
+    <marker id="ah21t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0F766E"/>
+    </marker>
+  </defs>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+    <rect x="1" y="1" width="718" height="1128" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+
+    <text x="36" y="54" font-size="24" font-weight="700" fill="#0F172A">같은 32GB 램, 읽는 방식만 바꿨을 때</text>
+    <text x="36" y="84" font-size="16" fill="#475569">Qwen4-35B-A3B, 엔진 PolyStrata, 같은 11.5GB 보조표</text>
+
+    <!-- ===== ① PC 3단 ===== -->
+    <rect x="36" y="104" width="648" height="262" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="56" y="138" font-size="19" font-weight="700" fill="#0F172A">① PC 메모리 3단</text>
+    <rect x="56" y="154" width="192" height="68" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="152" y="182" font-size="18" font-weight="700" fill="#1D4ED8" text-anchor="middle">VRAM 12GB</text>
+    <text x="152" y="207" font-size="16" fill="#334155" text-anchor="middle">작업대</text>
+    <rect x="264" y="154" width="192" height="68" rx="8" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5"/>
+    <text x="360" y="182" font-size="18" font-weight="700" fill="#0F172A" text-anchor="middle">메인 램 32GB</text>
+    <text x="360" y="207" font-size="16" fill="#334155" text-anchor="middle">서랍</text>
+    <rect x="472" y="154" width="192" height="68" rx="8" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+    <text x="568" y="182" font-size="18" font-weight="700" fill="#0F172A" text-anchor="middle">SSD</text>
+    <text x="568" y="207" font-size="16" fill="#334155" text-anchor="middle">큰 사전</text>
+
+    <text x="56" y="254" font-size="17" fill="#0F172A">본체와 보조표를 합치면 <tspan font-weight="700">36.2GB, 메인 램보다 크다</tspan></text>
+    <!-- 축척 16.5px/GB: 24.7=407.6, 11.5=189.7, 32=528 -->
+    <rect x="56" y="270" width="407.6" height="54" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="259.8" y="303" font-size="18" font-weight="700" fill="#1D4ED8" text-anchor="middle">본체 24.7GB</text>
+    <rect x="463.6" y="270" width="189.7" height="54" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+    <text x="474" y="292" font-size="17" font-weight="700" fill="#B45309">보조표</text>
+    <text x="474" y="316" font-size="17" font-weight="700" fill="#B45309">11.5GB</text>
+    <line x1="584" y1="262" x2="584" y2="332" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <text x="584" y="354" font-size="16" font-weight="700" fill="#DC2626" text-anchor="middle">메인 램 32GB 선</text>
+
+    <!-- ===== ② 기본 읽기 ===== -->
+    <rect x="36" y="386" width="648" height="300" rx="10" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/>
+    <text x="56" y="420" font-size="20" font-weight="700" fill="#B91C1C">② 기본 읽기</text>
+    <text x="56" y="446" font-size="16" fill="#475569">보조표를 운영체제 페이지 캐시에 통째로 맡긴다</text>
+
+    <rect x="56" y="464" width="420" height="104" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+    <text x="70" y="487" font-size="16" font-weight="700" fill="#334155">메인 램 32GB</text>
+    <text x="462" y="487" font-size="16" font-weight="700" fill="#DC2626" text-anchor="end">서로 밀어냄</text>
+    <rect x="68" y="498" width="236" height="56" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="180" y="532" font-size="18" font-weight="700" fill="#1D4ED8" text-anchor="middle">본체 24.7GB</text>
+    <rect x="290" y="498" width="174" height="56" rx="6" fill="#FEF3C7" stroke="#DC2626" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="380" y="532" font-size="18" font-weight="700" fill="#B45309" text-anchor="middle">보조표 11.5GB</text>
+
+    <rect x="516" y="464" width="148" height="104" rx="8" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+    <text x="590" y="494" font-size="18" font-weight="700" fill="#0F172A" text-anchor="middle">SSD</text>
+    <text x="590" y="522" font-size="16" fill="#334155" text-anchor="middle">쫓겨난 조각을</text>
+    <text x="590" y="546" font-size="16" fill="#334155" text-anchor="middle">반복해 다시 읽기</text>
+    <line x1="514" y1="526" x2="480" y2="526" stroke="#DC2626" stroke-width="2.5" marker-end="url(#ah21)"/>
+
+    <rect x="56" y="588" width="296" height="80" rx="8" fill="#FEF2F2"/>
+    <text x="74" y="616" font-size="16" fill="#475569">엔진 디스크 읽기</text>
+    <text x="74" y="652" font-size="24" font-weight="700" fill="#DC2626">21.02~29.11 GiB</text>
+    <rect x="368" y="588" width="296" height="80" rx="8" fill="#F8FAFC"/>
+    <text x="386" y="616" font-size="16" fill="#475569">채팅 생성 (6회 중앙값)</text>
+    <text x="386" y="652" font-size="24" font-weight="700" fill="#0F172A">52.45 tok/s</text>
+
+    <!-- ===== ③ 직접 읽기 ===== -->
+    <rect x="36" y="706" width="648" height="338" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+    <text x="56" y="740" font-size="20" font-weight="700" fill="#0F766E">③ 직접 읽기 (--ple-direct)</text>
+    <text x="56" y="766" font-size="16" fill="#475569">운영체제 캐시를 건너뛰고 필요한 줄만 SSD에서 바로 읽는다</text>
+
+    <rect x="56" y="784" width="420" height="104" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+    <text x="70" y="807" font-size="16" font-weight="700" fill="#334155">메인 램 32GB</text>
+    <text x="462" y="807" font-size="16" font-weight="700" fill="#0F766E" text-anchor="end">보조표가 페이지 캐시를 거치지 않는다</text>
+    <rect x="68" y="818" width="270" height="56" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="203" y="852" font-size="18" font-weight="700" fill="#1D4ED8" text-anchor="middle">본체 24.7GB</text>
+    <rect x="350" y="818" width="114" height="56" rx="6" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.5"/>
+    <text x="407" y="841" font-size="16" font-weight="700" fill="#0F766E" text-anchor="middle">즐겨찾기</text>
+    <text x="407" y="864" font-size="16" font-weight="700" fill="#0F766E" text-anchor="middle">캐시</text>
+
+    <rect x="516" y="784" width="148" height="104" rx="8" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+    <text x="590" y="814" font-size="18" font-weight="700" fill="#0F172A" text-anchor="middle">SSD</text>
+    <text x="590" y="842" font-size="16" fill="#334155" text-anchor="middle">보조표 11.5GB</text>
+    <text x="590" y="866" font-size="16" fill="#334155" text-anchor="middle">필요한 줄만</text>
+    <line x1="514" y1="846" x2="468" y2="846" stroke="#0F766E" stroke-width="2.5" marker-end="url(#ah21t)"/>
+
+    <text x="56" y="918" font-size="16" fill="#334155">사전 점검: 줄 요청의 <tspan font-weight="700">99.2%</tspan>가 이미 읽은 줄을 다시 찾았다</text>
+
+    <rect x="56" y="934" width="192" height="92" rx="8" fill="#F0FDFA"/>
+    <text x="72" y="960" font-size="16" fill="#475569">캐시 적중률</text>
+    <text x="72" y="996" font-size="24" font-weight="700" fill="#0F766E">90.5%</text>
+    <rect x="264" y="934" width="192" height="92" rx="8" fill="#F0FDFA"/>
+    <text x="280" y="960" font-size="16" fill="#475569">엔진 디스크 읽기</text>
+    <text x="280" y="992" font-size="24" font-weight="700" fill="#0F766E">2.99 GiB</text>
+    <text x="280" y="1016" font-size="16" font-weight="700" fill="#0F766E">7.0~9.7배 감소</text>
+    <rect x="472" y="934" width="192" height="92" rx="8" fill="#F0FDFA"/>
+    <text x="488" y="960" font-size="16" fill="#475569">채팅 생성</text>
+    <text x="488" y="992" font-size="24" font-weight="700" fill="#0F766E">69.4 tok/s</text>
+    <text x="488" y="1016" font-size="16" font-weight="700" fill="#0F766E">+32.3%</text>
+
+    <text x="36" y="1076" font-size="16" fill="#475569">밀어내기 해석은 디스크 읽기, 페이지 폴트, 속도가 함께 움직인</text>
+    <text x="36" y="1100" font-size="16" fill="#475569">관측에 바탕을 둔 가설이다. 축출 횟수는 직접 재지 않았다.</text>
+  </g>
+</svg>

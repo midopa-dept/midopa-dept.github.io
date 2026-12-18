@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1070" width="720" height="1070" role="img" aria-labelledby="t11 d11">
+  <title id="t11">AI가 테스트 파일을 고치려 할 때 PreToolUse 훅이 실행 전에 막는 흐름</title>
+  <desc id="d11">AI 에이전트가 Edit 도구로 tests/test_payment.py 수정을 요청하면, Claude Code가 실행 직전에 호출 정보 JSON을 stdin으로 PreToolUse 훅(block_test_edits.py)에 넘긴다. 훅은 보호 대상 테스트 경로인지 본다. 아니면(src/payment.py) exit 0으로 훅을 통과해 다른 권한 검사로 넘어가고, 맞으면 exit 2로 실행 전에 차단된다. 차단 사유는 stderr로 AI에게 돌아가고, AI는 다음 시도에서 구현 코드를 고친다. JSON 판정 없이 기본 오류 설정으로 실행할 때 exit 0은 훅 통과, exit 1은 비차단 오류, exit 2는 실행 차단과 stderr 전달이다.</desc>
+  <defs>
+    <marker id="ah11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="ah11r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/>
+    </marker>
+    <marker id="ah11g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#15803D"/>
+    </marker>
+  </defs>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+    <rect x="1" y="1" width="718" height="1068" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+
+    <text x="36" y="54" font-size="24" font-weight="700" fill="#0F172A">테스트를 고치려는 시도가 실행 전에 막히는 길</text>
+    <text x="36" y="84" font-size="16" fill="#475569">Claude Code의 PreToolUse 훅 (block_test_edits.py)</text>
+
+    <!-- 1 AI 요청 -->
+    <rect x="36" y="108" width="648" height="96" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <circle cx="64" cy="138" r="14" fill="#475569"/>
+    <text x="64" y="144" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="90" y="145" font-size="19" font-weight="700" fill="#0F172A">AI 에이전트의 도구 호출</text>
+    <text x="56" y="182" font-size="18" fill="#334155">Edit 도구로 <tspan font-weight="700" fill="#0F172A">tests/test_payment.py</tspan> 수정 요청</text>
+
+    <!-- 화살표 1 -->
+    <line x1="200" y1="206" x2="200" y2="268" stroke="#475569" stroke-width="2.5" marker-end="url(#ah11)"/>
+    <text x="222" y="232" font-size="16" fill="#475569">실행 직전, 호출 정보 JSON을</text>
+    <text x="222" y="256" font-size="16" fill="#475569">훅의 stdin으로 넘긴다</text>
+
+    <!-- 2 훅 검사 -->
+    <rect x="36" y="272" width="648" height="118" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+    <circle cx="64" cy="302" r="14" fill="#2563EB"/>
+    <text x="64" y="308" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="90" y="309" font-size="19" font-weight="700" fill="#0F172A">PreToolUse 훅 검사</text>
+    <text x="56" y="341" font-size="16" fill="#475569">block_test_edits.py가 대상 경로를 본다</text>
+    <text x="56" y="373" font-size="19" font-weight="700" fill="#1D4ED8">보호 대상 테스트 경로인가?</text>
+
+    <!-- 갈래 화살표 -->
+    <line x1="192" y1="392" x2="192" y2="460" stroke="#15803D" stroke-width="2.5" marker-end="url(#ah11g)"/>
+    <rect x="206" y="410" width="72" height="30" rx="15" fill="#F0FDF4" stroke="#15803D" stroke-width="1.5"/>
+    <text x="242" y="431" font-size="16" font-weight="700" fill="#15803D" text-anchor="middle">아니오</text>
+    <line x1="528" y1="392" x2="528" y2="460" stroke="#DC2626" stroke-width="2.5" marker-end="url(#ah11r)"/>
+    <rect x="542" y="410" width="52" height="30" rx="15" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+    <text x="568" y="431" font-size="16" font-weight="700" fill="#DC2626" text-anchor="middle">예</text>
+
+    <!-- 왼쪽 허용 -->
+    <rect x="36" y="464" width="312" height="190" rx="10" fill="#F0FDF4" stroke="#15803D" stroke-width="2"/>
+    <text x="56" y="496" font-size="17" fill="#475569">src/payment.py</text>
+    <text x="56" y="540" font-size="28" font-weight="700" fill="#15803D">exit 0</text>
+    <text x="56" y="578" font-size="19" font-weight="700" fill="#0F172A">훅 통과</text>
+    <text x="56" y="608" font-size="17" fill="#334155">다른 권한 검사로 넘어간다</text>
+    <text x="56" y="634" font-size="16" fill="#475569">구현 코드 수정은 통과</text>
+
+    <!-- 오른쪽 차단 -->
+    <rect x="372" y="464" width="312" height="190" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+    <text x="392" y="496" font-size="17" fill="#475569">tests/test_payment.py</text>
+    <text x="392" y="540" font-size="28" font-weight="700" fill="#DC2626">exit 2</text>
+    <text x="392" y="578" font-size="19" font-weight="700" fill="#0F172A">실행 전에 강제 차단</text>
+    <text x="392" y="608" font-size="17" fill="#334155">도구가 실행되지 않는다</text>
+    <text x="392" y="634" font-size="16" fill="#475569">테스트 파일은 그대로</text>
+
+    <!-- 차단 아래 피드백 -->
+    <line x1="528" y1="656" x2="528" y2="694" stroke="#DC2626" stroke-width="2.5" marker-end="url(#ah11r)"/>
+    <rect x="372" y="698" width="312" height="190" rx="10" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.5"/>
+    <circle cx="400" cy="728" r="14" fill="#DC2626"/>
+    <text x="400" y="734" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="424" y="735" font-size="18" font-weight="700" fill="#0F172A">stderr로 사유 전달</text>
+    <rect x="388" y="752" width="280" height="84" rx="6" fill="#F1F5F9"/>
+    <text x="402" y="778" font-size="16" font-weight="700" fill="#B91C1C">[PreToolUse 차단]</text>
+    <text x="402" y="802" font-size="16" fill="#334155">테스트 파일은 잠겨 있습니다</text>
+    <text x="402" y="826" font-size="16" fill="#334155">구현 코드를 수정하세요.</text>
+    <text x="392" y="868" font-size="17" font-weight="700" fill="#0F172A">AI가 사유를 읽는다</text>
+
+    <!-- 되돌아가는 화살표: 다음 시도는 구현 코드 -->
+    <path d="M370,800 L192,800 L192,660" fill="none" stroke="#15803D" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#ah11g)"/>
+    <text x="56" y="836" font-size="17" font-weight="700" fill="#15803D">다음 시도는 구현 코드로</text>
+    <text x="56" y="862" font-size="16" fill="#334155">src/payment.py 수정, 훅 통과</text>
+
+    <!-- 하단 주의 -->
+    <rect x="36" y="912" width="648" height="138" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+    <text x="56" y="944" font-size="18" font-weight="700" fill="#0F172A">JSON 판정 없이 기본 오류 설정일 때의 종료 코드</text>
+    <rect x="56" y="962" width="192" height="68" rx="8" fill="#FFFFFF" stroke="#15803D" stroke-width="1.5"/>
+    <text x="152" y="990" font-size="19" font-weight="700" fill="#15803D" text-anchor="middle">exit 0</text>
+    <text x="152" y="1016" font-size="16" fill="#334155" text-anchor="middle">훅 통과</text>
+    <rect x="264" y="962" width="192" height="68" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+    <text x="360" y="990" font-size="19" font-weight="700" fill="#475569" text-anchor="middle">exit 1</text>
+    <text x="360" y="1016" font-size="16" fill="#334155" text-anchor="middle">비차단 오류</text>
+    <rect x="472" y="962" width="192" height="68" rx="8" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.5"/>
+    <text x="568" y="990" font-size="19" font-weight="700" fill="#DC2626" text-anchor="middle">exit 2</text>
+    <text x="568" y="1016" font-size="16" fill="#334155" text-anchor="middle">차단, stderr 전달</text>
+  </g>
+</svg>

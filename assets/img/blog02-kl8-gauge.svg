@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 670" width="720" height="670" role="img" aria-labelledby="t22 d22">
+  <title id="t22">출력 분포 차이 KL8 비교: 잡음 바닥, 41GB 원본급, 합격 문턱</title>
+  <desc id="d22">가로축 0부터 0.022까지의 KL8 게이지. 0에 가까울수록 두 설정의 판단이 같다. 잡음 바닥 0.0092와 합격 문턱 0.0195에 점선을 긋는다. 11.5GB 기본 읽기 대 직접 읽기(읽기 방식만 바꿈)는 0.0081로 잡음 안쪽, 11.5GB 기본 읽기 1차 대 2차(같은 설정 재실행)는 0.0092로 잡음 바닥 그 자체, 41GB 직접 읽기 대 11.5GB 기본 읽기 평균(표 크기와 읽기 방식을 바꿈)은 0.0119로 잡음의 1.29배지만 문턱 아래다. 989토큰 자리 중 다음 토큰이 갈린 곳은 재실행 25자리, 41GB 직접 읽기 대 11.5GB 기본 읽기 평균 26자리다. 두 배 공식은 측정 전에 고정했고 기준값은 실측 뒤 계산했다.</desc>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+    <rect x="1" y="1" width="718" height="668" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+
+    <text x="36" y="54" font-size="24" font-weight="700" fill="#0F172A">41GB 표 비교에서 KL8은 문턱에 못 미쳤다</text>
+    <text x="36" y="84" font-size="16" fill="#475569">KL8: 다음 토큰 후보 8개의 확률표가 얼마나 다르게 기울었나</text>
+    <text x="36" y="108" font-size="16" fill="#475569">0에 가까울수록 두 설정의 판단이 같다</text>
+
+    <!-- 축척: x = 56 + v / 0.022 * 608 -->
+    <!-- 기준선 라벨 -->
+    <text x="311" y="150" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">잡음 바닥 0.0092</text>
+    <text x="594" y="150" font-size="16" font-weight="700" fill="#DC2626" text-anchor="middle">합격 문턱 0.0195</text>
+    <line x1="311" y1="158" x2="311" y2="170" stroke="#64748B" stroke-width="2"/>
+    <line x1="594" y1="158" x2="594" y2="170" stroke="#DC2626" stroke-width="2"/>
+
+    <!-- 행 1: 0.0081 -->
+    <text x="56" y="200" font-size="18" font-weight="700" fill="#0F172A">읽기 방식만 바꿈</text>
+    <text x="664" y="200" font-size="22" font-weight="700" fill="#0F766E" text-anchor="end">0.0081</text>
+    <text x="56" y="224" font-size="16" fill="#475569">11.5GB 기본 읽기 대 직접 읽기</text>
+    <text x="664" y="224" font-size="16" fill="#0F766E" text-anchor="end">잡음 안쪽</text>
+    <rect x="56" y="236" width="608" height="30" rx="4" fill="#F1F5F9"/>
+    <rect x="56" y="236" width="223.8" height="30" rx="4" fill="#0F766E"/>
+    <line x1="311" y1="230" x2="311" y2="272" stroke="#64748B" stroke-width="2" stroke-dasharray="5 4"/>
+    <line x1="594" y1="230" x2="594" y2="272" stroke="#DC2626" stroke-width="2" stroke-dasharray="5 4"/>
+
+    <!-- 행 2: 0.0092 -->
+    <text x="56" y="310" font-size="18" font-weight="700" fill="#0F172A">같은 설정 재실행</text>
+    <text x="664" y="310" font-size="22" font-weight="700" fill="#475569" text-anchor="end">0.0092</text>
+    <text x="56" y="334" font-size="16" fill="#475569">11.5GB 기본 읽기 1차 대 2차</text>
+    <text x="664" y="334" font-size="16" fill="#475569" text-anchor="end">우연 오차 기준</text>
+    <rect x="56" y="346" width="608" height="30" rx="4" fill="#F1F5F9"/>
+    <rect x="56" y="346" width="255" height="30" rx="4" fill="#64748B"/>
+    <line x1="311" y1="340" x2="311" y2="382" stroke="#64748B" stroke-width="2" stroke-dasharray="5 4"/>
+    <line x1="594" y1="340" x2="594" y2="382" stroke="#DC2626" stroke-width="2" stroke-dasharray="5 4"/>
+
+    <!-- 행 3: 0.0119 -->
+    <text x="56" y="420" font-size="18" font-weight="700" fill="#0F172A">표 크기와 읽기 방식을 바꿈</text>
+    <text x="664" y="420" font-size="22" font-weight="700" fill="#1D4ED8" text-anchor="end">0.0119</text>
+    <text x="56" y="444" font-size="16" fill="#475569">41GB 직접 읽기 대 11.5GB 기본 읽기 평균</text>
+    <text x="664" y="444" font-size="16" fill="#1D4ED8" text-anchor="end">잡음의 1.29배, 문턱 아래</text>
+    <rect x="56" y="456" width="608" height="30" rx="4" fill="#F1F5F9"/>
+    <rect x="56" y="456" width="329.7" height="30" rx="4" fill="#1D4ED8"/>
+    <line x1="311" y1="450" x2="311" y2="492" stroke="#64748B" stroke-width="2" stroke-dasharray="5 4"/>
+    <line x1="594" y1="450" x2="594" y2="492" stroke="#DC2626" stroke-width="2" stroke-dasharray="5 4"/>
+
+    <!-- 축 -->
+    <line x1="56" y1="506" x2="664" y2="506" stroke="#94A3B8" stroke-width="1.5"/>
+    <line x1="56" y1="506" x2="56" y2="514" stroke="#94A3B8" stroke-width="1.5"/>
+    <line x1="194.2" y1="506" x2="194.2" y2="514" stroke="#94A3B8" stroke-width="1.5"/>
+    <line x1="332.4" y1="506" x2="332.4" y2="514" stroke="#94A3B8" stroke-width="1.5"/>
+    <line x1="470.5" y1="506" x2="470.5" y2="514" stroke="#94A3B8" stroke-width="1.5"/>
+    <line x1="608.7" y1="506" x2="608.7" y2="514" stroke="#94A3B8" stroke-width="1.5"/>
+    <text x="56" y="534" font-size="16" fill="#475569" text-anchor="start">0</text>
+    <text x="194.2" y="534" font-size="16" fill="#475569" text-anchor="middle">0.005</text>
+    <text x="332.4" y="534" font-size="16" fill="#475569" text-anchor="middle">0.010</text>
+    <text x="470.5" y="534" font-size="16" fill="#475569" text-anchor="middle">0.015</text>
+    <text x="608.7" y="534" font-size="16" fill="#475569" text-anchor="middle">0.020</text>
+
+    <line x1="36" y1="558" x2="684" y2="558" stroke="#E2E8F0"/>
+    <text x="36" y="588" font-size="17" fill="#0F172A">989토큰 자리 중 다음 토큰이 갈린 곳</text>
+    <text x="36" y="614" font-size="17" fill="#0F172A">재실행 <tspan font-weight="700">25자리</tspan>, 41GB 직접 읽기 대 11.5GB 기본 읽기 <tspan font-weight="700">평균 26자리</tspan></text>
+    <text x="36" y="644" font-size="16" fill="#475569">합격 문턱 공식(잡음 바닥의 2배에 0.001을 더함)은 측정 전에 고정, 기준값은 실측 뒤 계산</text>
+  </g>
+</svg>

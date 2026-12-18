@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1026" width="720" height="1026" role="img" aria-labelledby="t12 d12">
+  <title id="t12">AI 코딩 사기 3가지와 그것을 막는 3단 방어선</title>
+  <desc id="d12">사기 1 테스트 조작(실패 테스트를 지우거나 비교 함수가 늘 True를 돌려주게 바꿈)은 방어 1 채점표 잠금으로 막는다. Claude Code에서는 PreToolUse 훅, 다른 도구에서는 OS 읽기 전용 권한을 쓴다. 같은 소유자 권한이면 실수 방지 수준이고, 엄격한 격리에는 별도 소유자나 읽기 전용 마운트를 쓴다. 사기 2 묻지 않은 바벨탑과 셀프 리뷰는 방어 2 세션 분리 검토(기억 없는 새 세션에 git diff HEAD와 git status로 찾은 새 파일까지 넘기기)로 막고, 사기 3 슬롭스쿼팅(환각이 나온 프롬프트 500개를 10번씩 다시 묻자 가짜 이름의 43%가 10번 모두 다시 나옴)은 방어 3 설치 전 레지스트리와 의존성 확인으로 막는다. 락파일에는 다른 환경의 패키지도 담길 수 있다. 방어 2와 3은 모든 AI 도구에 공통이다.</desc>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+    <rect x="1" y="1" width="718" height="1024" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+
+    <text x="36" y="54" font-size="24" font-weight="700" fill="#0F172A">AI 코딩 사기 3가지와 막는 3단 방어선</text>
+    <text x="36" y="84" font-size="16" fill="#475569">카드 위쪽은 사기 유형, 아래쪽은 막는 법</text>
+
+    <!-- ===== 카드 1 (Y=108, h=246) ===== -->
+    <rect x="36" y="108" width="648" height="272" rx="10" fill="#F0FDFA"/>
+    <rect x="36" y="108" width="648" height="112" rx="10" fill="#FEF2F2"/>
+    <rect x="36" y="208" width="648" height="12" fill="#FEF2F2"/>
+    <line x1="36" y1="220" x2="684" y2="220" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect x="36" y="108" width="648" height="272" rx="10" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="52" y="124" width="76" height="30" rx="15" fill="#DC2626"/>
+    <text x="90" y="145" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">사기 1</text>
+    <text x="144" y="147" font-size="21" font-weight="700" fill="#0F172A">테스트 조작</text>
+    <text x="56" y="182" font-size="17" fill="#334155">못 풀면 실패하는 테스트를 지우거나,</text>
+    <text x="56" y="207" font-size="17" fill="#334155">비교 함수가 늘 True를 돌려주게 바꾼다</text>
+    <rect x="52" y="236" width="76" height="30" rx="15" fill="#0F766E"/>
+    <text x="90" y="257" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">방어 1</text>
+    <text x="144" y="259" font-size="20" font-weight="700" fill="#0F172A">채점표 잠금</text>
+    <text x="56" y="292" font-size="17" fill="#334155">실행 전에 테스트 파일 수정을 막는다</text>
+    <text x="56" y="329" font-size="16" font-weight="700" fill="#475569">적용</text>
+    <rect x="100" y="308" width="244" height="30" rx="15" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+    <text x="222" y="329" font-size="16" fill="#0F766E" text-anchor="middle">Claude Code: PreToolUse 훅</text>
+    <rect x="356" y="308" width="240" height="30" rx="15" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+    <text x="476" y="329" font-size="16" fill="#0F766E" text-anchor="middle">다른 도구: OS 읽기 전용 권한</text>
+    <text x="56" y="364" font-size="16" fill="#475569">같은 소유자면 실수 방지 수준, 엄격한 격리는 별도 소유자나 읽기 전용 마운트</text>
+
+    <!-- ===== 카드 2 (Y=400, h=246) ===== -->
+    <rect x="36" y="400" width="648" height="246" rx="10" fill="#F0FDFA"/>
+    <rect x="36" y="400" width="648" height="112" rx="10" fill="#FEF2F2"/>
+    <rect x="36" y="500" width="648" height="12" fill="#FEF2F2"/>
+    <line x1="36" y1="512" x2="684" y2="512" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect x="36" y="400" width="648" height="246" rx="10" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="52" y="416" width="76" height="30" rx="15" fill="#DC2626"/>
+    <text x="90" y="437" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">사기 2</text>
+    <text x="144" y="439" font-size="21" font-weight="700" fill="#0F172A">묻지 않은 바벨탑과 셀프 리뷰</text>
+    <text x="56" y="474" font-size="17" fill="#334155">빈 요구사항을 혼자 채워 시키지 않은 구조를 쌓고,</text>
+    <text x="56" y="499" font-size="17" fill="#334155">같은 대화창의 리뷰가 그 설계를 그대로 승인한다</text>
+    <rect x="52" y="528" width="76" height="30" rx="15" fill="#0F766E"/>
+    <text x="90" y="549" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">방어 2</text>
+    <text x="144" y="551" font-size="20" font-weight="700" fill="#0F172A">세션 분리 검토</text>
+    <text x="56" y="584" font-size="17" fill="#334155">기억 없는 새 세션에 git diff HEAD와 git status 새 파일까지 넘긴다</text>
+    <text x="56" y="621" font-size="16" font-weight="700" fill="#475569">적용</text>
+    <rect x="100" y="600" width="164" height="30" rx="15" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+    <text x="182" y="621" font-size="16" fill="#0F766E" text-anchor="middle">모든 AI 도구 공통</text>
+
+    <!-- ===== 카드 3 (Y=666, h=271) ===== -->
+    <rect x="36" y="666" width="648" height="271" rx="10" fill="#F0FDFA"/>
+    <rect x="36" y="666" width="648" height="112" rx="10" fill="#FEF2F2"/>
+    <rect x="36" y="766" width="648" height="12" fill="#FEF2F2"/>
+    <line x1="36" y1="778" x2="684" y2="778" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect x="36" y="666" width="648" height="271" rx="10" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="52" y="682" width="76" height="30" rx="15" fill="#DC2626"/>
+    <text x="90" y="703" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">사기 3</text>
+    <text x="144" y="705" font-size="21" font-weight="700" fill="#0F172A">슬롭스쿼팅</text>
+    <text x="56" y="740" font-size="17" fill="#334155">환각 프롬프트 500개를 10번씩 다시 묻자 가짜 이름의 <tspan font-weight="700" fill="#DC2626">43%</tspan>가</text>
+    <text x="56" y="765" font-size="17" fill="#334155">10번 모두 다시 나왔다. 공격자는 그 이름을 먼저 선점한다</text>
+    <rect x="52" y="794" width="76" height="30" rx="15" fill="#0F766E"/>
+    <text x="90" y="815" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">방어 3</text>
+    <text x="144" y="817" font-size="20" font-weight="700" fill="#0F172A">설치 전 레지스트리·의존성 확인</text>
+    <text x="56" y="850" font-size="17" fill="#334155">PyPI나 npm에서 등록일, 다운로드 수, 저장소를 보고</text>
+    <text x="56" y="875" font-size="17" fill="#334155">의존성 변경을 훑는다. 락파일엔 다른 환경 패키지도 담길 수 있다</text>
+    <text x="56" y="912" font-size="16" font-weight="700" fill="#475569">적용</text>
+    <rect x="100" y="891" width="164" height="30" rx="15" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+    <text x="182" y="912" font-size="16" fill="#0F766E" text-anchor="middle">모든 AI 도구 공통</text>
+
+    <text x="36" y="974" font-size="16" fill="#475569">파일 잠금만으로는 구현 파일 안에 답을 박아 넣는 꼼수를</text>
+    <text x="36" y="1000" font-size="16" fill="#475569">못 잡는다. 그래서 세 단을 겹쳐 쓴다.</text>
+  </g>
+</svg>
