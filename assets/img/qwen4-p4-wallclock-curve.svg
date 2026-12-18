@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 694" width="720" height="694" role="img" aria-labelledby="tp42 dp42">
+  <title id="tp42">같은 시간을 주면: 20초와 45초에는 Q3_K가 앞섰고 60초 공식 판정선에서는 차이를 가르지 못했다</title>
+  <desc id="dp42">전체 벽시계 안에 통과한 누적 건수를 60건 중으로 그렸다. 가로축은 15초부터 95초까지 선형 시간축이다. 20, 30, 45, 60, 75, 90초에서 Q3_K는 25, 44, 53, 55, 56, 57건, 4비트 기준선은 8, 35, 43, 52, 55, 55건, IQ3_XXS는 17, 36, 48, 52, 55, 55건이다. 20초에는 Q3_K가 25 대 8로 28.3%p, 45초에는 53 대 43으로 16.7%p 앞섰다. 20~45초는 탐색 구간이다. 실험 전에 정한 60초 공식 판정선에서는 Q3_K 55 대 4비트 52로 우세는 검출되지 않았고 비열세는 통과했다. 60초부터 90초까지 4비트와 IQ3_XXS는 52, 55, 55건으로 같다.</desc>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+    <rect x="1" y="1" width="718" height="692" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="36" y="54" font-size="24" font-weight="700" fill="#0F172A">같은 시간을 주면: 20초엔 Q3_K, 60초엔 접전</text>
+    <text x="36" y="84" font-size="17" fill="#475569">전체 벽시계(모델 대기와 테스트 실행 포함) 안에 통과한 누적 건수</text>
+    <text x="36" y="108" font-size="16" fill="#475569">모델마다 60건, 가로축은 초 단위 선형 눈금</text>
+    <rect x="36" y="124" width="175.34" height="34" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <line x1="46" y1="141" x2="86" y2="141" stroke="#475569" stroke-width="2.6"/>
+    <rect x="60.5" y="135.5" width="11" height="11" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+    <text x="96" y="147" font-size="18" fill="#334155">4비트 기준선</text>
+    <rect x="223.34" y="124" width="120.08" height="34" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <line x1="233.34" y1="141" x2="273.34" y2="141" stroke="#0F766E" stroke-width="3.5"/>
+    <circle cx="253.34" cy="141" r="5.5" fill="#0F766E"/>
+    <text x="283.34" y="147" font-size="18" fill="#334155">Q3_K</text>
+    <rect x="355.42" y="124" width="156.8" height="34" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <line x1="365.42" y1="141" x2="405.42" y2="141" stroke="#EA580C" stroke-width="2.5" stroke-dasharray="6 5"/>
+    <path d="M385.42 135.05 L390.92 145.95 L379.92 145.95 Z" fill="#EA580C"/>
+    <text x="415.42" y="147" font-size="18" fill="#334155">IQ3_XXS</text>
+    <rect x="124" y="226" width="140" height="360" fill="#CCFBF1" fill-opacity="0.5"/>
+    <text x="194" y="214" font-size="16" font-weight="700" fill="#0F766E" text-anchor="middle">20~45초 탐색 구간</text>
+    <line x1="96" y1="586" x2="544" y2="586" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="84" y="592" font-size="16" fill="#475569" text-anchor="end">0</text>
+    <line x1="96" y1="496" x2="544" y2="496" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="84" y="502" font-size="16" fill="#475569" text-anchor="end">15</text>
+    <line x1="96" y1="406" x2="544" y2="406" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="84" y="412" font-size="16" fill="#475569" text-anchor="end">30</text>
+    <line x1="96" y1="316" x2="544" y2="316" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="84" y="322" font-size="16" fill="#475569" text-anchor="end">45</text>
+    <line x1="96" y1="226" x2="544" y2="226" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="84" y="232" font-size="16" fill="#475569" text-anchor="end">60</text>
+    <line x1="96" y1="586" x2="544" y2="586" stroke="#94A3B8" stroke-width="1.4"/>
+    <line x1="96" y1="222" x2="96" y2="586" stroke="#94A3B8" stroke-width="1.4"/>
+    <line x1="124" y1="586" x2="124" y2="592" stroke="#94A3B8" stroke-width="1.2"/>
+    <text x="124" y="612" font-size="16" fill="#475569" text-anchor="middle">20초</text>
+    <line x1="180" y1="586" x2="180" y2="592" stroke="#94A3B8" stroke-width="1.2"/>
+    <text x="180" y="612" font-size="16" fill="#475569" text-anchor="middle">30초</text>
+    <line x1="264" y1="586" x2="264" y2="592" stroke="#94A3B8" stroke-width="1.2"/>
+    <text x="264" y="612" font-size="16" fill="#475569" text-anchor="middle">45초</text>
+    <line x1="348" y1="586" x2="348" y2="592" stroke="#94A3B8" stroke-width="1.2"/>
+    <text x="348" y="612" font-size="16" font-weight="700" fill="#334155" text-anchor="middle">60초</text>
+    <line x1="432" y1="586" x2="432" y2="592" stroke="#94A3B8" stroke-width="1.2"/>
+    <text x="432" y="612" font-size="16" fill="#475569" text-anchor="middle">75초</text>
+    <line x1="516" y1="586" x2="516" y2="592" stroke="#94A3B8" stroke-width="1.2"/>
+    <text x="516" y="612" font-size="16" fill="#475569" text-anchor="middle">90초</text>
+    <line x1="348" y1="222" x2="348" y2="476" stroke="#475569" stroke-width="2" stroke-dasharray="6 4"/>
+    <path d="M124 538 L180 376 L264 328 L348 274 L432 256 L516 256" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M124 436 L180 322 L264 268 L348 256 L432 250 L516 244" fill="none" stroke="#0F766E" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M124 484 L180 370 L264 298 L348 274 L432 256 L516 256" fill="none" stroke="#EA580C" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="6 5"/>
+    <rect x="117.5" y="531.5" width="13" height="13" fill="#FFFFFF" stroke="#475569" stroke-width="2.2"/>
+    <rect x="173.5" y="369.5" width="13" height="13" fill="#FFFFFF" stroke="#475569" stroke-width="2.2"/>
+    <rect x="257.5" y="321.5" width="13" height="13" fill="#FFFFFF" stroke="#475569" stroke-width="2.2"/>
+    <rect x="341.5" y="267.5" width="13" height="13" fill="#FFFFFF" stroke="#475569" stroke-width="2.2"/>
+    <rect x="425.5" y="249.5" width="13" height="13" fill="#FFFFFF" stroke="#475569" stroke-width="2.2"/>
+    <rect x="509.5" y="249.5" width="13" height="13" fill="#FFFFFF" stroke="#475569" stroke-width="2.2"/>
+    <circle cx="124" cy="436" r="5.5" fill="#0F766E"/>
+    <circle cx="180" cy="322" r="5.5" fill="#0F766E"/>
+    <circle cx="264" cy="268" r="5.5" fill="#0F766E"/>
+    <circle cx="348" cy="256" r="5.5" fill="#0F766E"/>
+    <circle cx="432" cy="250" r="5.5" fill="#0F766E"/>
+    <circle cx="516" cy="244" r="5.5" fill="#0F766E"/>
+    <path d="M124 478.5 L129 488.5 L119 488.5 Z" fill="#EA580C"/>
+    <path d="M180 364.5 L185 374.5 L175 374.5 Z" fill="#EA580C"/>
+    <path d="M264 292.5 L269 302.5 L259 302.5 Z" fill="#EA580C"/>
+    <path d="M348 269.85 L351.5 277.15 L344.5 277.15 Z" fill="#EA580C"/>
+    <path d="M432 251.85 L435.5 259.15 L428.5 259.15 Z" fill="#EA580C"/>
+    <path d="M516 251.85 L519.5 259.15 L512.5 259.15 Z" fill="#EA580C"/>
+    <circle cx="124" cy="436" r="9" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+    <circle cx="124" cy="538" r="10" fill="none" stroke="#475569" stroke-width="1.6"/>
+    <rect x="100" y="232" width="118" height="58" rx="8" fill="#FFFFFF" stroke="#99D5CF" stroke-width="1.5"/>
+    <text x="110" y="256" font-size="17" font-weight="700" fill="#0F172A">20초: 25 대 8</text>
+    <text x="110" y="280" font-size="18" font-weight="700" fill="#0F766E">+28.3%p</text>
+    <line x1="120" y1="290" x2="120" y2="427" stroke="#64748B" stroke-width="1.3"/>
+    <circle cx="264" cy="268" r="9" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+    <circle cx="264" cy="328" r="10" fill="none" stroke="#475569" stroke-width="1.6"/>
+    <rect x="208" y="368" width="138" height="58" rx="8" fill="#FFFFFF" stroke="#99D5CF" stroke-width="1.5"/>
+    <text x="218" y="392" font-size="17" font-weight="700" fill="#0F172A">45초: 53 대 43</text>
+    <text x="218" y="416" font-size="18" font-weight="700" fill="#0F766E">+16.7%p</text>
+    <line x1="264" y1="368" x2="264" y2="338" stroke="#64748B" stroke-width="1.3"/>
+    <line x1="524" y1="244" x2="556" y2="234" stroke="#0F766E" stroke-width="1.2"/>
+    <text x="562" y="240" font-size="18" font-weight="700" fill="#0F766E">Q3_K 57</text>
+    <line x1="525" y1="258" x2="556" y2="276" stroke="#64748B" stroke-width="1.2"/>
+    <text x="562" y="278" font-size="16" font-weight="700" fill="#334155">4비트, IQ3_XXS</text>
+    <text x="562" y="300" font-size="18" font-weight="700" fill="#334155">둘 다 55</text>
+    <rect x="254" y="476" width="268" height="92" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <text x="388" y="502" font-size="18" font-weight="700" fill="#0F172A" text-anchor="middle">60초 공식 판정선</text>
+    <text x="388" y="526" font-size="16" fill="#334155" text-anchor="middle">Q3_K 55 대 4비트 52 (IQ3_XXS 52)</text>
+    <text x="388" y="552" font-size="18" font-weight="700" fill="#0F766E" text-anchor="middle">우세 미검출, 비열세 통과</text>
+    <text x="36" y="648" font-size="16" fill="#475569">20~45초는 패턴을 살펴본 탐색 구간이고,</text>
+    <text x="36" y="670" font-size="16" fill="#475569">공식 승패는 실험 전에 정한 60초 한 지점으로만 판정했다</text>
+  </g>
+</svg>
