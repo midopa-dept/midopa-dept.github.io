@@ -1,17 +1,18 @@
 ---
-title: "[Qwen4 12GB 해부 5] 답 표지 5토큰을 먼저 깔았더니 한 글자 객관식에서 3비트가 4비트를 따라잡았다"
+title: "[Qwen4 해부 5] 답 표지 5토큰을 먼저 깔았더니 한 글자 객관식에서 3비트가 4비트를 따라잡았다"
 description: "12GB 그래픽카드에서 Qwen4-35B 4비트 기준선, 3비트 Q3_K, 초저비트 IQ3_XXS의 열린 답 턴에 답 표지 5토큰을 먼저 깔고 KMMLU 1,026문항을 6,156응답으로 다시 쟀다. 4비트의 3번 편향은 76.9%에서 35.8%로 풀렸고 1회차 총점 차이는 0~1문항으로 좁혀졌지만, 126문항 엇갈림과 반복 변동 한계도 드러났다."
 date: 2026-12-19 10:00:00 +0900
 categories: [Local LLM, Quantization]
 tags: [qwen4, quantization, kmmlu, logit-bias, prefill, local-llm, benchmark]
 ---
 
-> **Qwen4 12GB 해부 시리즈 (전 5편)**
+> **Qwen4 해부 시리즈 (전 6편)**
 > - [1편 36GB 모델이 12GB 그래픽카드에서 도는 이유](/posts/qwen4-35b-40-layer-train/)
 > - [2편 3비트 양자화 X-ray](/posts/qwen4-35b-3bit-xray/)
 > - [3편 한국어 객관식과 첫 자리 77% 편향](/posts/qwen4-35b-routing-kmmlu-trap/)
 > - [4편 60초 코딩 수리 루프 실측](/posts/qwen4-35b-3bit-repair-loop/)
 > - **5편 답 표지 5토큰 먼저 깔기 (현재 글)**
+> - [6편 출력층 4비트 하향과 재실행 잡음](/posts/qwen4-35b-ad-q4-output-layer/)
 
 <details markdown="1">
 <summary><strong>English Summary</strong> (30-second overview for Part 5)</summary>
@@ -136,12 +137,13 @@ tags: [qwen4, quantization, kmmlu, logit-bias, prefill, local-llm, benchmark]
 
 ---
 
-> **Qwen4 12GB 해부 시리즈 (전 5편)**
+> **Qwen4 해부 시리즈 (전 6편)**
 > - [1편 36GB 모델이 12GB 그래픽카드에서 도는 이유](/posts/qwen4-35b-40-layer-train/)
 > - [2편 3비트 양자화 X-ray](/posts/qwen4-35b-3bit-xray/)
 > - [3편 한국어 객관식과 첫 자리 77% 편향](/posts/qwen4-35b-routing-kmmlu-trap/)
 > - [4편 60초 코딩 수리 루프 실측](/posts/qwen4-35b-3bit-repair-loop/)
 > - **5편 답 표지 5토큰 먼저 깔기 (현재 글)**
+> - [6편 출력층 4비트 하향과 재실행 잡음](/posts/qwen4-35b-ad-q4-output-layer/)
 
 <details markdown="1">
 <summary><strong>부록 1. 사전등록 통계 검정, 문항별 2×2 교차표, 반복 일치율 및 실행 전 예상 대조</strong></summary>

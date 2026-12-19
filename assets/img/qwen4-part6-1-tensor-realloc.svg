@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1324" width="720" height="1324" role="img" aria-labelledby="tp61 dp61">
+  <title id="tp61">형식이 바뀐 62개 텐서 가운데 출력층이 Q6_K에서 Q4_K로 내려가 숫자 1에서 4 행 오차가 3.77배가 됐다</title>
+  <desc id="dp61">AD-Q4-Quality와 UD-Q4_K_XL의 텐서 912개를 비교했다. 745개는 바이트까지 같고(라우터 80, 공유 전문가 120, 어텐션과 SSM 229, hc 163, 정규화 153) 첫 조각 911개 중 형식이 바뀐 텐서는 62개다. 토큰 임베딩은 IQ4_NL에서 Q8_0으로 254 MB 올렸고, 15에서 23층 up과 16에서 23층 gate(19층 제외)는 Q4_K에서 Q5_K로 올렸다. 16에서 39층 전문가 down은 Q6_K에서 Q5_K로, 출력층은 Q6_K에서 Q4_K로 131 MB 내렸다. BF16 가중치 행 대비 출력층 숫자 1에서 4 행의 상대 오차는 AD-Q4-Quality 8.56%, UD-Q4_K_XL 2.27%로 3.77배이고, 토큰 임베딩은 0.98%와 11.22%다. 숫자 두 행 차이 오차는 14.2에서 15.5% 대 3.7에서 4.2%다. BF16 추론은 하지 않았다.</desc>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+    <rect x="1" y="1" width="718" height="1322" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="36" y="54" font-size="24" font-weight="700" fill="#0F172A">형식이 바뀐 62개 텐서, 출력층은 내려갔다</text>
+    <text x="36" y="84" font-size="17" fill="#475569">AD-Q4-Quality 대 UD-Q4_K_XL, 텐서 912개 비교</text>
+    <rect x="36" y="104" width="20.00" height="20" rx="4" fill="#0F766E"/>
+    <text x="64" y="121" font-size="18" font-weight="700" fill="#334155">AD-Q4-Quality</text>
+    <rect x="224" y="104" width="20.00" height="20" rx="4" fill="#475569"/>
+    <text x="252" y="121" font-size="18" font-weight="700" fill="#334155">UD-Q4_K_XL</text>
+    <line x1="36" y1="148" x2="684" y2="148" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="36" y="182" font-size="20" font-weight="700" fill="#0F172A">① 입력 쪽에서 출력 쪽 순서로 본 재배분</text>
+    <rect x="36" y="200" width="648.00" height="108" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="56" y="234" font-size="19" font-weight="700" fill="#0F172A">바이트까지 같은 텐서 745개</text>
+    <text x="56" y="262" font-size="16" fill="#334155">라우터 80, 공유 전문가 120, 어텐션과 SSM 229</text>
+    <text x="56" y="286" font-size="16" fill="#334155">hc 163, 정규화 153. 같은 본체에서 나온 정황이다</text>
+    <rect x="36" y="326" width="648.00" height="100" rx="12" fill="#F0FDFA" stroke="#99D5CF" stroke-width="1.5"/>
+    <path d="M 66 358 L 80 394 L 52 394 Z" fill="#0F766E"/>
+    <text x="100" y="358" font-size="18" font-weight="700" fill="#0F172A">토큰 임베딩</text>
+    <text x="100" y="384" font-size="16" fill="#334155">텐서 1개, 254 MB를 더 썼다</text>
+    <text x="100" y="410" font-size="17" font-weight="700" fill="#0F766E">IQ4_NL에서 Q8_0</text>
+    <text x="664" y="410" font-size="20" font-weight="700" fill="#0F766E" text-anchor="end">+254 MB</text>
+    <rect x="36" y="438" width="648.00" height="100" rx="12" fill="#F0FDFA" stroke="#99D5CF" stroke-width="1.5"/>
+    <path d="M 66 470 L 80 506 L 52 506 Z" fill="#0F766E"/>
+    <text x="100" y="470" font-size="18" font-weight="700" fill="#0F172A">중간층 전문가 up과 gate</text>
+    <text x="100" y="496" font-size="16" fill="#334155">up 15에서 23층, gate 16에서 23층(19층 제외)</text>
+    <text x="100" y="522" font-size="17" font-weight="700" fill="#0F766E">Q4_K에서 Q5_K</text>
+    <text x="664" y="522" font-size="20" font-weight="700" fill="#0F766E" text-anchor="end">올림</text>
+    <rect x="36" y="550" width="648.00" height="100" rx="12" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5"/>
+    <path d="M 52 582 L 80 582 L 66 618 Z" fill="#B91C1C"/>
+    <text x="100" y="582" font-size="18" font-weight="700" fill="#0F172A">뒤쪽 층 전문가 down</text>
+    <text x="100" y="608" font-size="16" fill="#334155">16에서 39층</text>
+    <text x="100" y="634" font-size="17" font-weight="700" fill="#B91C1C">Q6_K에서 Q5_K</text>
+    <text x="664" y="634" font-size="20" font-weight="700" fill="#B91C1C" text-anchor="end">내림</text>
+    <rect x="36" y="662" width="648.00" height="100" rx="12" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5"/>
+    <path d="M 52 694 L 80 694 L 66 730 Z" fill="#B91C1C"/>
+    <text x="100" y="694" font-size="18" font-weight="700" fill="#0F172A">출력층 output.weight</text>
+    <text x="100" y="720" font-size="16" fill="#334155">숫자 1에서 4 점수도 이 표의 네 행에서 나온다</text>
+    <text x="100" y="746" font-size="17" font-weight="700" fill="#B91C1C">Q6_K에서 Q4_K</text>
+    <text x="664" y="746" font-size="20" font-weight="700" fill="#B91C1C" text-anchor="end">−131 MB</text>
+    <line x1="36" y1="786" x2="684" y2="786" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="36" y="820" font-size="20" font-weight="700" fill="#0F172A">② BF16 가중치 행 대비 상대 오차</text>
+    <text x="36" y="846" font-size="16" fill="#475569">숫자 1에서 4 행 기준, 낮을수록 원본에 가깝다</text>
+    <text x="36" y="886" font-size="18" font-weight="700" fill="#0F172A">출력층 숫자 1에서 4 행</text>
+    <rect x="592" y="864" width="92.00" height="30" rx="15" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5"/>
+    <text x="638.0" y="885" font-size="17" font-weight="700" fill="#B91C1C" text-anchor="middle">3.77배</text>
+    <text x="176" y="924" font-size="18" font-weight="700" fill="#334155" text-anchor="end">AD-Q4-Quality</text>
+    <rect x="190" y="902" width="285.33" height="30" fill="#0F766E"/>
+    <text x="483.3" y="924" font-size="18" font-weight="700" fill="#0F766E">8.56%</text>
+    <text x="176" y="962" font-size="18" font-weight="700" fill="#334155" text-anchor="end">UD-Q4_K_XL</text>
+    <rect x="190" y="940" width="75.67" height="30" fill="#475569"/>
+    <text x="273.7" y="962" font-size="18" font-weight="700" fill="#475569">2.27%</text>
+    <text x="36" y="1010" font-size="18" font-weight="700" fill="#0F172A">토큰 임베딩 숫자 1에서 4 행</text>
+    <rect x="592" y="988" width="92.00" height="30" rx="15" fill="#F0FDFA" stroke="#99D5CF" stroke-width="1.5"/>
+    <text x="638.0" y="1009" font-size="17" font-weight="700" fill="#0F766E" text-anchor="middle">0.09배</text>
+    <text x="176" y="1048" font-size="18" font-weight="700" fill="#334155" text-anchor="end">AD-Q4-Quality</text>
+    <rect x="190" y="1026" width="32.67" height="30" fill="#0F766E"/>
+    <text x="230.7" y="1048" font-size="18" font-weight="700" fill="#0F766E">0.98%</text>
+    <text x="176" y="1086" font-size="18" font-weight="700" fill="#334155" text-anchor="end">UD-Q4_K_XL</text>
+    <rect x="190" y="1064" width="374.00" height="30" fill="#475569"/>
+    <text x="572.0" y="1086" font-size="18" font-weight="700" fill="#475569">11.22%</text>
+    <line x1="190" y1="1106" x2="590" y2="1106" stroke="#94A3B8" stroke-width="1.2"/>
+    <line x1="190.0" y1="1106" x2="190.0" y2="1112" stroke="#94A3B8" stroke-width="1.2"/>
+    <text x="190.0" y="1130" font-size="16" fill="#475569" text-anchor="middle">0%</text>
+    <line x1="323.3" y1="1106" x2="323.3" y2="1112" stroke="#94A3B8" stroke-width="1.2"/>
+    <text x="323.3" y="1130" font-size="16" fill="#475569" text-anchor="middle">4%</text>
+    <line x1="456.7" y1="1106" x2="456.7" y2="1112" stroke="#94A3B8" stroke-width="1.2"/>
+    <text x="456.7" y="1130" font-size="16" fill="#475569" text-anchor="middle">8%</text>
+    <line x1="590.0" y1="1106" x2="590.0" y2="1112" stroke="#94A3B8" stroke-width="1.2"/>
+    <text x="590.0" y="1130" font-size="16" fill="#475569" text-anchor="middle">12%</text>
+    <rect x="36" y="1150" width="648.00" height="150" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="56" y="1184" font-size="18" font-weight="700" fill="#0F172A">숫자 두 행의 차이 벡터가 BF16과 얼마나 다른가</text>
+    <text x="56" y="1212" font-size="17" font-weight="700" fill="#B91C1C">AD-Q4-Quality 14.2에서 15.5%, UD-Q4_K_XL 3.7에서 4.2%</text>
+    <text x="56" y="1240" font-size="16" fill="#334155">배율은 3.6에서 3.9배다</text>
+    <text x="56" y="1270" font-size="16" fill="#475569">BF16 추론은 하지 않았고 가중치 행만 대조했다.</text>
+    <text x="56" y="1290" font-size="16" fill="#475569">정본에 기재된 45행 표본이라 표 전체 평균으로 읽지 않는다</text>
+  </g>
+</svg>

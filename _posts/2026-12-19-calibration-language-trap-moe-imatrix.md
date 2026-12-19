@@ -9,7 +9,7 @@ tags: [qwen4, qwen3-5, quantization, moe, pruning, imatrix, kmmlu, local-llm, be
 <details markdown="1">
 <summary><strong>English Summary</strong> (30-second overview for this special issue)</summary>
 
-- **Scope:** A standalone special following the `[Qwen4 12GB 해부]` five-part series, testing calibration language across two separate rigs, models, and compression layers without combining their metrics.
+- **Scope:** A standalone special following the `[Qwen4 해부]` series, testing calibration language across two separate rigs, models, and compression layers without combining their metrics.
 - **MoE pruning diagnosis (`Qwen4-35B-A3B`, 12GB GPU):** English-only calibration puts 14.10% of Korean and coding validation router mass into bottom-25% removal candidates, versus 3.54% with balanced calibration (+10.56%p, exact one-sided p = 1/65,536).
 - **3-bit `imatrix` test (`Qwen3.5-4B` `IQ3_XXS`, Apple M4 16GB):** On Korean prose, the KO minus EN difference in `ΔlnPPL` was -0.06467 (6.26% lower geometric mean PPL), yet English calibration leads KMMLU 1,026 by 3.12%p, mostly in the code-mixed pair (-58 items vs -6 without code).
 - **Limits:** Stage-1 router profiling omits output norms and pruned runs; the 4B test uses one sample per cell with co-varying domains.
@@ -19,7 +19,7 @@ tags: [qwen4, qwen3-5, quantization, moe, pruning, imatrix, kmmlu, local-llm, be
 영어로만 보정한 로컬 AI를 한국어와 코딩에 써도 괜찮을까. 반대로 보정 문장을 한국어 교과서로 바꾸면 점수가 모두 오를까.
 
 > **15초 배경 정리 (단독 특집)**
-> - `[Qwen4 12GB 해부]` 5부작을 잇는 **단독 특집**이며 두 실험은 장비·모델·층위가 달라 수치를 합산하지 않는다.
+> - `[Qwen4 해부]` 시리즈를 잇는 **단독 특집**이며 두 실험은 장비·모델·층위가 달라 수치를 합산하지 않는다.
 > - 압축에는 전문가를 빼는 **프루닝**과 정밀도를 줄이는 **양자화**가 있고 둘 다 참고 문장인 **보정 데이터**를 쓴다.
 > - 1장은 일부 전문가만 켜는 MoE `Qwen4-35B-A3B` 12GB 프루닝 진단, 2장은 밀집 모델 `Qwen3.5-4B` 16GB M4 3비트 `imatrix` 실측이다.
 

@@ -1,17 +1,18 @@
 ---
-title: "[Qwen4 12GB 해부 1] 36GB짜리 AI가 12GB 그래픽카드에서 돌아가는 이유: 40칸 기차 구조"
+title: "[Qwen4 해부 1] 36GB짜리 AI가 12GB 그래픽카드에서 돌아가는 이유: 40칸 기차 구조"
 description: "36.2GB 크기의 Qwen4-35B-A3B 4비트 모델이 12GB 그래픽카드에서 뻗지 않고 순수 초당 48토큰, 가속 포함 채팅 초당 69토큰으로 돌아가는 내부 구조를 40칸 직진 기차, 공유 메모지, 3단 배치로 풀어냈다."
 date: 2026-12-18 16:00:00 +0900
 categories: [Local LLM, Architecture]
 tags: [qwen4, moe, gdn, attention, vram, offload, local-llm]
 ---
 
-> **Qwen4 12GB 해부 시리즈 (전 5편)**
+> **Qwen4 해부 시리즈 (전 6편)**
 > - **1편 36GB 모델이 12GB 그래픽카드에서 도는 이유 (현재 글)**
 > - [2편 3비트 양자화 X-ray](/posts/qwen4-35b-3bit-xray/)
 > - [3편 한국어 객관식과 첫 자리 77% 편향](/posts/qwen4-35b-routing-kmmlu-trap/)
 > - [4편 60초 코딩 수리 루프 실측](/posts/qwen4-35b-3bit-repair-loop/)
 > - [5편 답 표지 5토큰 먼저 깔기](/posts/qwen4-35b-prefix-logit-bias/)
+> - [6편 출력층 4비트 하향과 재실행 잡음](/posts/qwen4-35b-ad-q4-output-layer/)
 
 <details markdown="1">
 <summary><strong>English Summary</strong> (30-second overview for Part 1)</summary>
@@ -98,12 +99,13 @@ AI가 다음 토큰 하나를 뽑을 때, 데이터는 **40칸 기차**를 `1호
 
 ---
 
-> **Qwen4 12GB 해부 시리즈 (전 5편)**
+> **Qwen4 해부 시리즈 (전 6편)**
 > - **1편 36GB 모델이 12GB 그래픽카드에서 도는 이유 (현재 글)**
 > - [2편 3비트 양자화 X-ray](/posts/qwen4-35b-3bit-xray/)
 > - [3편 한국어 객관식과 첫 자리 77% 편향](/posts/qwen4-35b-routing-kmmlu-trap/)
 > - [4편 60초 코딩 수리 루프 실측](/posts/qwen4-35b-3bit-repair-loop/)
 > - [5편 답 표지 5토큰 먼저 깔기](/posts/qwen4-35b-prefix-logit-bias/)
+> - [6편 출력층 4비트 하향과 재실행 잡음](/posts/qwen4-35b-ad-q4-output-layer/)
 
 <details markdown="1">
 <summary><strong>측정 환경과 기술 상세 명세</strong> (하드웨어, 엔진 옵션, 36.23GB 912개 텐서 분해, CLI와 MTP 실측표)</summary>

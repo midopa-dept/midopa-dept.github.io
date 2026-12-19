@@ -1,17 +1,18 @@
 ---
-title: "[Qwen4 12GB 해부 3] 40칸 안내원은 멀쩡했는데 한국어 객관식은 왜 흔들렸을까: 첫 자리 77% 편향"
+title: "[Qwen4 해부 3] 40칸 안내원은 멀쩡했는데 한국어 객관식은 왜 흔들렸을까: 첫 자리 77% 편향"
 description: "3비트 Qwen4-35B에서 한국어 객관식 점수가 떨어진 원인을 40칸 안내원 경로 추적, 첫 글자 확률과 256토큰 재실행, 그리고 1,026문항 첫 자리 숫자 강제 실험으로 검증했다. 안내원은 무죄였고, 첫 자리에 숫자 1~4만 묶자 4비트 기준선조차 76.9%를 3번으로 찍으며 역전되는 평가 편향이 드러났다."
 date: 2026-12-18 20:00:00 +0900
 categories: [Local LLM, Quantization]
 tags: [qwen4, quantization, moe, routing, kmmlu, logit-bias, local-llm]
 ---
 
-> **Qwen4 12GB 해부 시리즈 (전 5편)**
+> **Qwen4 해부 시리즈 (전 6편)**
 > - [1편 36GB 모델이 12GB 그래픽카드에서 도는 이유](/posts/qwen4-35b-40-layer-train/)
 > - [2편 3비트 양자화 X-ray](/posts/qwen4-35b-3bit-xray/)
 > - **3편 한국어 객관식과 첫 자리 77% 편향 (현재 글)**
 > - [4편 60초 코딩 수리 루프 실측](/posts/qwen4-35b-3bit-repair-loop/)
 > - [5편 답 표지 5토큰 먼저 깔기](/posts/qwen4-35b-prefix-logit-bias/)
+> - [6편 출력층 4비트 하향과 재실행 잡음](/posts/qwen4-35b-ad-q4-output-layer/)
 
 <details markdown="1">
 <summary><strong>English Summary</strong> (30-second overview for Part 3)</summary>
@@ -143,12 +144,13 @@ tags: [qwen4, quantization, moe, routing, kmmlu, logit-bias, local-llm]
 
 ---
 
-> **Qwen4 12GB 해부 시리즈 (전 5편)**
+> **Qwen4 해부 시리즈 (전 6편)**
 > - [1편 36GB 모델이 12GB 그래픽카드에서 도는 이유](/posts/qwen4-35b-40-layer-train/)
 > - [2편 3비트 양자화 X-ray](/posts/qwen4-35b-3bit-xray/)
 > - **3편 한국어 객관식과 첫 자리 77% 편향 (현재 글)**
 > - [4편 60초 코딩 수리 루프 실측](/posts/qwen4-35b-3bit-repair-loop/)
 > - [5편 답 표지 5토큰 먼저 깔기](/posts/qwen4-35b-prefix-logit-bias/)
+> - [6편 출력층 4비트 하향과 재실행 잡음](/posts/qwen4-35b-ad-q4-output-layer/)
 
 <details markdown="1">
 <summary><strong>부록 1. 40칸 라우팅 추적 계측 조건, 주요 층별 일치율, 공통 유효 분해와 256토큰 대조표</strong></summary>
