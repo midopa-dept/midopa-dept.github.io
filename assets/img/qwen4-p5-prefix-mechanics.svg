@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 802" width="720" height="802" role="img" aria-labelledby="tp51 dp51">
+  <title id="tp51">답 표지 5토큰을 닫지 않은 답 턴에 깔고 6번째 칸에서 숫자를 고른다</title>
+  <desc id="dp51">4비트 기준선에서 숫자 1~4 토큰(ID 16~19)에 각각 +100(유한 가산)을 더해 답을 고르는 세 가지 방식을 비교한다. 첫 자리 강제는 0칸 뒤에서 바로 숫자를 골라 3번 76.90%, 정답 41.52%가 됐다. 기본 대화 틀에 답 표지를 미리 보내면 기존 답 끝에 im_end가 붙어 턴이 닫히고 새 빈 차례가 열린다. 실험용 패치로 im_end 없이 열린 답 턴에 표지 5토큰(ID 332, 28322, 152065, 25, 220)을 이어 붙이고 6번째 칸에서만 숫자를 강제하면 3번 35.77%, 정답 61.70%였다. 결합 인코딩과 분리 인코딩 토큰이 일치했고 6,156응답에서 형식 이탈은 없었다.</desc>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+    <rect x="1" y="1" width="718" height="800" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="36" y="54" font-size="24" font-weight="700" fill="#0F172A">답 표지 5토큰을 열어 둔 턴에 깔고 숫자를 고른다</text>
+    <text x="36" y="84" font-size="17" fill="#475569">4비트 기준선, 숫자 1~4(토큰 ID 16~19)에만 각각 +100</text>
+    <line x1="36" y1="108" x2="684" y2="108" stroke="#E2E8F0" stroke-width="1"/>
+    <rect x="36" y="124" width="648" height="156" rx="12" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5"/>
+    <text x="56" y="158" font-size="20" font-weight="700" fill="#B91C1C">① 첫 자리 강제: 0칸 뒤에서 바로 숫자</text>
+    <rect x="56" y="176" width="180" height="44" rx="8" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2"/>
+    <text x="146" y="205" font-size="18" font-weight="700" fill="#B91C1C" text-anchor="middle">숫자 1~4 +100</text>
+    <text x="262" y="194" font-size="17" fill="#334155">앞 표지 없이 첫 칸에서 고른다</text>
+    <text x="262" y="216" font-size="17" fill="#334155">+100 유한 가산, 실측 형식 이탈 0건</text>
+    <text x="56" y="256" font-size="18" font-weight="700" fill="#B91C1C">4비트 3번 76.90%, 정답 41.52% (1회차)</text>
+    <rect x="36" y="296" width="648" height="196" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.5"/>
+    <text x="56" y="330" font-size="20" font-weight="700" fill="#C2410C">② 표지를 미리 보내면 기본 틀이 턴을 닫는다</text>
+    <rect x="56" y="350" width="150" height="44" rx="8" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+    <text x="131" y="379" font-size="18" font-weight="700" fill="#0F172A" text-anchor="middle">**정답: </text>
+    <path d="M210 372 H242" fill="none" stroke="#475569" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M235 366 L244 372 L235 378" fill="none" stroke="#475569" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="248" y="350" width="140" height="44" rx="8" fill="#FEE2E2" stroke="#B91C1C" stroke-width="2"/>
+    <text x="318" y="379" font-size="18" font-weight="700" fill="#B91C1C" text-anchor="middle">&lt;|im_end|&gt;</text>
+    <path d="M392 372 H424" fill="none" stroke="#475569" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M417 366 L426 372 L417 378" fill="none" stroke="#475569" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="430" y="350" width="160" height="44" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2" stroke-dasharray="6 5"/>
+    <text x="510" y="379" font-size="18" font-weight="700" fill="#475569" text-anchor="middle">새 빈 차례</text>
+    <text x="131" y="418" font-size="16" fill="#475569" text-anchor="middle">미리 보낸 답</text>
+    <text x="318" y="418" font-size="16" font-weight="700" fill="#B91C1C" text-anchor="middle">턴 닫힘</text>
+    <text x="510" y="418" font-size="16" fill="#475569" text-anchor="middle">여기서 생성 시작</text>
+    <text x="56" y="452" font-size="17" fill="#334155">기본 대화 틀은 기존 답 끝에 &lt;|im_end|&gt;를 붙여</text>
+    <text x="56" y="476" font-size="17" fill="#334155">턴을 닫고 새 빈 차례를 열어 버린다</text>
+    <rect x="36" y="508" width="648" height="270" rx="12" fill="#F0FDFA" stroke="#99D5CF" stroke-width="1.5"/>
+    <text x="56" y="542" font-size="20" font-weight="700" fill="#0F766E">③ 열린 답 턴: 5토큰 뒤 6번째 칸에서 강제</text>
+    <text x="56" y="570" font-size="16" fill="#475569">표지 "**정답: "의 5토큰 ID</text>
+    <text x="598" y="570" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">6번째 칸</text>
+    <rect x="56" y="582" width="84" height="44" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+    <text x="98" y="611" font-size="18" font-weight="700" fill="#0F172A" text-anchor="middle">332</text>
+    <rect x="148" y="582" width="84" height="44" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+    <text x="190" y="611" font-size="18" font-weight="700" fill="#0F172A" text-anchor="middle">28322</text>
+    <rect x="240" y="582" width="84" height="44" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+    <text x="282" y="611" font-size="18" font-weight="700" fill="#0F172A" text-anchor="middle">152065</text>
+    <rect x="332" y="582" width="84" height="44" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+    <text x="374" y="611" font-size="18" font-weight="700" fill="#0F172A" text-anchor="middle">25</text>
+    <rect x="424" y="582" width="84" height="44" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+    <text x="466" y="611" font-size="18" font-weight="700" fill="#0F172A" text-anchor="middle">220</text>
+    <path d="M512 604 H532" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M525 598 L534 604 L525 610" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="538" y="582" width="120" height="44" rx="8" fill="#CCFBF1" stroke="#0F766E" stroke-width="2"/>
+    <text x="598" y="611" font-size="18" font-weight="700" fill="#0F766E" text-anchor="middle">1~4 +100</text>
+    <text x="598" y="650" font-size="16" fill="#475569" text-anchor="middle">토큰 ID 16~19</text>
+    <text x="56" y="680" font-size="17" fill="#334155">&lt;|im_end|&gt;를 붙이지 않아 답 턴이 열린 채 이어진다</text>
+    <text x="56" y="704" font-size="17" fill="#334155">사고 끔, 온도 0, seed 0, 최대 1토큰</text>
+    <text x="56" y="728" font-size="17" fill="#334155">결합 인코딩과 분리 인코딩의 토큰 일치를 먼저 확인</text>
+    <text x="56" y="760" font-size="18" font-weight="700" fill="#0F766E">4비트 3번 35.77%, 정답 61.70% (1회차)</text>
+  </g>
+</svg>

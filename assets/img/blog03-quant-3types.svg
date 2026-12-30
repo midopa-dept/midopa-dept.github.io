@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1136" width="720" height="1136" role="img" aria-labelledby="t31 d31">
+  <title id="t31">같은 4비트의 세 가지 속살: 균등 눈금, 가변 눈금, 이중 상자</title>
+  <desc id="d31">MLX affine 균등 눈금은 값을 작은 값 쪽부터 큰 값 쪽까지 같은 간격 16칸에 담는다. 64개 묶음마다 시작점과 간격을 적는 a4g64(MLX 기본 4비트)는 값당 약 4.5비트, 32개 묶음의 a4g32는 약 5.0비트다. MXFP4 가변 눈금은 0 근처가 촘촘하고 바깥이 성긴 눈금(−6에서 +6)이며 32개 값이 2의 거듭제곱 배율 하나를 함께 써 값당 약 4.25비트다. llama.cpp Q4_K_M은 한 블록 안에서 값 256개를 32개씩 작은 상자 8개로 나누고, 모델 전체에서는 일부 가중치를 6비트 등으로 높게 두며, 이번 파일은 imatrix 보정판이다.</desc>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+    <rect x="1" y="1" width="718" height="1134" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+
+    <text x="36" y="54" font-size="24" font-weight="700" fill="#0F172A">같은 '4비트'의 세 가지 속살</text>
+    <text x="36" y="84" font-size="16" fill="#475569">이름은 모두 4비트지만 눈금 방식과 묶음 크기가 다르다</text>
+
+    <!-- 카드 1: 균등 눈금 -->
+    <rect x="36" y="108" width="648" height="314" rx="10" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5"/>
+    <text x="56" y="144" font-size="20" font-weight="700" fill="#1D4ED8">① 균등 눈금 · MLX affine</text>
+    <text x="56" y="170" font-size="16" fill="#475569">묶음마다 시작점과 간격을 적고, 값은 칸 번호로 남긴다</text>
+
+    <g font-size="16" fill="#1E3A8A" text-anchor="middle">
+      <rect x="76" y="188" width="568" height="38" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+      <path d="M111.5,188 V226 M147,188 V226 M182.5,188 V226 M218,188 V226 M253.5,188 V226 M289,188 V226 M324.5,188 V226 M360,188 V226 M395.5,188 V226 M431,188 V226 M466.5,188 V226 M502,188 V226 M537.5,188 V226 M573,188 V226 M608.5,188 V226" stroke="#1D4ED8" stroke-width="1"/>
+      <text x="93.75" y="213">0</text>
+      <text x="129.25" y="213">1</text>
+      <text x="164.75" y="213">2</text>
+      <text x="200.25" y="213">3</text>
+      <text x="235.75" y="213">4</text>
+      <text x="271.25" y="213">5</text>
+      <text x="306.75" y="213">6</text>
+      <text x="342.25" y="213">7</text>
+      <text x="377.75" y="213">8</text>
+      <text x="413.25" y="213">9</text>
+      <text x="448.75" y="213">10</text>
+      <text x="484.25" y="213">11</text>
+      <text x="519.75" y="213">12</text>
+      <text x="555.25" y="213">13</text>
+      <text x="590.75" y="213">14</text>
+      <text x="626.25" y="213">15</text>
+    </g>
+    <text x="76" y="252" font-size="16" fill="#334155">작은 값 쪽</text>
+    <text x="360" y="252" font-size="16" fill="#475569" text-anchor="middle">16칸, 간격이 모두 같다</text>
+    <text x="644" y="252" font-size="16" fill="#334155" text-anchor="end">큰 값 쪽</text>
+
+    <rect x="60" y="270" width="600" height="62" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="80" y="296" font-size="18" font-weight="700" fill="#0F172A">a4g64 · MLX 기본 4비트</text>
+    <text x="80" y="321" font-size="16" fill="#475569">64개 묶음마다 시작점과 간격 1쌍</text>
+    <rect x="500" y="279" width="144" height="44" rx="22" fill="#1D4ED8"/>
+    <text x="572" y="309" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">약 4.5비트</text>
+
+    <rect x="60" y="342" width="600" height="62" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="80" y="368" font-size="18" font-weight="700" fill="#0F172A">a4g32 · 묶음만 잘게</text>
+    <text x="80" y="393" font-size="16" fill="#475569">32개 묶음마다 1쌍, 메모가 2배로 붙는다</text>
+    <rect x="500" y="351" width="144" height="44" rx="22" fill="#1D4ED8"/>
+    <text x="572" y="381" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">약 5.0비트</text>
+
+    <!-- 카드 2: 가변 눈금 -->
+    <rect x="36" y="442" width="648" height="272" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+    <text x="56" y="478" font-size="20" font-weight="700" fill="#0F766E">② 가변 눈금 · MXFP4</text>
+    <text x="56" y="504" font-size="16" fill="#475569">4비트 부동소수 형식</text>
+    <rect x="504" y="456" width="160" height="44" rx="22" fill="#0F766E"/>
+    <text x="584" y="486" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">약 4.25비트</text>
+
+    <line x1="76" y1="562" x2="644" y2="562" stroke="#94A3B8" stroke-width="1.5"/>
+    <path d="M84,526 V562 M176,526 V562 M222,526 V562 M268,526 V562 M291,526 V562 M314,526 V562 M337,526 V562 M383,526 V562 M406,526 V562 M429,526 V562 M452,526 V562 M498,526 V562 M544,526 V562 M636,526 V562" stroke="#0F766E" stroke-width="2"/>
+    <line x1="360" y1="520" x2="360" y2="562" stroke="#0F172A" stroke-width="3"/>
+    <text x="84" y="586" font-size="16" fill="#334155" text-anchor="middle">−6</text>
+    <text x="360" y="586" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">0</text>
+    <text x="636" y="586" font-size="16" fill="#334155" text-anchor="middle">+6</text>
+
+    <path d="M84,598 V606 H222 V598" fill="none" stroke="#475569" stroke-width="1.5"/>
+    <path d="M268,598 V606 H452 V598" fill="none" stroke="#0F766E" stroke-width="2"/>
+    <path d="M498,598 V606 H636 V598" fill="none" stroke="#475569" stroke-width="1.5"/>
+    <text x="153" y="630" font-size="16" fill="#475569" text-anchor="middle">바깥 성김</text>
+    <text x="360" y="630" font-size="16" font-weight="700" fill="#0F766E" text-anchor="middle">0 근처 촘촘</text>
+    <text x="567" y="630" font-size="16" fill="#475569" text-anchor="middle">바깥 성김</text>
+
+    <text x="56" y="666" font-size="17" fill="#0F172A">32개 값이 2의 거듭제곱 배율 하나를 함께 쓴다</text>
+    <text x="56" y="694" font-size="16" fill="#475569">시작점이 없어 덧붙는 메모가 가장 적다</text>
+
+    <!-- 카드 3: 이중 상자 혼합 -->
+    <rect x="36" y="734" width="648" height="310" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5"/>
+    <text x="56" y="770" font-size="20" font-weight="700" fill="#B45309">③ 이중 상자 · Q4_K_M</text>
+    <text x="56" y="796" font-size="16" fill="#475569">llama.cpp GGUF, 이번 파일은 imatrix 보정판</text>
+    <rect x="474" y="748" width="190" height="44" rx="22" fill="#B45309"/>
+    <text x="569" y="777" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">4비트 + 일부 6비트</text>
+
+    <text x="60" y="834" font-size="17" font-weight="700" fill="#92400E">블록 구조: 값 256개를 32개씩 작은 상자 8개로</text>
+    <rect x="60" y="846" width="600" height="60" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <g fill="#FEF3C7" stroke="#D97706" stroke-width="1.5">
+      <rect x="75" y="856" width="66" height="40" rx="4"/>
+      <rect x="147" y="856" width="66" height="40" rx="4"/>
+      <rect x="219" y="856" width="66" height="40" rx="4"/>
+      <rect x="291" y="856" width="66" height="40" rx="4"/>
+      <rect x="363" y="856" width="66" height="40" rx="4"/>
+      <rect x="435" y="856" width="66" height="40" rx="4"/>
+      <rect x="507" y="856" width="66" height="40" rx="4"/>
+      <rect x="579" y="856" width="66" height="40" rx="4"/>
+    </g>
+    <g font-size="17" font-weight="700" fill="#92400E" text-anchor="middle">
+      <text x="108" y="882">32</text>
+      <text x="180" y="882">32</text>
+      <text x="252" y="882">32</text>
+      <text x="324" y="882">32</text>
+      <text x="396" y="882">32</text>
+      <text x="468" y="882">32</text>
+      <text x="540" y="882">32</text>
+      <text x="612" y="882">32</text>
+    </g>
+
+    <text x="60" y="944" font-size="17" font-weight="700" fill="#92400E">층별 구성: 모델 전체에서 비트를 섞는다</text>
+    <rect x="60" y="958" width="300" height="44" rx="22" fill="#FFF7ED" stroke="#D97706" stroke-width="1.5"/>
+    <text x="210" y="986" font-size="16" fill="#92400E" text-anchor="middle">일부 가중치는 6비트 등으로 높게</text>
+    <rect x="376" y="958" width="284" height="44" rx="22" fill="#FFF7ED" stroke="#D97706" stroke-width="1.5"/>
+    <text x="518" y="986" font-size="16" fill="#92400E" text-anchor="middle">imatrix 보정 적용</text>
+    <text x="60" y="1028" font-size="16" fill="#475569">어떤 가중치를 높일지는 파일마다 다를 수 있다</text>
+
+    <text x="36" y="1082" font-size="16" fill="#475569">값당 비트는 묶음마다 붙는 메모를 값 수로 나눠 더한 근사값이다.</text>
+    <text x="36" y="1106" font-size="16" fill="#475569">실제 파일 크기와 대조하지는 않았다.</text>
+  </g>
+</svg>

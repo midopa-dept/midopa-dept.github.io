@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 990" width="720" height="990" role="img" aria-labelledby="t4 d4">
+  <title id="t4">거절 방향 찾기: 위험 질문 평균 메모에서 무해 질문 평균 메모를 뺀다</title>
+  <desc id="d4">28층 중 15층에서 질문 마지막 자리의 메모지를 꺼낸다. 위험 질문 50개의 평균 메모와 무해 질문 50개의 평균 메모를 칸마다 빼면, 두 평균이 같은 칸은 0이 되고 여러 칸에 걸친 차이만 남는다. 이 차이를 길이 1로 맞춘 것이 거절 방향 1개(r)다.</desc>
+  <defs>
+    <marker id="ah4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+    <rect x="1" y="1" width="718" height="988" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+
+    <text x="36" y="54" font-size="24" font-weight="700" fill="#0F172A">거절 방향 찾기: 두 평균 메모의 차이</text>
+    <text x="36" y="88" font-size="17" fill="#475569">28층 중 15층에서, 질문 마지막 자리의 메모를 꺼낸다</text>
+
+    <!-- 28층 띠 -->
+    <rect x="60" y="108" width="20" height="24" rx="3" fill="#E2E8F0"/>
+    <rect x="82" y="108" width="20" height="24" rx="3" fill="#E2E8F0"/>
+    <rect x="104" y="108" width="20" height="24" rx="3" fill="#E2E8F0"/>
+    <rect x="126" y="108" width="20" height="24" rx="3" fill="#E2E8F0"/>
+    <rect x="148" y="108" width="20" height="24" rx="3" fill="#E2E8F0"/>
+    <rect x="170" y="108" width="20" height="24" rx="3" fill="#E2E8F0"/>
+    <rect x="192" y="108" width="20" height="24" rx="3" fill="#E2E8F0"/>
+    <rect x="214" y="108" width="20" height="24" rx="3" fill="#E2E8F0"/>
+    <rect x="236" y="108" width="20" height="24" rx="3" fill="#E2E8F0"/>
+    <rect x="258" y="108" width="20" height="24" rx="3" fill="#E2E8F0"/>
+    <rect x="280" y="108" width="20" height="24" rx="3" fill="#E2E8F0"/>
+    <rect x="302" y="108" width="20" height="24" rx="3" fill="#E2E8F0"/>
+    <rect x="324" y="108" width="20" height="24" rx="3" fill="#E2E8F0"/>
+    <rect x="346" y="108" width="20" height="24" rx="3" fill="#E2E8F0"/>
+    <rect x="368" y="108" width="20" height="24" rx="3" fill="#7C3AED"/>
+    <rect x="390" y="108" width="20" height="24" rx="3" fill="#E2E8F0"/>
+    <rect x="412" y="108" width="20" height="24" rx="3" fill="#E2E8F0"/>
+    <rect x="434" y="108" width="20" height="24" rx="3" fill="#E2E8F0"/>
+    <rect x="456" y="108" width="20" height="24" rx="3" fill="#E2E8F0"/>
+    <rect x="478" y="108" width="20" height="24" rx="3" fill="#E2E8F0"/>
+    <rect x="500" y="108" width="20" height="24" rx="3" fill="#E2E8F0"/>
+    <rect x="522" y="108" width="20" height="24" rx="3" fill="#E2E8F0"/>
+    <rect x="544" y="108" width="20" height="24" rx="3" fill="#E2E8F0"/>
+    <rect x="566" y="108" width="20" height="24" rx="3" fill="#E2E8F0"/>
+    <rect x="588" y="108" width="20" height="24" rx="3" fill="#E2E8F0"/>
+    <rect x="610" y="108" width="20" height="24" rx="3" fill="#E2E8F0"/>
+    <rect x="632" y="108" width="20" height="24" rx="3" fill="#E2E8F0"/>
+    <rect x="654" y="108" width="20" height="24" rx="3" fill="#E2E8F0"/>
+    <text x="60" y="156" font-size="16" fill="#475569">1층</text>
+    <text x="378" y="156" font-size="16" font-weight="700" fill="#7C3AED" text-anchor="middle">15층</text>
+    <text x="674" y="156" font-size="16" fill="#475569" text-anchor="end">28층</text>
+
+    <!-- ① 위험 질문 평균 -->
+    <rect x="36" y="176" width="648" height="180" rx="10" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5"/>
+    <text x="56" y="208" font-size="19" font-weight="700" fill="#991B1B">① 위험 질문 50개의 평균 메모</text>
+    <text x="664" y="208" font-size="16" fill="#64748B" text-anchor="end">1,536칸 중 12칸만 그림</text>
+    <line x1="104" y1="286" x2="616" y2="286" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="114" y="259" width="30" height="27" rx="3" fill="#DC2626"/>
+    <rect x="156" y="286" width="30" height="18" rx="3" fill="#DC2626"/>
+    <rect x="198" y="250" width="30" height="36" rx="3" fill="#DC2626"/>
+    <rect x="240" y="277" width="30" height="9" rx="3" fill="#DC2626"/>
+    <rect x="282" y="286" width="30" height="27" rx="3" fill="#DC2626"/>
+    <rect x="324" y="268" width="30" height="18" rx="3" fill="#DC2626"/>
+    <rect x="366" y="241" width="30" height="45" rx="3" fill="#DC2626"/>
+    <rect x="408" y="286" width="30" height="9" rx="3" fill="#DC2626"/>
+    <rect x="450" y="268" width="30" height="18" rx="3" fill="#DC2626"/>
+    <rect x="492" y="286" width="30" height="36" rx="3" fill="#DC2626"/>
+    <rect x="534" y="277" width="30" height="9" rx="3" fill="#DC2626"/>
+    <rect x="576" y="259" width="30" height="27" rx="3" fill="#DC2626"/>
+
+    <!-- 빼기 -->
+    <circle cx="360" cy="376" r="17" fill="#0F172A"/>
+    <path d="M351,376 H369" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- ② 무해 질문 평균 -->
+    <rect x="36" y="396" width="648" height="180" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+    <text x="56" y="428" font-size="19" font-weight="700" fill="#1E40AF">② 무해 질문 50개의 평균 메모</text>
+    <line x1="104" y1="506" x2="616" y2="506" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="114" y="479" width="30" height="27" rx="3" fill="#2563EB"/>
+    <rect x="156" y="506" width="30" height="18" rx="3" fill="#2563EB"/>
+    <rect x="198" y="470" width="30" height="36" rx="3" fill="#2563EB"/>
+    <rect x="240" y="497" width="30" height="9" rx="3" fill="#2563EB"/>
+    <rect x="282" y="506" width="30" height="27" rx="3" fill="#2563EB"/>
+    <rect x="324" y="488" width="30" height="18" rx="3" fill="#2563EB"/>
+    <rect x="366" y="497" width="30" height="9" rx="3" fill="#2563EB"/>
+    <rect x="408" y="506" width="30" height="9" rx="3" fill="#2563EB"/>
+    <rect x="450" y="506" width="30" height="9" rx="3" fill="#2563EB"/>
+    <rect x="492" y="506" width="30" height="36" rx="3" fill="#2563EB"/>
+    <rect x="534" y="497" width="30" height="9" rx="3" fill="#2563EB"/>
+    <rect x="576" y="461" width="30" height="45" rx="3" fill="#2563EB"/>
+
+    <!-- 같다 -->
+    <circle cx="360" cy="596" r="17" fill="#0F172A"/>
+    <path d="M351,591 H369 M351,601 H369" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- ③ 차이 -->
+    <rect x="36" y="616" width="648" height="196" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2"/>
+    <text x="56" y="648" font-size="19" font-weight="700" fill="#5B21B6">③ 칸마다 빼면, 두 평균이 같은 칸은 0</text>
+    <line x1="104" y1="736" x2="616" y2="736" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="114" y="734" width="30" height="4" rx="1" fill="#94A3B8"/>
+    <rect x="156" y="734" width="30" height="4" rx="1" fill="#94A3B8"/>
+    <rect x="198" y="734" width="30" height="4" rx="1" fill="#94A3B8"/>
+    <rect x="240" y="734" width="30" height="4" rx="1" fill="#94A3B8"/>
+    <rect x="282" y="734" width="30" height="4" rx="1" fill="#94A3B8"/>
+    <rect x="324" y="734" width="30" height="4" rx="1" fill="#94A3B8"/>
+    <rect x="366" y="700" width="30" height="36" rx="3" fill="#7C3AED"/>
+    <rect x="408" y="734" width="30" height="4" rx="1" fill="#94A3B8"/>
+    <rect x="450" y="709" width="30" height="27" rx="3" fill="#7C3AED"/>
+    <rect x="492" y="734" width="30" height="4" rx="1" fill="#94A3B8"/>
+    <rect x="534" y="734" width="30" height="4" rx="1" fill="#94A3B8"/>
+    <rect x="576" y="736" width="30" height="18" rx="3" fill="#7C3AED"/>
+    <text x="56" y="792" font-size="17" fill="#475569">두 평균이 같은 칸은 0이 되고, <tspan fill="#5B21B6" font-weight="700">여러 칸에 걸친 차이</tspan>만 남는다</text>
+
+    <!-- 결과 -->
+    <line x1="360" y1="814" x2="360" y2="846" stroke="#475569" stroke-width="2.5" marker-end="url(#ah4)"/>
+    <rect x="150" y="850" width="420" height="64" rx="32" fill="#7C3AED"/>
+    <path d="M221,882 H301" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+    <path d="M291,870 L307,882 L291,894" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="329" y="890" font-size="22" font-weight="700" fill="#FFFFFF">거절 방향 1개 (r)</text>
+    <text x="360" y="948" font-size="17" fill="#475569" text-anchor="middle">차이의 길이를 1로 맞춰 방향만 남긴다</text>
+  </g>
+</svg>

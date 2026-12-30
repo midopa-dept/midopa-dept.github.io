@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 894" width="720" height="894" role="img" aria-labelledby="tp43 dp43">
+  <title id="tp43">12GB 그래픽카드에서 Qwen4-35B 무엇을 깔까: 4부작 실측으로 정리한 선택 흐름</title>
+  <desc id="dp43">첫 질문은 자동 테스트나 린터 같은 검증기가 붙는 코딩 작업인가다. 아니오면 4비트 기본 유지다. 예면 다음 질문으로 20~45초 빠른 회전 속도가 최우선인지 묻는다. 예면 Q3_K가 강력한 대안이다. 3턴 만에 58/60, 96.7%에 닿았고 20초 25 대 8, 45초 53 대 43으로 앞섰으며 60초 판정에서 비열세를 통과했고 채팅은 88.0 tok/s다. 아니오, 곧 60초 이상 여유가 있거나 범용으로 겸한다면 4비트 유지로 돌아간다. 4비트는 1턴 코딩 43/60, 한국어 객관식 621/1,026으로 가장 높았다. IQ3_XXS는 1.08GB 더 작지만 채팅 83.2 tok/s로 Q3_K보다 느리고 한국어 객관식 571/1,026, 수리 천장 55/60, 구제율 80.0%로 이번 표본에서 Q3_K보다 낮아 보류한다.</desc>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+    <rect x="1" y="1" width="718" height="892" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="36" y="54" font-size="24" font-weight="700" fill="#0F172A">12GB 그래픽카드에서 Qwen4-35B, 무엇을 깔까</text>
+    <text x="36" y="84" font-size="17" fill="#475569">4부작 실측으로 정리한 선택 흐름(RX 6700 XT 12GB)</text>
+    <rect x="96" y="106" width="528" height="78" rx="12" fill="#1E293B"/>
+    <text x="360" y="138" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">자동 테스트나 린터(검증기)가 붙는</text>
+    <text x="360" y="166" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">코딩 작업인가?</text>
+    <path d="M360 184 V206 H176" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+    <line x1="176" y1="206" x2="176" y2="252" stroke="#334155" stroke-width="2"/>
+    <path d="M176 262 L181.5 252 L170.5 252 Z" fill="#334155"/>
+    <path d="M360 206 H544" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+    <line x1="544" y1="206" x2="544" y2="252" stroke="#334155" stroke-width="2"/>
+    <path d="M544 262 L549.5 252 L538.5 252 Z" fill="#334155"/>
+    <rect x="212" y="216" width="62" height="26" fill="#FFFFFF"/>
+    <text x="242" y="236" font-size="17" font-weight="700" fill="#334155" text-anchor="middle">아니오</text>
+    <text x="504" y="236" font-size="17" font-weight="700" fill="#334155" text-anchor="middle">예</text>
+    <rect x="404" y="264" width="280" height="78" rx="12" fill="#334155"/>
+    <text x="544" y="296" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">20~45초 빠른 회전 속도가</text>
+    <text x="544" y="322" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">최우선인가?</text>
+    <line x1="544" y1="342" x2="544" y2="388" stroke="#0F766E" stroke-width="2.2"/>
+    <path d="M544 398 L549.5 388 L538.5 388 Z" fill="#0F766E"/>
+    <text x="560" y="376" font-size="17" font-weight="700" fill="#0F766E">예</text>
+    <line x1="404" y1="303" x2="328" y2="303" stroke="#475569" stroke-width="2.2" stroke-dasharray="7 5"/>
+    <path d="M318 303 L328 308.5 L328 297.5 Z" fill="#475569"/>
+    <text x="361" y="292" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">아니오</text>
+    <rect x="36" y="264" width="280" height="354" rx="12" fill="#F8FAFC" stroke="#475569" stroke-width="1.6"/>
+    <path d="M36 276 a12 12 0 0 1 12 -12 h256 a12 12 0 0 1 12 12 v34 h-280 Z" fill="#475569"/>
+    <text x="52" y="295" font-size="20" font-weight="700" fill="#FFFFFF">4비트 기본 유지</text>
+    <text x="52" y="336" font-size="16" font-weight="700" fill="#475569">이럴 때</text>
+    <text x="52" y="364" font-size="17" fill="#334155">검증기 없는 한국어 글쓰기,</text>
+    <text x="52" y="392" font-size="17" fill="#334155">질의, 단발 코딩</text>
+    <text x="52" y="420" font-size="17" fill="#334155">검증기가 있어도 60초 이상</text>
+    <text x="52" y="448" font-size="17" fill="#334155">여유가 있거나 범용 겸용</text>
+    <text x="52" y="488" font-size="16" font-weight="700" fill="#475569">근거</text>
+    <text x="52" y="516" font-size="17" fill="#334155">1턴 코딩 43/60 (71.7%)</text>
+    <text x="52" y="544" font-size="17" fill="#334155">한국어 객관식 621/1,026</text>
+    <text x="52" y="572" font-size="17" fill="#334155">60초 판정, Q3_K 우세 미검출</text>
+    <text x="52" y="600" font-size="17" fill="#334155">3비트 둘 다 출력 분포 경보</text>
+    <rect x="404" y="400" width="280" height="270" rx="12" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.6"/>
+    <path d="M404 412 a12 12 0 0 1 12 -12 h256 a12 12 0 0 1 12 12 v34 h-280 Z" fill="#0F766E"/>
+    <text x="420" y="431" font-size="20" font-weight="700" fill="#FFFFFF">Q3_K 강력 대안</text>
+    <text x="420" y="472" font-size="16" font-weight="700" fill="#0F766E">이럴 때</text>
+    <text x="420" y="500" font-size="17" fill="#334155">테스트가 도는 코딩 에이전트</text>
+    <text x="420" y="540" font-size="16" font-weight="700" fill="#0F766E">근거</text>
+    <text x="420" y="568" font-size="17" fill="#334155">3턴 만에 58/60 (96.7%)</text>
+    <text x="420" y="596" font-size="17" fill="#334155">20초 25 대 8, 45초 53 대 43</text>
+    <text x="420" y="624" font-size="17" fill="#334155">60초 판정, 비열세 통과</text>
+    <text x="420" y="652" font-size="17" fill="#334155">채팅 88.0 tok/s (4비트 69.3)</text>
+    <rect x="36" y="694" width="648" height="146" rx="12" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5"/>
+    <text x="56" y="728" font-size="20" font-weight="700" fill="#B91C1C">IQ3_XXS 보류</text>
+    <text x="56" y="756" font-size="17" fill="#334155">1.08GB 더 작지만 채팅 83.2 tok/s로 Q3_K보다 느리다</text>
+    <text x="56" y="780" font-size="16" fill="#475569">(압축 해제 부담이 한 설명, 2편)</text>
+    <text x="56" y="804" font-size="17" fill="#334155">한국어 객관식 571/1,026, 수리 천장 55/60, 구제율 80.0%</text>
+    <text x="56" y="828" font-size="17" font-weight="700" fill="#334155">모두 이번 표본에서 Q3_K보다 낮음</text>
+    <text x="36" y="870" font-size="16" fill="#475569">범위: 자동 검증기가 있는 20과제, 최대 4턴. 무검증 생성에는 넓히지 않는다</text>
+  </g>
+</svg>

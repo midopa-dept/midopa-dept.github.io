@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 961" width="720" height="961" role="img" aria-labelledby="tc1 dc1">
+  <title id="tc1">영문 단독 보정은 한국어·코딩 검증 라우터 질량 14.10%를 잘릴 후보에 올려 균형 보정 3.54%보다 10.56%p 더 놓쳤다</title>
+  <desc id="dc1">Qwen4-35B-A3B, 12GB GPU. 40개 층마다 전문가 256개 중 라우터 가중치 합이 작은 하위 64개를 제거 후보로 골랐을 때, 한국어와 코딩 검증 글의 라우터 질량 손실이다. 한국어 검증 8편은 영문 단독 보정 11.96%, 4도메인 균형 보정 3.92%로 차이 8.04%p. 코딩 검증 8편은 영문 단독 16.25%, 균형 3.16%로 차이 13.09%p. 합계 평균 16편은 영문 단독 14.10%, 균형 3.54%로 차이 10.56%p, 95% 구간 8.83에서 12.46%p, 정확 검정 p 1/65,536이다. 글 수를 8편으로 맞춘 균형 소표본의 손실은 4.94%로 영문 단독보다 9.17%p 적다. 1단계 라우터 질량 진단이며 프루닝 뒤 품질은 재지 않았다.</desc>
+  <defs><pattern id="hat" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#FFFFFF"/><rect width="3.5" height="8" fill="#5EEAD4"/></pattern></defs>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+    <rect x="1" y="1" width="718" height="959" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="36" y="54" font-size="24" font-weight="700" fill="#0F172A">영어로만 보정하면 한국어·코딩 질량</text>
+    <text x="36" y="84" font-size="24" font-weight="700" fill="#0F172A">14.10%가 잘릴 후보에 걸린다</text>
+    <text x="36" y="116" font-size="17" fill="#475569">층마다 하위 25%(64개)를 제거 후보로 골랐을 때</text>
+    <text x="36" y="140" font-size="16" fill="#475569">한국어·코딩 검증 글 라우터 질량 중 후보가 받은 몫</text>
+    <rect x="36" y="158" width="170.88" height="34" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <rect x="46" y="167" width="24" height="16" fill="#1D4ED8"/>
+    <text x="78" y="181" font-size="17" fill="#334155">영문 단독 보정</text>
+    <rect x="216.88" y="158" width="198.08" height="34" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <rect x="226.88" y="167" width="24" height="16" fill="#5EEAD4" stroke="#0F766E" stroke-width="2"/>
+    <text x="258.88" y="181" font-size="17" fill="#334155">4도메인 균형 보정</text>
+    <line x1="36" y1="206" x2="684" y2="206" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="36" y="244" font-size="19" font-weight="700" fill="#0F172A">한국어 검증 8편</text>
+    <text x="684" y="244" font-size="19" font-weight="700" fill="#0F172A" text-anchor="end">차이 +8.04%p</text>
+    <rect x="36" y="258" width="334.796" height="30" fill="#1D4ED8"/>
+    <text x="378.796" y="280" font-size="17" font-weight="700" fill="#1D4ED8">영문 단독 11.96%</text>
+    <rect x="36" y="296" width="109.732" height="30" fill="#5EEAD4" stroke="#0F766E" stroke-width="2"/>
+    <text x="153.732" y="318" font-size="17" font-weight="700" fill="#0F766E">균형 3.92%</text>
+    <line x1="36" y1="254" x2="36" y2="330" stroke="#64748B" stroke-width="1.5"/>
+    <line x1="36" y1="336" x2="684" y2="336" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="36" y="374" font-size="19" font-weight="700" fill="#0F172A">코딩 검증 8편</text>
+    <text x="684" y="374" font-size="19" font-weight="700" fill="#0F172A" text-anchor="end">차이 +13.09%p</text>
+    <rect x="36" y="388" width="455.028" height="30" fill="#1D4ED8"/>
+    <text x="499.028" y="410" font-size="17" font-weight="700" fill="#1D4ED8">영문 단독 16.25%</text>
+    <rect x="36" y="426" width="88.564" height="30" fill="#5EEAD4" stroke="#0F766E" stroke-width="2"/>
+    <text x="132.564" y="448" font-size="17" font-weight="700" fill="#0F766E">균형 3.16%</text>
+    <line x1="36" y1="384" x2="36" y2="460" stroke="#64748B" stroke-width="1.5"/>
+    <rect x="24" y="486" width="672" height="284" rx="12" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+    <text x="36" y="516" font-size="19" font-weight="700" fill="#0F172A">합계 평균 16편</text>
+    <text x="684" y="516" font-size="19" font-weight="700" fill="#0F172A" text-anchor="end">차이 +10.56%p</text>
+    <rect x="36" y="530" width="394.912" height="30" fill="#1D4ED8"/>
+    <text x="438.912" y="552" font-size="17" font-weight="700" fill="#1D4ED8">영문 단독 14.10%</text>
+    <rect x="36" y="568" width="99.148" height="30" fill="#5EEAD4" stroke="#0F766E" stroke-width="2"/>
+    <text x="143.148" y="590" font-size="17" font-weight="700" fill="#0F766E">균형 3.54%</text>
+    <rect x="36" y="608" width="138.292" height="22" fill="url(#hat)" stroke="#0F766E" stroke-width="2" stroke-dasharray="5 3"/>
+    <text x="182.292" y="626" font-size="17" font-weight="700" fill="#0F766E">균형 소표본 8편 4.94%</text>
+    <line x1="36" y1="526" x2="36" y2="634" stroke="#64748B" stroke-width="1.5"/>
+    <text x="36" y="662" font-size="17" fill="#334155">균형 32편 대비 차이의 95% 구간 [8.83, 12.46]%p</text>
+    <text x="36" y="688" font-size="17" fill="#334155">영문 단독 손실이 16편 모두 더 클 단측 p 1/65,536</text>
+    <text x="36" y="720" font-size="17" fill="#334155">소표본 8편은 영문 단독보다 9.17%p 적다</text>
+    <text x="36" y="744" font-size="17" fill="#334155">소표본 차이의 95% 구간 [7.263, 10.996]%p</text>
+    <line x1="36" y1="786" x2="684" y2="786" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="36" y="814" font-size="16" fill="#475569">손실은 원래 상위 8개 가중치 총합 중 잘릴 후보가 받은 몫이다.</text>
+    <text x="36" y="841" font-size="16" fill="#475569">세 묶음의 막대는 같은 눈금이다.</text>
+    <text x="36" y="868" font-size="16" fill="#475569">Qwen4-35B-A3B, 12GB GPU, 40개 층마다 전문가 256개 중 하위 64개.</text>
+    <text x="36" y="895" font-size="16" fill="#475569">1단계 라우터 질량 진단이며 프루닝 뒤 품질과 속도는 재지 않았다.</text>
+    <text x="36" y="922" font-size="16" fill="#475569">균형 소표본은 글 수만 같고 토큰 수는 1,660 대 1,321로 다르다.</text>
+  </g>
+</svg>

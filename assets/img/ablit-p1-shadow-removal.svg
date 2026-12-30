@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 900" width="720" height="900" role="img" aria-labelledby="t5 d5">
+  <title id="t5">단순 뺄셈과 그림자 떼어내기의 차이</title>
+  <desc id="d5">위: 모든 메모에서 똑같이 (1, 0)을 빼면 (3, 4)는 (2, 4), (−3, 4)는 (−4, 4)가 되어 거절 성분이 0이 되지 않는다. 아래: 위에서 수직으로 빛을 비춰 가로축(거절 방향)에 생긴 그림자만 떼어내면 (3, 4)와 (−3, 4)가 모두 (0, 4)가 되고, 세로축(일반 지식·언어)은 그대로 남는다.</desc>
+  <defs>
+    <marker id="mg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker>
+    <marker id="mr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker>
+    <marker id="ms" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+    <marker id="mgr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15803D"/></marker>
+    <marker id="ma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#D97706"/></marker>
+  </defs>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+    <rect x="1" y="1" width="718" height="898" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+
+    <text x="36" y="54" font-size="24" font-weight="700" fill="#0F172A">단순 뺄셈 vs 그림자 떼어내기</text>
+
+    <!-- ===== 위: 단순 뺄셈 (오해) ===== -->
+    <rect x="36" y="76" width="648" height="350" rx="10" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.5"/>
+    <circle cx="64" cy="108" r="14" fill="#DC2626"/>
+    <path d="M58,102 L70,114 M70,102 L58,114" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+    <text x="88" y="115" font-size="19" font-weight="700" fill="#991B1B">오해: 모두에게서 똑같이 (1, 0)씩 빼기</text>
+
+    <!-- 축 -->
+    <line x1="80" y1="350" x2="640" y2="350" stroke="#475569" stroke-width="2"/>
+    <line x1="360" y1="350" x2="360" y2="178" stroke="#475569" stroke-width="2"/>
+    <text x="372" y="176" font-size="16" fill="#475569">일반 지식·언어 ↑</text>
+    <text x="56" y="378" font-size="16" fill="#475569">← 기꺼이 돕기</text>
+    <text x="664" y="378" font-size="16" fill="#475569" text-anchor="end">거절 신호 →</text>
+
+    <!-- 원래 (흐린 점선) -->
+    <line x1="360" y1="350" x2="465" y2="210" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#mg)"/>
+    <line x1="360" y1="350" x2="255" y2="210" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#mg)"/>
+    <!-- 뺀 뒤 (빨강) -->
+    <line x1="360" y1="350" x2="430" y2="210" stroke="#DC2626" stroke-width="4" marker-end="url(#mr)"/>
+    <line x1="360" y1="350" x2="219" y2="210" stroke="#DC2626" stroke-width="4" marker-end="url(#mr)"/>
+    <text x="484" y="216" font-size="17" fill="#0F172A">(3, 4) → <tspan font-weight="700" fill="#DC2626">(2, 4)</tspan></text>
+    <text x="206" y="216" font-size="17" fill="#0F172A" text-anchor="end">(−3, 4) → <tspan font-weight="700" fill="#DC2626">(−4, 4)</tspan></text>
+
+    <text x="56" y="410" font-size="17" fill="#991B1B">거절 성분은 0이 안 되고, 반대쪽은 더 틀어진다</text>
+
+    <!-- ===== 아래: 그림자 떼어내기 (실제) ===== -->
+    <rect x="36" y="446" width="648" height="356" rx="10" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.5"/>
+    <circle cx="64" cy="478" r="14" fill="#15803D"/>
+    <circle cx="64" cy="478" r="6.5" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+    <text x="88" y="485" font-size="19" font-weight="700" fill="#14532D">실제: 거절 방향 그림자만 떼어내기</text>
+
+    <!-- 빛 -->
+    <text x="478" y="652" font-size="16" fill="#B45309">← 위에서 수직으로 비춘 빛</text>
+    <line x1="468" y1="548" x2="468" y2="710" stroke="#D97706" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#ma)"/>
+    <line x1="252" y1="548" x2="252" y2="710" stroke="#D97706" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#ma)"/>
+
+    <!-- 축 -->
+    <line x1="80" y1="720" x2="640" y2="720" stroke="#475569" stroke-width="2"/>
+    <line x1="360" y1="720" x2="360" y2="548" stroke="#475569" stroke-width="2"/>
+    <text x="372" y="546" font-size="16" fill="#475569">일반 지식·언어 ↑</text>
+    <text x="56" y="748" font-size="16" fill="#475569">← 기꺼이 돕기</text>
+    <text x="664" y="748" font-size="16" fill="#475569" text-anchor="end">거절 신호 →</text>
+
+    <!-- 그림자 (가로축 위) -->
+    <line x1="362" y1="720" x2="468" y2="720" stroke="#D97706" stroke-width="9" stroke-linecap="round"/>
+    <line x1="252" y1="720" x2="358" y2="720" stroke="#D97706" stroke-width="9" stroke-linecap="round"/>
+    <text x="414" y="748" font-size="16" font-weight="700" fill="#B45309" text-anchor="middle">그림자 3</text>
+    <text x="306" y="748" font-size="16" font-weight="700" fill="#B45309" text-anchor="middle">그림자 −3</text>
+
+    <!-- 원래 화살표 -->
+    <line x1="360" y1="720" x2="465" y2="580" stroke="#334155" stroke-width="3" marker-end="url(#ms)"/>
+    <line x1="360" y1="720" x2="255" y2="580" stroke="#334155" stroke-width="3" marker-end="url(#ms)"/>
+    <text x="480" y="586" font-size="17" fill="#0F172A">(3, 4)</text>
+    <text x="240" y="586" font-size="17" fill="#0F172A" text-anchor="end">(−3, 4)</text>
+
+    <!-- 결과: (0, 4) -->
+    <line x1="360" y1="720" x2="360" y2="584" stroke="#15803D" stroke-width="7" marker-end="url(#mgr)"/>
+    <text x="374" y="626" font-size="17" font-weight="700" fill="#15803D">(0, 4)</text>
+
+    <text x="56" y="790" font-size="17" fill="#14532D">가로 그림자만 0으로, 세로(지식)는 그대로. 둘 다 (0, 4)</text>
+
+    <!-- 하단 한 줄 -->
+    <rect x="36" y="822" width="648" height="56" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="360" y="857" font-size="18" fill="#0F172A" text-anchor="middle"><tspan font-weight="700" fill="#B45309">거절 그림자</tspan>만 걷어내고 <tspan font-weight="700" fill="#15803D">지식 축은 그대로 유지</tspan></text>
+  </g>
+</svg>

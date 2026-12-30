@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1451" width="720" height="1451" role="img" aria-labelledby="tc3 dc3">
+  <title id="tc3">KMMLU 4개 문항 층에서 한국어 보정 효과는 순수 한국어만 플러스이고 숫자만 마이너스 9.20%p, 혼합 마이너스 15.41%p였다. 한국어 산문 형식 실패 63건 중 57건이 숫자만과 혼합에 몰렸지만 형식 실패만으로는 설명이 끝나지 않는다</title>
+  <desc id="dc3">KMMLU 1,026문항을 질문 본문 기준으로 나눈 네 층의 언어 효과다. 한국어 빼기 영어이며 코드 제외와 코드 포함 두 짝 차이의 평균이다. 순수 한국어 598문항 플러스 1.51%p, 라틴 문자만 144문항 마이너스 3.47%p, 숫자만 125문항 마이너스 9.20%p, 혼합 159문항 마이너스 15.41%p다. 한국어 산문의 형식 실패 63건은 순수 한국어 4건, 라틴 문자만 2건, 숫자만 17건, 혼합 40건이며 숫자만과 혼합이 57건이다. 한국어+코드는 형식 실패가 0건인데도 영어+코드보다 58문항 적게 맞혔고, 혼합 159문항에서는 영어+코드 58개, 한국어+코드 25개였다. 따라서 형식 실패만으로는 하락이 설명되지 않는다.</desc>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+    <rect x="1" y="1" width="718" height="1449" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="36" y="54" font-size="24" font-weight="700" fill="#0F172A">무너진 곳은 숫자와 혼합 문항이다</text>
+    <text x="36" y="84" font-size="24" font-weight="700" fill="#0F172A">형식 실패만으로는 설명이 끝나지 않는다</text>
+    <text x="36" y="116" font-size="17" fill="#475569">KMMLU 1,026문항을 질문 본문 기준 4층으로 나눴다</text>
+    <text x="36" y="140" font-size="16" fill="#475569">한국어 보정과 영어 보정을 같은 문항 층에서 비교했다</text>
+    <line x1="36" y1="160" x2="684" y2="160" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="36" y="194" font-size="20" font-weight="700" fill="#0F172A">① 언어 효과: 한국어 빼기 영어, %p</text>
+    <text x="36" y="218" font-size="16" fill="#475569">코드 제외와 코드 포함 두 짝 차이의 평균</text>
+    <text x="490" y="256" font-size="16" font-weight="700" fill="#1D4ED8" text-anchor="end">영어 보정이 앞섬</text>
+    <text x="510" y="256" font-size="16" font-weight="700" fill="#C2410C">한국어 보정이 앞섬</text>
+    <text x="36" y="286" font-size="18" fill="#0F172A">순수 한국어 598문항</text>
+    <rect x="500" y="296" width="29.445" height="28" fill="#C2410C"/>
+    <text x="537.445" y="317" font-size="18" font-weight="700" fill="#C2410C">+1.51%p</text>
+    <text x="36" y="360" font-size="18" fill="#0F172A">라틴 문자만 144문항</text>
+    <rect x="432.335" y="370" width="67.665" height="28" fill="#1D4ED8"/>
+    <text x="424.335" y="391" font-size="18" font-weight="700" fill="#1D4ED8" text-anchor="end">−3.47%p</text>
+    <text x="36" y="434" font-size="18" font-weight="700" fill="#0F172A">숫자만 125문항</text>
+    <rect x="320.6" y="444" width="179.4" height="28" fill="#1D4ED8"/>
+    <text x="312.6" y="465" font-size="18" font-weight="700" fill="#1D4ED8" text-anchor="end">−9.20%p</text>
+    <text x="36" y="508" font-size="18" font-weight="700" fill="#0F172A">혼합 159문항</text>
+    <rect x="199.505" y="518" width="300.495" height="28" fill="#1D4ED8"/>
+    <text x="191.505" y="539" font-size="18" font-weight="700" fill="#1D4ED8" text-anchor="end">−15.41%p</text>
+    <line x1="500" y1="266" x2="500" y2="560" stroke="#0F172A" stroke-width="2"/>
+    <text x="500" y="582" font-size="16" fill="#475569" text-anchor="middle">0</text>
+    <line x1="36" y1="592" x2="684" y2="592" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="36" y="624" font-size="20" font-weight="700" fill="#0F172A">② 한국어 산문의 형식 실패 63건</text>
+    <text x="36" y="648" font-size="16" fill="#475569">8토큰 안에 번호를 내지 못한 건수</text>
+    <text x="36" y="684" font-size="18" fill="#0F172A">순수 한국어</text>
+    <rect x="36" y="692" width="38.4" height="24" fill="#FED7AA" stroke="#C2410C" stroke-width="1.5"/>
+    <text x="82.4" y="711" font-size="18" font-weight="700" fill="#334155">4건</text>
+    <text x="36" y="742" font-size="18" fill="#0F172A">라틴 문자만</text>
+    <rect x="36" y="750" width="19.2" height="24" fill="#FED7AA" stroke="#C2410C" stroke-width="1.5"/>
+    <text x="63.2" y="769" font-size="18" font-weight="700" fill="#334155">2건</text>
+    <text x="36" y="800" font-size="18" font-weight="700" fill="#0F172A">숫자만</text>
+    <rect x="36" y="808" width="163.2" height="24" fill="#C2410C"/>
+    <text x="207.2" y="827" font-size="18" font-weight="700" fill="#C2410C">17건</text>
+    <text x="36" y="858" font-size="18" font-weight="700" fill="#0F172A">혼합</text>
+    <rect x="36" y="866" width="384" height="24" fill="#C2410C"/>
+    <text x="428" y="885" font-size="18" font-weight="700" fill="#C2410C">40건</text>
+    <rect x="36" y="904" width="648" height="50" rx="10" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.5"/>
+    <text x="52" y="936" font-size="18" font-weight="700" fill="#C2410C">숫자만과 혼합이 57건, 전체 63건의 대부분</text>
+    <rect x="36" y="978" width="648" height="236" rx="12" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5"/>
+    <text x="56" y="1012" font-size="19" font-weight="700" fill="#B91C1C">한국어+코드는 형식 실패 0건인데도</text>
+    <text x="56" y="1040" font-size="19" font-weight="700" fill="#B91C1C">영어+코드보다 58문항 적게 맞혔다</text>
+    <text x="56" y="1076" font-size="17" fill="#0F172A">혼합 159문항에서 영어+코드 58개, 한국어+코드 25개</text>
+    <text x="56" y="1106" font-size="17" fill="#334155">한국어+코드는 채점 가능한 번호를 모두 냈어도</text>
+    <text x="56" y="1130" font-size="17" fill="#334155">정답이 빠졌다(엄격 형식 1,023/1,026)</text>
+    <text x="56" y="1160" font-size="17" fill="#334155">한국어 산문은 실패 63건 중 22건이 네 가지 서두로</text>
+    <text x="56" y="1184" font-size="17" fill="#334155">시작했고 41건은 다른 시작이었다(사후 관찰)</text>
+    <line x1="36" y1="1236" x2="684" y2="1236" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="36" y="1264" font-size="16" fill="#475569">층은 질문 본문의 ASCII 숫자와 연속 두 글자 이상의</text>
+    <text x="36" y="1287" font-size="16" fill="#475569">영문자 포함 여부로 미리 정한 네 층이다.</text>
+    <text x="36" y="1310" font-size="16" fill="#475569">층별 차이는 사전 지정 네 층의 기술 통계다.</text>
+    <text x="36" y="1339" font-size="16" fill="#475569">순수 한국어 +1.51%p는 코드 제외 짝(298 대 272)에서 나왔다.</text>
+    <text x="36" y="1362" font-size="16" fill="#475569">코드 포함 짝은 한국어+코드 268, 영어+코드 276이었다.</text>
+    <text x="36" y="1391" font-size="16" fill="#475569">실패 63건은 모두 8토큰 상한에 닿았다. 서두 분석은 사후 관찰이다.</text>
+    <text x="36" y="1414" font-size="16" fill="#475569">22건의 서두는 주어진 12, 이 문제는 6, 먼저 2, 제공해주신 2다.</text>
+  </g>
+</svg>

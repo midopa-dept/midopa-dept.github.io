@@ -1,0 +1,175 @@
+# The Site Configuration
+theme: jekyll-theme-chirpy
+
+lang: ko-KR
+timezone: Asia/Seoul
+
+# ↓ jekyll-seo-tag settings
+title: 좁은 여백
+tagline: 한 뼘 모자란 곳에서
+description: >-
+  한 뼘 모자란 곳에서 — 로컬 LLM 추론·양자화 실측, 코딩 에이전트 샌드박스 보안, 검증 하네스 기록
+
+url: "https://midopa-dept.github.io"
+
+github:
+  username: midopa-dept
+
+twitter:
+  username: # X 계정을 만들면 채움
+
+social:
+  name: midopa-dept
+  email: # 비워 둠
+  fediverse_handle:
+  links:
+    - https://github.com/midopa-dept
+    - https://www.youtube.com/@banmadi-dev
+
+webmaster_verifications:
+  google:
+  bing:
+  alexa:
+  yandex:
+  baidu:
+  facebook:
+# ↑ jekyll-seo-tag settings
+
+analytics:
+  google:
+    id:
+  goatcounter:
+    id:
+  umami:
+    id:
+    domain:
+  matomo:
+    id:
+    domain:
+  cloudflare:
+    id: "e54d3fada4c5419cb1fab3779b3fb366"
+  fathom:
+    id:
+
+pageviews:
+  provider:
+
+# 비워 두면 시스템 설정을 따르고, 사이드바 아래에 다크/라이트 전환 버튼이 생김
+theme_mode:
+
+cdn:
+
+avatar: https://github.com/midopa-dept.png
+
+social_preview_image:
+
+toc: true
+
+actions:
+  edit_post:
+    enabled: false
+    url: ""
+    static_url: false
+
+comments:
+  provider: giscus
+  disqus:
+    shortname:
+  utterances:
+    repo:
+    issue_term:
+  giscus:
+    repo: midopa-dept/midopa-dept.github.io
+    repo_id: R_kgDOVyfPxQ
+    category: Announcements
+    category_id: DIC_kwDOVyfPxc4DLYsi
+    mapping: pathname
+    strict: 0
+    input_position: bottom
+    lang: ko
+    reactions_enabled: 1
+
+assets:
+  self_host:
+    enabled:
+    env:
+
+pwa:
+  enabled: true
+  cache:
+    enabled: true
+    deny_paths:
+
+paginate: 10
+
+baseurl: ""
+
+# ------------ The following options are not recommended to be modified ------------------
+
+kramdown:
+  footnote_backlink: "&#8617;&#xfe0e;"
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    css_class: highlight
+    span:
+      line_numbers: false
+    block:
+      line_numbers: true
+      start_line: 1
+
+collections:
+  tabs:
+    output: true
+    sort_by: order
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      comments: true
+      toc: true
+      permalink: /posts/:title/
+  - scope:
+      path: _drafts
+    values:
+      comments: false
+  - scope:
+      path: ""
+      type: tabs
+    values:
+      layout: page
+      permalink: /:title/
+
+sass:
+  style: compressed
+
+compress_html:
+  clippings: all
+  comments: all
+  endings: all
+  profile: false
+  blanklines: false
+  ignore:
+    envs: [development]
+
+exclude:
+  - "*.gem"
+  - "*.gemspec"
+  - docs
+  - tools
+  - README.md
+  - LICENSE
+  - purgecss.js
+  - "*.config.js"
+  - "package*.json"
+
+jekyll-archives:
+  enabled: [categories, tags]
+  layouts:
+    category: category
+    tag: tag
+  permalinks:
+    tag: /tags/:name/
+    category: /categories/:name/

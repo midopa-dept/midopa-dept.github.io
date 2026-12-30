@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1040" width="720" height="1040" role="img" aria-labelledby="t62 d62">
+  <title id="t62">생성 180회가 탈락 128건이 되기까지의 2단계 검증 깔때기</title>
+  <desc id="d62">로컬 생성 180회(과제 20개, 예산 3개, 3번씩, 답 잘림 0건)가 1차 자동 검증기를 거쳐 61회 탈락(테스트 실패 52, 정적 검사 새 지적 7, 함수 추출 실패 2)하고 119회 통과했다. 같은 패치 둘을 묶어 고유 패치 118개를 2차 가림 검토에 넘겼고, 리뷰어 2종이 예산과 회차 표시 없이 따로 236회 판정했다. 받을 만함 108건(1차 리뷰어 45, 2차 리뷰어 63), 탈락 128건(고칠 것 있음 126, 버림 2)이다. 탈락 128건의 주 결함은 판정 범위 어긋남 51, 조건과 순서 논리 오류 24, 경계 조건과 예외 입력 누락 23, 원래 동작과 데이터 훼손 14, 명세 누락과 추측 구현 10으로 동작 문제를 짚은 판정이 122건, 정리 중심이 6건이다.</desc>
+  <defs>
+    <marker id="ah62" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="ah62r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+    <rect x="1" y="1" width="718" height="1038" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+
+    <text x="36" y="54" font-size="24" font-weight="700" fill="#0F172A">생성 180회가 탈락 128건이 되기까지</text>
+    <text x="36" y="84" font-size="16" fill="#475569">자동 검증기를 통과한 패치만 가림 검토로 넘어간다</text>
+
+    <!-- ① 생성 -->
+    <rect x="36" y="108" width="420" height="108" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+    <text x="56" y="138" font-size="18" font-weight="700" fill="#1D4ED8">① 로컬 생성</text>
+    <text x="56" y="176" font-size="28" font-weight="700" fill="#0F172A">180회</text>
+    <text x="436" y="176" font-size="16" fill="#475569" text-anchor="end">답 잘림 0건</text>
+    <text x="56" y="202" font-size="16" fill="#334155">과제 20개, 예산 3개, 3번씩</text>
+
+    <line x1="246" y1="218" x2="246" y2="252" stroke="#1D4ED8" stroke-width="2.5" marker-end="url(#ah62)"/>
+
+    <!-- ② 자동 검증기 -->
+    <rect x="56" y="256" width="380" height="150" rx="10" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5"/>
+    <text x="76" y="286" font-size="18" font-weight="700" fill="#1D4ED8">② 1차 자동 검증기</text>
+    <text x="76" y="312" font-size="16" fill="#475569">네트워크 없는 컨테이너</text>
+    <rect x="76" y="326" width="340" height="66" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.5"/>
+    <text x="92" y="356" font-size="22" font-weight="700" fill="#0F766E">통과 119회</text>
+    <text x="92" y="381" font-size="16" fill="#334155">같은 패치 둘을 묶어 고유 패치 118개</text>
+
+    <line x1="438" y1="300" x2="476" y2="300" stroke="#DC2626" stroke-width="2.5" marker-end="url(#ah62r)"/>
+    <rect x="480" y="256" width="204" height="150" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+    <text x="496" y="292" font-size="22" font-weight="700" fill="#DC2626">탈락 61회</text>
+    <text x="496" y="322" font-size="16" fill="#334155">테스트 실패 52</text>
+    <text x="496" y="348" font-size="16" fill="#334155">정적 검사 새 지적 7</text>
+    <text x="496" y="374" font-size="16" fill="#334155">함수 추출 실패 2</text>
+
+    <line x1="246" y1="394" x2="246" y2="446" stroke="#1D4ED8" stroke-width="2.5" marker-end="url(#ah62)"/>
+
+    <!-- ③ 가림 검토 -->
+    <rect x="76" y="450" width="340" height="170" rx="10" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5"/>
+    <text x="96" y="480" font-size="18" font-weight="700" fill="#1D4ED8">③ 2차 가림 검토</text>
+    <text x="396" y="482" font-size="24" font-weight="700" fill="#0F172A" text-anchor="end">236회</text>
+    <text x="96" y="506" font-size="16" fill="#334155">패치 118개를 리뷰어 2종이 따로 판정</text>
+    <text x="96" y="530" font-size="16" fill="#475569">예산과 회차 표시는 지웠다</text>
+    <rect x="96" y="544" width="300" height="60" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.5"/>
+    <text x="112" y="571" font-size="20" font-weight="700" fill="#0F766E">받을 만함 108건</text>
+    <text x="112" y="594" font-size="16" fill="#334155">1차 리뷰어 45, 2차 리뷰어 63</text>
+
+    <line x1="418" y1="500" x2="476" y2="500" stroke="#DC2626" stroke-width="2.5" marker-end="url(#ah62r)"/>
+    <rect x="480" y="450" width="204" height="170" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+    <text x="496" y="486" font-size="22" font-weight="700" fill="#DC2626">탈락 128건</text>
+    <text x="496" y="516" font-size="16" fill="#334155">고칠 것 있음 126</text>
+    <text x="496" y="542" font-size="16" fill="#334155">버림 2</text>
+    <text x="496" y="580" font-size="16" fill="#475569">1차 리뷰어 73</text>
+    <text x="496" y="604" font-size="16" fill="#475569">2차 리뷰어 55</text>
+
+    <line x1="582" y1="622" x2="582" y2="660" stroke="#DC2626" stroke-width="2.5" marker-end="url(#ah62r)"/>
+
+    <!-- ④ 탈락 128건 속내 -->
+    <rect x="36" y="664" width="648" height="300" rx="10" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.5"/>
+    <text x="56" y="696" font-size="18" font-weight="700" fill="#0F172A">④ 탈락 128건, 사유를 읽고 주 결함 하나씩</text>
+
+    <!-- 122 괄호: 56 ~ 635.5 -->
+    <text x="56" y="732" font-size="18" font-weight="700" fill="#B91C1C">동작 문제를 짚은 판정 122건</text>
+    <path d="M56,752 L56,742 L635.5,742 L635.5,752" fill="none" stroke="#B91C1C" stroke-width="1.5"/>
+
+    <!-- 누적 막대 4.75px/건 -->
+    <rect x="56" y="756" width="242.25" height="48" fill="#DC2626"/>
+    <text x="177.1" y="787" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">51</text>
+    <rect x="298.25" y="756" width="114" height="48" fill="#B45309"/>
+    <text x="355.25" y="787" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">24</text>
+    <rect x="412.25" y="756" width="109.25" height="48" fill="#7C3AED"/>
+    <text x="466.9" y="787" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">23</text>
+    <rect x="521.5" y="756" width="66.5" height="48" fill="#0369A1"/>
+    <text x="554.75" y="787" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">14</text>
+    <rect x="588" y="756" width="47.5" height="48" fill="#1D4ED8"/>
+    <text x="611.75" y="787" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">10</text>
+    <rect x="635.5" y="756" width="28.5" height="48" fill="#64748B"/>
+    <text x="649.75" y="787" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+    <line x1="635.5" y1="756" x2="635.5" y2="804" stroke="#FFFFFF" stroke-width="2"/>
+
+    <!-- 범례 -->
+    <rect x="56" y="834" width="18" height="18" rx="3" fill="#DC2626"/>
+    <text x="82" y="849" font-size="17" fill="#0F172A">판정 범위 어긋남 <tspan font-weight="700">51</tspan></text>
+    <rect x="372" y="834" width="18" height="18" rx="3" fill="#B45309"/>
+    <text x="398" y="849" font-size="17" fill="#0F172A">조건, 순서 논리 오류 <tspan font-weight="700">24</tspan></text>
+    <rect x="56" y="868" width="18" height="18" rx="3" fill="#7C3AED"/>
+    <text x="82" y="883" font-size="17" fill="#0F172A">경계 조건, 예외 입력 누락 <tspan font-weight="700">23</tspan></text>
+    <rect x="372" y="868" width="18" height="18" rx="3" fill="#0369A1"/>
+    <text x="398" y="883" font-size="17" fill="#0F172A">원래 동작, 데이터 훼손 <tspan font-weight="700">14</tspan></text>
+    <rect x="56" y="902" width="18" height="18" rx="3" fill="#1D4ED8"/>
+    <text x="82" y="917" font-size="17" fill="#0F172A">명세 누락, 추측 구현 <tspan font-weight="700">10</tspan></text>
+    <rect x="372" y="902" width="18" height="18" rx="3" fill="#64748B"/>
+    <text x="398" y="917" font-size="17" fill="#0F172A">정리 중심 <tspan font-weight="700">6</tspan></text>
+    <text x="56" y="946" font-size="16" fill="#475569">정리 중심: 동작은 대체로 맞다고 보고 정리만 요구한 판정</text>
+
+    <text x="36" y="998" font-size="16" fill="#475569">판정마다 주 결함 하나만 붙였다. 사유 속 반례는 실행해 확인하지 않았다.</text>
+  </g>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1144" width="720" height="1144" role="img" aria-labelledby="tc2 dc2">
+  <title id="tc2">4B IQ3_XXS 보정 5조건에서 한국어 일반 글 PPL 손실은 한국어 보정이 낮았지만 KMMLU 정답 수는 영어 보정이 높았다</title>
+  <desc id="dc2">Qwen3.5-4B를 BF16에서 IQ3_XXS로 압축한 보정 5조건이다. 왼쪽은 한국어 일반 글 ΔlnPPL로 낮을수록 좋다. 한국어 산문 0.13804, 한국어+코드 0.13935, 영어 산문 0.18137, 영어 표본2 0.18535, 영어+코드 0.22536이다. 한국어 빼기 영어 효과는 마이너스 0.06467이고 PPL 기하평균 6.26% 낮으며 영어 표본 교체 차이 0.00398의 16.2배다. 오른쪽은 KMMLU 1,026문항 정답 수로 높을수록 좋다. BF16 원본 524개 아래로 영어+코드 469개, 영어 산문 456개, 한국어 산문 450개, 영어 표본2 445개, 한국어+코드 411개다. 영어 보정이 평균 3.12%p, 32문항 높았고 코드 제외 6문항, 코드 포함 58문항 차이다. 영어+코드는 PPL 손실이 가장 컸지만 KMMLU 1위, 한국어+코드는 PPL 2위인데 KMMLU 꼴찌로 순위가 역전됐다.</desc>
+  <defs><pattern id="hb" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#1D4ED8"/><rect width="3.5" height="8" fill="#FFFFFF" opacity="0.7"/></pattern><pattern id="ho" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#C2410C"/><rect width="3.5" height="8" fill="#FFFFFF" opacity="0.7"/></pattern></defs>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+    <rect x="1" y="1" width="718" height="1142" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="36" y="54" font-size="24" font-weight="700" fill="#0F172A">한국어 보정은 PPL에서 앞서고</text>
+    <text x="36" y="84" font-size="24" font-weight="700" fill="#0F172A">KMMLU에서는 영어 보정이 앞섰다</text>
+    <text x="36" y="116" font-size="17" fill="#475569">Qwen3.5-4B를 IQ3_XXS로 압축한 보정 5조건</text>
+    <text x="36" y="140" font-size="16" fill="#475569">같은 5조건을 두 지표로 쟀더니 순위가 갈렸다</text>
+    <rect x="36" y="160" width="318" height="182" rx="12" fill="#F8FAFC" stroke="#C2410C" stroke-width="1.5"/>
+    <text x="52" y="190" font-size="18" font-weight="700" fill="#C2410C">한국어 보정이 앞섬</text>
+    <text x="52" y="228" font-size="30" font-weight="700" fill="#C2410C">−0.06467</text>
+    <text x="52" y="254" font-size="16" fill="#334155">한국어 빼기 영어, PPL 손실 감소</text>
+    <text x="52" y="276" font-size="16" fill="#334155">기하평균 6.26% 낮음</text>
+    <text x="52" y="298" font-size="16" fill="#334155">영어 표본 교체 차이 +0.00398의</text>
+    <text x="52" y="320" font-size="16" fill="#334155">16.2배 크기</text>
+    <rect x="366" y="160" width="318" height="182" rx="12" fill="#F8FAFC" stroke="#1D4ED8" stroke-width="1.5"/>
+    <text x="382" y="190" font-size="18" font-weight="700" fill="#1D4ED8">영어 보정이 앞섬</text>
+    <text x="382" y="228" font-size="30" font-weight="700" fill="#1D4ED8">−3.12%p</text>
+    <text x="382" y="254" font-size="16" fill="#334155">한국어 빼기 영어, 정답률</text>
+    <text x="382" y="276" font-size="16" fill="#334155">평균 32문항 차이</text>
+    <text x="382" y="298" font-size="16" fill="#334155">코드 제외 6문항, 코드 포함 58문항</text>
+    <text x="36" y="380" font-size="18" font-weight="700" fill="#0F172A">한국어 일반 글 ΔlnPPL</text>
+    <text x="36" y="402" font-size="16" fill="#475569">낮을수록 좋음</text>
+    <text x="684" y="380" font-size="18" font-weight="700" fill="#0F172A" text-anchor="end">KMMLU 1,026 정답 수</text>
+    <text x="684" y="402" font-size="16" fill="#475569" text-anchor="end">원본 524 대비 하락폭 (짧을수록 좋음)</text>
+    <text x="156" y="426" font-size="16" fill="#475569">BF16 원본 0</text>
+    <text x="684" y="426" font-size="16" fill="#475569" text-anchor="end">BF16 원본 524개</text>
+    <text x="36" y="470" font-size="17" fill="#0F172A">한국어 산문</text>
+    <rect x="156" y="446" width="85.5848" height="30" fill="#C2410C"/>
+    <text x="249.585" y="469" font-size="17" font-weight="700" fill="#C2410C">0.13804 (1위)</text>
+    <rect x="576.1" y="446" width="99.9" height="30" fill="#C2410C"/>
+    <text x="568.1" y="469" font-size="17" font-weight="700" fill="#C2410C" text-anchor="end">450개 (3위)</text>
+    <rect x="24" y="492" width="672" height="52" rx="8" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2"/>
+    <text x="36" y="526" font-size="17" font-weight="700" fill="#0F172A">한국어+코드</text>
+    <rect x="156" y="502" width="86.397" height="30" fill="url(#ho)" stroke="#C2410C" stroke-width="2"/>
+    <text x="250.397" y="525" font-size="17" font-weight="700" fill="#C2410C">0.13935 (2위)</text>
+    <rect x="523.45" y="502" width="152.55" height="30" fill="url(#ho)" stroke="#C2410C" stroke-width="2"/>
+    <text x="515.45" y="525" font-size="17" font-weight="700" fill="#C2410C" text-anchor="end">411개 (5위)</text>
+    <text x="36" y="582" font-size="17" fill="#0F172A">영어 산문</text>
+    <rect x="156" y="558" width="112.449" height="30" fill="#1D4ED8"/>
+    <text x="276.449" y="581" font-size="17" font-weight="700" fill="#1D4ED8">0.18137 (3위)</text>
+    <rect x="584.2" y="558" width="91.8" height="30" fill="#1D4ED8"/>
+    <text x="576.2" y="581" font-size="17" font-weight="700" fill="#1D4ED8" text-anchor="end">456개 (2위)</text>
+    <text x="36" y="638" font-size="17" fill="#0F172A">영어 표본2</text>
+    <rect x="156" y="614" width="114.917" height="30" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.5"/>
+    <text x="278.917" y="637" font-size="17" font-weight="700" fill="#1D4ED8">0.18535 (4위)</text>
+    <rect x="569.35" y="614" width="106.65" height="30" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.5"/>
+    <text x="561.35" y="637" font-size="17" font-weight="700" fill="#1D4ED8" text-anchor="end">445개 (4위)</text>
+    <rect x="24" y="660" width="672" height="52" rx="8" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2"/>
+    <text x="36" y="694" font-size="17" font-weight="700" fill="#0F172A">영어+코드</text>
+    <rect x="156" y="670" width="139.723" height="30" fill="url(#hb)" stroke="#1D4ED8" stroke-width="2"/>
+    <text x="303.723" y="693" font-size="17" font-weight="700" fill="#1D4ED8">0.22536 (5위)</text>
+    <rect x="601.75" y="670" width="74.25" height="30" fill="url(#hb)" stroke="#1D4ED8" stroke-width="2"/>
+    <text x="593.75" y="693" font-size="17" font-weight="700" fill="#1D4ED8" text-anchor="end">469개 (1위)</text>
+    <line x1="156" y1="432" x2="156" y2="720" stroke="#0F172A" stroke-width="2" stroke-dasharray="6 4"/>
+    <line x1="676" y1="432" x2="676" y2="720" stroke="#0F172A" stroke-width="2" stroke-dasharray="6 4"/>
+    <rect x="36" y="742" width="648" height="136" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.5"/>
+    <text x="56" y="774" font-size="19" font-weight="700" fill="#C2410C">같은 두 조건의 순위가 뒤집혔다</text>
+    <text x="56" y="806" font-size="17" fill="#334155">영어+코드는 PPL 손실이 5조건 중 가장 크다</text>
+    <text x="56" y="834" font-size="17" font-weight="700" fill="#0F172A">그런데 KMMLU는 469개로 양자화 5조건 중 1위</text>
+    <text x="56" y="864" font-size="17" font-weight="700" fill="#0F172A">한국어+코드는 PPL 2위인데 KMMLU는 411개로 꼴찌</text>
+    <line x1="36" y1="900" x2="684" y2="900" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="36" y="928" font-size="16" fill="#475569">점선은 BF16 원본이다.</text>
+    <text x="36" y="951" font-size="16" fill="#475569">왼쪽은 점선에서 길수록 손실이 크다.</text>
+    <text x="36" y="974" font-size="16" fill="#475569">오른쪽은 점선에서 길수록 정답이 적다.</text>
+    <text x="36" y="1003" font-size="16" fill="#475569">한국어 효과 95% 구간 [−0.09476, −0.03596]</text>
+    <text x="36" y="1026" font-size="16" fill="#475569">KMMLU 효과 95% 구간 [−5.85, −0.34]%p</text>
+    <text x="36" y="1055" font-size="16" fill="#475569">코드 제외 6문항 차이는 영어 표본 교체 차이 11문항보다 작다.</text>
+    <text x="36" y="1084" font-size="16" fill="#475569">조건마다 imatrix 1개이고 영어는 파이썬 레퍼런스,</text>
+    <text x="36" y="1107" font-size="16" fill="#475569">한국어는 AI 실무 교과서라 언어와 출처가 함께 바뀌었다.</text>
+  </g>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1006" width="720" height="1006" role="img" aria-labelledby="tp32 dp32">
+  <title id="tp32">제목부터 쓰는 Q3_K: 첫 글자 확률과 256토큰 재실험, 완화 채점 오탐 10건</title>
+  <desc id="dp32">선별 10문항에서 첫 글자 확률은 4비트가 바로 정답 표지 ** 66.4%, #로 시작하는 토큰 17.5%, 기타 16.1%였고 Q3_K는 ** 20.7%, # 78.4%, 기타 0.9%였다. #로 시작하는 토큰의 평균 확률은 4.48배가 됐다. 256토큰을 풀어 준 재실험에서 Q3_K의 8토큰 실패 59건은 엄격 채점으로 정답 18건, 오답 6건, 답 없음 35건이었다. 완화 채점은 답 없음 35건에서 숫자 22개를 더 주웠고 그중 10건이 정답표와 우연히 맞았다. 10건은 풀이 단계 번호 5건, 수식 계수와 첨자 4건, 문제에 주어진 표 값 1건으로 모두 답을 선언한 자리가 아니었다. 256토큰 한도에 다시 걸린 39건은 답 없음 35건과 답을 남긴 4건이다.</desc>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+    <rect x="1" y="1" width="718" height="1004" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="36" y="54" font-size="24" font-weight="700" fill="#0F172A">제목부터 쓰는 Q3_K, 길이를 풀어도 반쪽 회복</text>
+    <text x="36" y="84" font-size="17" fill="#475569">한국어 객관식 8토큰 시험에서 Q3_K가 번호를 못 낸 이유</text>
+    <rect x="36" y="104" width="648" height="344" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+    <text x="56" y="140" font-size="20" font-weight="700" fill="#0F172A">① 첫 글자 확률 (선별 10문항 평균)</text>
+    <text x="56" y="166" font-size="16" fill="#475569">4비트는 두 번 맞히고 Q3_K는 두 번 #로 시작해 실패한 문항</text>
+    <rect x="56" y="182" width="20" height="20" rx="4" fill="#1E3A8A"/>
+    <text x="84" y="199" font-size="18" fill="#334155">** 바로 정답 표지</text>
+    <rect x="249.32" y="182" width="20" height="20" rx="4" fill="#F59E0B"/>
+    <text x="277.32" y="199" font-size="18" fill="#334155">#로 시작하는 토큰</text>
+    <rect x="443.9" y="182" width="20" height="20" rx="4" fill="#CBD5E1"/>
+    <text x="471.9" y="199" font-size="18" fill="#334155">기타</text>
+    <text x="138" y="259" font-size="18" font-weight="700" fill="#475569" text-anchor="end">4비트</text>
+    <rect x="150" y="232" width="298.8" height="40" fill="#1E3A8A"/>
+    <text x="299.4" y="258" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">** 66.4%</text>
+    <rect x="448.8" y="232" width="78.75" height="40" fill="#F59E0B"/>
+    <text x="488.18" y="258" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle"># 17.5%</text>
+    <rect x="527.55" y="232" width="72.45" height="40" fill="#CBD5E1"/>
+    <text x="563.77" y="258" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">16.1%</text>
+    <rect x="150" y="232" width="450" height="40" fill="none" stroke="#94A3B8" stroke-width="1"/>
+    <text x="138" y="345" font-size="18" font-weight="700" fill="#0F766E" text-anchor="end">Q3_K</text>
+    <rect x="150" y="318" width="93.15" height="40" fill="#1E3A8A"/>
+    <text x="196.57" y="344" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">** 20.7%</text>
+    <rect x="243.15" y="318" width="352.8" height="40" fill="#F59E0B"/>
+    <text x="419.55" y="344" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle"># 78.4%</text>
+    <rect x="595.95" y="318" width="4.05" height="40" fill="#CBD5E1"/>
+    <rect x="150" y="318" width="450" height="40" fill="none" stroke="#94A3B8" stroke-width="1"/>
+    <text x="610" y="344" font-size="16" fill="#475569">기타 0.9%</text>
+    <path d="M448.8 272 L527.55 272 L595.95 318 L243.15 318 Z" fill="#F59E0B" fill-opacity="0.18"/>
+    <rect x="387.86" y="281" width="132" height="28" rx="14" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.5"/>
+    <text x="453.86" y="301" font-size="17" font-weight="700" fill="#B45309" text-anchor="middle"># 확률 4.48배</text>
+    <text x="56" y="392" font-size="16" fill="#334155">4비트: **정답 형태로 표지부터 쓰고 바로 번호를 낸다(10건 중 8건)</text>
+    <text x="56" y="418" font-size="16" fill="#334155">Q3_K: # 제목으로 시작해 풀이를 쓰다 번호를 못 냈다(10건 모두)</text>
+    <rect x="36" y="468" width="648" height="516" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <text x="56" y="504" font-size="20" font-weight="700" fill="#0F172A">② 256토큰을 풀어 줘도: Q3_K 실패 59건</text>
+    <text x="56" y="530" font-size="16" fill="#475569">엄격 채점(답을 명시했을 때만 정답) 기준</text>
+    <rect x="76" y="590" width="173.29" height="46" fill="#15803D"/>
+    <text x="162.64" y="619" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">엄격 정답 18</text>
+    <rect x="249.29" y="590" width="57.76" height="46" fill="#DC2626"/>
+    <rect x="307.05" y="590" width="336.95" height="46" fill="#64748B"/>
+    <text x="475.53" y="619" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">답 없음 35</text>
+    <text x="278.17" y="566" font-size="17" font-weight="700" fill="#B91C1C" text-anchor="middle">오답 6</text>
+    <line x1="278.17" y1="572" x2="278.17" y2="588" stroke="#B91C1C" stroke-width="1.4"/>
+    <path d="M307.05 636 L644 636 L612 690 L318 690 Z" fill="#F59E0B" fill-opacity="0.2"/>
+    <text x="468" y="668" font-size="16" font-weight="700" fill="#92400E" text-anchor="middle">완화 채점: 풀이 끝 숫자 줍기</text>
+    <rect x="76" y="690" width="568" height="228" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+    <text x="96" y="722" font-size="18" font-weight="700" fill="#0F172A">답 없음 35건에서 숫자 22개를 더 주웠다</text>
+    <rect x="96" y="736" width="240" height="34" fill="#D97706"/>
+    <text x="216" y="759" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">정답표와 우연히 일치 10</text>
+    <rect x="336" y="736" width="288" height="34" fill="#CBD5E1"/>
+    <text x="480" y="759" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">틀린 번호 12</text>
+    <text x="96" y="800" font-size="17" font-weight="700" fill="#92400E">일치 10건(오탐)은 모두 답을 선언한 자리가 아니었다</text>
+    <circle cx="104" cy="828" r="4" fill="#D97706"/>
+    <text x="116" y="834" font-size="17" font-weight="700" fill="#334155">풀이 단계 번호 5건</text>
+    <text x="322" y="834" font-size="16" fill="#475569">예: 3단계 머리에 붙은 번호</text>
+    <circle cx="104" cy="856" r="4" fill="#D97706"/>
+    <text x="116" y="862" font-size="17" font-weight="700" fill="#334155">수식 계수, 첨자 4건</text>
+    <text x="322" y="862" font-size="16" fill="#475569">예: 아래첨자 숫자, 곱하는 수</text>
+    <circle cx="104" cy="884" r="4" fill="#D97706"/>
+    <text x="116" y="890" font-size="17" font-weight="700" fill="#334155">문제 속 표 값 1건</text>
+    <text x="322" y="890" font-size="16" fill="#475569">예: 주어진 표 안의 숫자</text>
+    <text x="56" y="948" font-size="18" font-weight="700" fill="#0F172A">완화 채점은 정답을 18건에서 28건으로 부풀렸다</text>
+    <text x="56" y="972" font-size="16" fill="#475569">각주: 한도에 다시 걸린 39건은 답 없음 35건과 답을 남긴 4건이다</text>
+  </g>
+</svg>

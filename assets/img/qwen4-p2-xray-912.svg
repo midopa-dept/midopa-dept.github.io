@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1322" width="720" height="1322" role="img" aria-labelledby="tx1 dx1">
+  <title id="tx1">912개 부품 X-ray: Q3_K와 IQ3_XXS가 갈라진 곳은 200개</title>
+  <desc id="dx1">헤더를 뺀 부품 912개를 바이트 단위로 대조했다. 안내원 40개, 공유 전문가 게이트 40개, 정규화 153개를 합친 233개는 4비트 기준선, Q3_K, IQ3_XXS 세 모델 모두 F32 그대로 바이트까지 같다. 두 3비트 모델끼리는 전체 해시를 비교한 909개 중 709개가 같고, 표본 해시로 비교한 3개도 일치한다. 차이는 200개뿐이다. 핵심 문맥 정리 부품 80개는 Q3_K가 8비트 1.34GB로 지켰고 IQ3_XXS는 4~6비트 786MB로 낮춰 550MB를 줄였다. 선택 전문가 행렬 120개는 Q3_K가 5비트 2개, 3비트 71개, 2비트대 47개로 12.64GB, IQ3_XXS가 3비트대 76개, 2비트대 42개, 1비트 2개로 12.11GB여서 526MB가 줄었다. 2비트대 42개와 1비트 2개를 합친 1~2비트 44개 중 35개는 Q3_K에서도 이미 2비트대였다. 두 묶음을 합친 1.08GB가 두 모델 차이의 전부다.</desc>
+  <defs>
+    <marker id="ahx" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#C2410C"/>
+    </marker>
+  </defs>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+    <rect x="1" y="1" width="718" height="1320" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="36" y="54" font-size="24" font-weight="700" fill="#0F172A">912개 부품 X-ray: 갈라진 곳은 200개</text>
+    <text x="36" y="86" font-size="17" fill="#475569">두 3비트 모델 Q3_K와 IQ3_XXS를 부품마다 바이트 단위로 대조</text>
+    <path d="M37.0,142 V132 H534.2 V142" fill="none" stroke="#334155" stroke-width="2"/>
+    <rect x="181.605" y="116" width="208" height="30" rx="0" fill="#FFFFFF"/>
+    <text x="285.605" y="138" font-size="18" font-weight="700" fill="#334155" text-anchor="middle">바이트까지 같은 709개</text>
+    <path d="M544.2,142 V132 H683.0 V142" fill="none" stroke="#C2410C" stroke-width="2"/>
+    <rect x="555.605" y="116" width="116" height="30" rx="0" fill="#FFFFFF"/>
+    <text x="613.605" y="138" font-size="18" font-weight="700" fill="#C2410C" text-anchor="middle">다른 200개</text>
+    <rect x="36" y="150" width="164.02" height="56" rx="6" fill="#334155"/>
+    <rect x="202.02" y="150" width="333.191" height="56" rx="6" fill="#CBD5E1"/>
+    <rect x="537.211" y="150" width="4" height="56" rx="1" fill="#64748B"/>
+    <rect x="544.711" y="151.5" width="137.789" height="53" rx="6" fill="#FFF7ED" stroke="#EA580C" stroke-width="3"/>
+    <path d="M69.4,176.8 V171.3 A6.6,6.6 0 0 1 82.6,171.3 V176.8" fill="none" stroke="#FFFFFF" stroke-width="2.6"/>
+    <rect x="66.1" y="176.8" width="19.8" height="15.4" rx="2.8" fill="#FFFFFF"/>
+    <text x="136.01" y="186" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">233개</text>
+    <text x="368.615" y="186" font-size="22" font-weight="700" fill="#0F172A" text-anchor="middle">476개</text>
+    <text x="613.605" y="186" font-size="22" font-weight="700" fill="#C2410C" text-anchor="middle">200개</text>
+    <line x1="539.2" y1="210" x2="539.2" y2="222" stroke="#64748B" stroke-width="2"/>
+    <text x="539.211" y="242" font-size="16" fill="#475569" text-anchor="middle">3개</text>
+    <text x="36" y="242" font-size="16" fill="#475569">전체 912개</text>
+    <rect x="36" y="262" width="648" height="112" rx="10" fill="#F1F5F9" stroke="#334155" stroke-width="1.5"/>
+    <rect x="54" y="282" width="30" height="30" rx="5" fill="#334155"/>
+    <path d="M64.2,296.4 V292.4 A4.8,4.8 0 0 1 73.8,292.4 V296.4" fill="none" stroke="#FFFFFF" stroke-width="1.9"/>
+    <rect x="61.8" y="296.4" width="14.4" height="11.2" rx="2.0" fill="#FFFFFF"/>
+    <text x="98" y="306" font-size="20" font-weight="700" fill="#0F172A">233개: 세 모델 모두 바이트까지 100% 동일</text>
+    <text x="98" y="338" font-size="18" fill="#0F172A">안내원 40개, 공유 전문가 게이트 40개, 정규화 153개</text>
+    <text x="98" y="363" font-size="17" fill="#334155">모두 32비트(F32) 그대로, 압축하지 않았다</text>
+    <rect x="54" y="394" width="30" height="30" rx="5" fill="#CBD5E1"/>
+    <text x="98" y="417" font-size="19" font-weight="700" fill="#0F172A">476개: 두 3비트 모델끼리 동일</text>
+    <text x="98" y="446" font-size="17" fill="#334155">상시 공유 전문가 120개, 미리 짐작 가속층 30개,</text>
+    <text x="98" y="470" font-size="17" fill="#334155">나머지 문맥 정리 부품 160개 등</text>
+    <rect x="54" y="494" width="30" height="30" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="67" y="494" width="4" height="30" rx="0" fill="#64748B"/>
+    <text x="98" y="517" font-size="19" font-weight="700" fill="#0F172A">3개: 표본 해시 일치</text>
+    <text x="98" y="546" font-size="17" fill="#334155">출력 1개와 임베딩 2개, 2 MiB 표본만 대조</text>
+    <rect x="54" y="570" width="30" height="30" rx="5" fill="#FFF7ED" stroke="#EA580C" stroke-width="3"/>
+    <text x="98" y="593" font-size="19" font-weight="700" fill="#C2410C">200개: 두 모델이 갈라진 부품, 차이 1.08GB</text>
+    <text x="98" y="622" font-size="17" fill="#334155">아래 두 묶음뿐이다</text>
+    <line x1="69" y1="608" x2="69" y2="650" stroke="#C2410C" stroke-width="2.5" marker-end="url(#ahx)"/>
+    <rect x="36" y="656" width="648" height="212" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.5"/>
+    <circle cx="66" cy="690" r="14" fill="#EA580C"/>
+    <text x="66" y="696" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="90" y="697" font-size="20" font-weight="700" fill="#0F172A">핵심 문맥 정리 부품 80개</text>
+    <rect x="578" y="674" width="90" height="34" rx="17" fill="#EA580C"/>
+    <text x="623" y="698" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">-550MB</text>
+    <text x="90" y="726" font-size="17" fill="#475569">40칸마다 2개씩</text>
+    <text x="160" y="775" font-size="18" font-weight="700" fill="#0F172A" text-anchor="end">Q3_K</text>
+    <rect x="176" y="748" width="330" height="40" rx="5" fill="#1E3A8A"/>
+    <text x="190" y="775" font-size="18" font-weight="700" fill="#FFFFFF">8비트 80개 유지</text>
+    <text x="518" y="775" font-size="18" font-weight="700" fill="#0F172A">1.34GB</text>
+    <text x="160" y="831" font-size="18" font-weight="700" fill="#0F172A" text-anchor="end">IQ3_XXS</text>
+    <rect x="176" y="804" width="194.134" height="40" rx="5" fill="#0F766E"/>
+    <text x="190" y="831" font-size="18" font-weight="700" fill="#FFFFFF">4~6비트 80개</text>
+    <text x="382.134" y="831" font-size="18" font-weight="700" fill="#0F172A">786MB</text>
+    <rect x="36" y="888" width="648" height="358" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.5"/>
+    <circle cx="66" cy="922" r="14" fill="#EA580C"/>
+    <text x="66" y="928" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="90" y="929" font-size="20" font-weight="700" fill="#0F172A">선택 전문가 행렬 120개</text>
+    <rect x="578" y="906" width="90" height="34" rx="17" fill="#EA580C"/>
+    <text x="623" y="930" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">-526MB</text>
+    <text x="90" y="958" font-size="17" fill="#475569">40칸마다 gate, up, down 3개씩</text>
+    <text x="160" y="1007" font-size="18" font-weight="700" fill="#0F172A" text-anchor="end">Q3_K</text>
+    <rect x="176" y="980" width="6" height="40" rx="0" fill="#0F766E"/>
+    <rect x="183" y="980" width="213" height="40" rx="0" fill="#EAB308"/>
+    <text x="289.5" y="1007" font-size="18" font-weight="700" fill="#0F172A" text-anchor="middle">3비트 71</text>
+    <rect x="397" y="980" width="141" height="40" rx="0" fill="#EA580C"/>
+    <text x="467.5" y="1007" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">2비트대 47</text>
+    <text x="550" y="1007" font-size="18" font-weight="700" fill="#0F172A">12.64GB</text>
+    <line x1="179" y1="1022" x2="179" y2="1032" stroke="#0F766E" stroke-width="2"/>
+    <text x="176" y="1052" font-size="16" font-weight="700" fill="#0F766E">맨 앞 짧은 칸: 5비트 2개</text>
+    <text x="160" y="1105" font-size="18" font-weight="700" fill="#0F172A" text-anchor="end">IQ3_XXS</text>
+    <rect x="176" y="1078" width="228" height="40" rx="0" fill="#EAB308"/>
+    <text x="290" y="1105" font-size="18" font-weight="700" fill="#0F172A" text-anchor="middle">3비트대 76</text>
+    <rect x="405" y="1078" width="126" height="40" rx="0" fill="#EA580C"/>
+    <rect x="532" y="1078" width="6" height="40" rx="0" fill="#B91C1C"/>
+    <text x="471" y="1105" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">2비트대 42</text>
+    <text x="550" y="1105" font-size="18" font-weight="700" fill="#0F172A">12.11GB</text>
+    <line x1="535.0" y1="1120" x2="535.0" y2="1130" stroke="#B91C1C" stroke-width="2"/>
+    <text x="538" y="1150" font-size="16" font-weight="700" fill="#B91C1C" text-anchor="end">맨 끝 짧은 칸: 1비트 2개</text>
+    <rect x="56" y="1166" width="608" height="64" rx="8" fill="#FFF7ED"/>
+    <text x="74" y="1193" font-size="17" font-weight="700" fill="#9A3412">1~2비트 44개 중 35개는 Q3_K에서도 이미 2비트대였다.</text>
+    <text x="74" y="1218" font-size="17" fill="#9A3412">3비트에서 새로 내려온 것은 9개다.</text>
+    <text x="360" y="1292" font-size="19" font-weight="700" fill="#0F172A" text-anchor="middle">550MB와 526MB, 두 묶음을 합친 1.08GB가 차이의 전부</text>
+  </g>
+</svg>

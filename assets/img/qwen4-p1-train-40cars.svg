@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 972" width="720" height="972" role="img" aria-labelledby="t1 d1">
+  <title id="t1">40칸 직진 기차: 1호차부터 40호차까지 딱 한 번 통과</title>
+  <desc id="d1">요약 칸 30개와 정독 칸 10개가 1호차부터 40호차까지 한 줄로 이어진다. 4칸을 10바퀴 돌려쓰지 않고 40칸을 한 번씩 지나가며, 칸마다 다른 전문가 256명씩 총 10,240명이 있고, 안내원도 칸마다 별개로 40명이다.</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+    <rect x="1" y="1" width="718" height="970" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+
+    <text x="36" y="54" font-size="24" font-weight="700" fill="#0F172A">1호차부터 40호차까지, 딱 한 번 직진</text>
+
+    <!-- 오해 vs 실제 -->
+    <rect x="36" y="78" width="316" height="54" rx="10" fill="#FEF2F2" stroke="#FCA5A5"/>
+    <circle cx="64" cy="105" r="14" fill="#DC2626"/>
+    <path d="M58,99 L70,111 M70,99 L58,111" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+    <text x="88" y="112" font-size="19" fill="#991B1B">4칸을 10바퀴 돌려쓴다</text>
+
+    <rect x="368" y="78" width="316" height="54" rx="10" fill="#F0FDF4" stroke="#86EFAC"/>
+    <circle cx="396" cy="105" r="14" fill="#15803D"/>
+    <circle cx="396" cy="105" r="6.5" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+    <text x="420" y="112" font-size="19" fill="#14532D">40칸을 한 번씩 지난다</text>
+
+    <!-- 범례 -->
+    <rect x="46" y="154" width="20" height="20" rx="4" fill="#E0F2FE" stroke="#0284C7"/>
+    <text x="74" y="170" font-size="17" fill="#475569">요약 칸 (GDN)</text>
+    <rect x="236" y="154" width="20" height="20" rx="4" fill="#2563EB" stroke="#1D4ED8"/>
+    <text x="264" y="170" font-size="17" fill="#475569">정독 칸 (Attention)</text>
+
+    <!-- 1행: 1~4호차 -->
+    <rect x="46" y="192" width="136" height="82" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+    <text x="114" y="229" font-size="22" font-weight="700" fill="#0F172A" text-anchor="middle">1호차</text>
+    <text x="114" y="257" font-size="18" fill="#0369A1" text-anchor="middle">요약</text>
+    <rect x="210" y="192" width="136" height="82" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+    <text x="278" y="229" font-size="22" font-weight="700" fill="#0F172A" text-anchor="middle">2호차</text>
+    <text x="278" y="257" font-size="18" fill="#0369A1" text-anchor="middle">요약</text>
+    <rect x="374" y="192" width="136" height="82" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+    <text x="442" y="229" font-size="22" font-weight="700" fill="#0F172A" text-anchor="middle">3호차</text>
+    <text x="442" y="257" font-size="18" fill="#0369A1" text-anchor="middle">요약</text>
+    <rect x="538" y="192" width="136" height="82" rx="10" fill="#2563EB" stroke="#1D4ED8" stroke-width="1.5"/>
+    <text x="606" y="229" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">4호차</text>
+    <text x="606" y="257" font-size="18" fill="#DBEAFE" text-anchor="middle">정독</text>
+    <line x1="184" y1="233" x2="207" y2="233" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+    <line x1="348" y1="233" x2="371" y2="233" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+    <line x1="512" y1="233" x2="535" y2="233" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+
+    <!-- 줄바꿈 연결: 4호차 → 5호차 -->
+    <path d="M606,276 V311 H114 V345" fill="none" stroke="#475569" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+    <rect x="262" y="297" width="196" height="28" fill="#FFFFFF"/>
+    <text x="360" y="318" font-size="19" fill="#334155" text-anchor="middle">줄바꿈, 계속 앞으로</text>
+
+    <!-- 2행: 5~8호차 -->
+    <rect x="46" y="348" width="136" height="82" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+    <text x="114" y="385" font-size="22" font-weight="700" fill="#0F172A" text-anchor="middle">5호차</text>
+    <text x="114" y="413" font-size="18" fill="#0369A1" text-anchor="middle">요약</text>
+    <rect x="210" y="348" width="136" height="82" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+    <text x="278" y="385" font-size="22" font-weight="700" fill="#0F172A" text-anchor="middle">6호차</text>
+    <text x="278" y="413" font-size="18" fill="#0369A1" text-anchor="middle">요약</text>
+    <rect x="374" y="348" width="136" height="82" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+    <text x="442" y="385" font-size="22" font-weight="700" fill="#0F172A" text-anchor="middle">7호차</text>
+    <text x="442" y="413" font-size="18" fill="#0369A1" text-anchor="middle">요약</text>
+    <rect x="538" y="348" width="136" height="82" rx="10" fill="#2563EB" stroke="#1D4ED8" stroke-width="1.5"/>
+    <text x="606" y="385" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">8호차</text>
+    <text x="606" y="413" font-size="18" fill="#DBEAFE" text-anchor="middle">정독</text>
+    <line x1="184" y1="389" x2="207" y2="389" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+    <line x1="348" y1="389" x2="371" y2="389" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+    <line x1="512" y1="389" x2="535" y2="389" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+
+    <!-- 8호차 → 생략 구간 -->
+    <line x1="606" y1="432" x2="606" y2="474" stroke="#475569" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+
+    <!-- 생략 구간: 9~36호차 -->
+    <rect x="46" y="478" width="628" height="80" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <circle cx="76" cy="494" r="2.6" fill="#0F172A"/><circle cx="76" cy="502" r="2.6" fill="#0F172A"/><circle cx="76" cy="510" r="2.6" fill="#0F172A"/>
+    <text x="92" y="509" font-size="20" font-weight="700" fill="#0F172A">9~36호차 (28칸)</text>
+    <text x="70" y="540" font-size="18" fill="#475569">같은 ‘요약 3 + 정독 1’ 리듬 7세트, 부품은 칸마다 새것</text>
+
+    <!-- 생략 구간 → 37호차 -->
+    <line x1="114" y1="560" x2="114" y2="600" stroke="#475569" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+
+    <!-- 3행: 37~40호차 -->
+    <rect x="46" y="604" width="136" height="82" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+    <text x="114" y="641" font-size="22" font-weight="700" fill="#0F172A" text-anchor="middle">37호차</text>
+    <text x="114" y="669" font-size="18" fill="#0369A1" text-anchor="middle">요약</text>
+    <rect x="210" y="604" width="136" height="82" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+    <text x="278" y="641" font-size="22" font-weight="700" fill="#0F172A" text-anchor="middle">38호차</text>
+    <text x="278" y="669" font-size="18" fill="#0369A1" text-anchor="middle">요약</text>
+    <rect x="374" y="604" width="136" height="82" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+    <text x="442" y="641" font-size="22" font-weight="700" fill="#0F172A" text-anchor="middle">39호차</text>
+    <text x="442" y="669" font-size="18" fill="#0369A1" text-anchor="middle">요약</text>
+    <rect x="538" y="604" width="136" height="82" rx="10" fill="#2563EB" stroke="#1D4ED8" stroke-width="1.5"/>
+    <text x="606" y="641" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">40호차</text>
+    <text x="606" y="669" font-size="18" fill="#DBEAFE" text-anchor="middle">정독</text>
+    <line x1="184" y1="645" x2="207" y2="645" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+    <line x1="348" y1="645" x2="371" y2="645" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+    <line x1="512" y1="645" x2="535" y2="645" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+
+    <!-- 출력 -->
+    <line x1="606" y1="688" x2="606" y2="716" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+    <rect x="414" y="720" width="260" height="52" rx="26" fill="#0F172A"/>
+    <text x="544" y="753" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">다음 조각 1개 출력</text>
+    <text x="46" y="742" font-size="19" fill="#334155">조각 1개마다</text>
+    <text x="46" y="768" font-size="19" fill="#334155">40칸을 한 번 지난다</text>
+
+    <!-- 요약 배지 -->
+    <rect x="36" y="796" width="648" height="152" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="60" y="831" font-size="19" fill="#0F172A">요약 칸 <tspan font-weight="700">30</tspan> + 정독 칸 <tspan font-weight="700">10</tspan> = <tspan font-weight="700">40칸</tspan>, 전부 별개</text>
+    <text x="60" y="864" font-size="19" fill="#0F172A">칸마다 다른 전문가 <tspan font-weight="700">256명</tspan> × 40칸 = <tspan font-weight="700" fill="#2563EB">10,240명</tspan></text>
+    <text x="60" y="897" font-size="19" fill="#0F172A">칸마다 별개 안내원 <tspan font-weight="700">1명</tspan> × 40칸 = <tspan font-weight="700" fill="#2563EB">40명</tspan></text>
+    <text x="60" y="930" font-size="19" fill="#0F172A">두 번 쓰이는 부품: <tspan font-weight="700" fill="#15803D">0개</tspan></text>
+  </g>
+</svg>

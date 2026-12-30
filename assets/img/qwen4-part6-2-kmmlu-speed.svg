@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1518" width="720" height="1518" role="img" aria-labelledby="tp62 dp62">
+  <title id="tp62">강제 1회차에서는 AD-Q4-Quality가 615 대 639로 열세였지만 2회차에는 627 대 629로 비열세였고 생성 속도는 3.8%에서 9.6% 빨랐다</title>
+  <desc id="dp62">KMMLU 1,026문항 맞힌 개수. 강제 1회차 AD-Q4-Quality 615개(59.94%) 대 UD-Q4_K_XL 639개(62.28%), 차이 마이너스 2.34%p, p 0.0127로 열세. 강제 2회차 627개 대 629개, 마이너스 0.19%p, p 0.92로 비열세. 자유 1회차 615개 대 611개, 플러스 0.39%p, 자유 2회차 619개 대 611개, 플러스 0.78%p로 모두 비열세. 속도는 CLI 순수 생성 48.80 대 47.01 tok/s(+3.8%), 서버 채팅 생성 76.15 대 70.25(+8.4%), 36K 문맥 생성 70.65 대 64.45(+9.6%)이고 입력 처리는 9K와 36K 모두 차이가 0.4% 안쪽이다. 속도 측정 순서는 KMMLU 순서와 다르다.</desc>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+    <rect x="1" y="1" width="718" height="1516" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="36" y="54" font-size="24" font-weight="700" fill="#0F172A">강제 1회차 열세는 2회차에 재현되지 않았다</text>
+    <text x="36" y="84" font-size="17" fill="#475569">AD-Q4-Quality 대 UD-Q4_K_XL, 두 회차 점수와 속도</text>
+    <rect x="36" y="104" width="20.00" height="20" rx="4" fill="#0F766E"/>
+    <text x="64" y="121" font-size="18" font-weight="700" fill="#334155">AD-Q4-Quality</text>
+    <rect x="224" y="104" width="20.00" height="20" rx="4" fill="#475569"/>
+    <text x="252" y="121" font-size="18" font-weight="700" fill="#334155">UD-Q4_K_XL</text>
+    <line x1="36" y1="148" x2="684" y2="148" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="36" y="182" font-size="20" font-weight="700" fill="#0F172A">① KMMLU 1,026문항 맞힌 개수</text>
+    <rect x="36" y="200" width="648.00" height="150" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="52" y="230" font-size="18" font-weight="700" fill="#0F172A">강제 1회차(주 측정, 답 표지 뒤 한 칸)</text>
+    <rect x="598" y="244" width="70.00" height="30" rx="15" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5"/>
+    <text x="633.0" y="265" font-size="17" font-weight="700" fill="#B91C1C" text-anchor="middle">열세</text>
+    <text x="176" y="269" font-size="17" font-weight="700" fill="#334155" text-anchor="end">AD-Q4-Quality</text>
+    <rect x="190" y="248" width="227.78" height="28" fill="#0F766E"/>
+    <text x="425.8" y="269" font-size="17" font-weight="700" fill="#0F766E">615개</text>
+    <text x="176" y="305" font-size="17" font-weight="700" fill="#334155" text-anchor="end">UD-Q4_K_XL</text>
+    <rect x="190" y="284" width="236.67" height="28" fill="#475569"/>
+    <text x="434.7" y="305" font-size="17" font-weight="700" fill="#475569">639개</text>
+    <text x="52" y="338" font-size="16" fill="#475569">차이 −2.34%p, p 0.0127</text>
+    <rect x="36" y="362" width="648.00" height="150" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="52" y="392" font-size="18" font-weight="700" fill="#0F172A">강제 2회차</text>
+    <rect x="578" y="406" width="90.00" height="30" rx="15" fill="#F0FDFA" stroke="#99D5CF" stroke-width="1.5"/>
+    <text x="623.0" y="427" font-size="17" font-weight="700" fill="#0F766E" text-anchor="middle">비열세</text>
+    <text x="176" y="431" font-size="17" font-weight="700" fill="#334155" text-anchor="end">AD-Q4-Quality</text>
+    <rect x="190" y="410" width="232.22" height="28" fill="#0F766E"/>
+    <text x="430.2" y="431" font-size="17" font-weight="700" fill="#0F766E">627개</text>
+    <text x="176" y="467" font-size="17" font-weight="700" fill="#334155" text-anchor="end">UD-Q4_K_XL</text>
+    <rect x="190" y="446" width="232.96" height="28" fill="#475569"/>
+    <text x="431.0" y="467" font-size="17" font-weight="700" fill="#475569">629개</text>
+    <text x="52" y="500" font-size="16" fill="#475569">차이 −0.19%p, p 0.92</text>
+    <rect x="36" y="524" width="648.00" height="150" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="52" y="554" font-size="18" font-weight="700" fill="#0F172A">자유 1회차(부 측정, 최대 8토큰 생성)</text>
+    <rect x="578" y="568" width="90.00" height="30" rx="15" fill="#F0FDFA" stroke="#99D5CF" stroke-width="1.5"/>
+    <text x="623.0" y="589" font-size="17" font-weight="700" fill="#0F766E" text-anchor="middle">비열세</text>
+    <text x="176" y="593" font-size="17" font-weight="700" fill="#334155" text-anchor="end">AD-Q4-Quality</text>
+    <rect x="190" y="572" width="227.78" height="28" fill="#0F766E"/>
+    <text x="425.8" y="593" font-size="17" font-weight="700" fill="#0F766E">615개</text>
+    <text x="176" y="629" font-size="17" font-weight="700" fill="#334155" text-anchor="end">UD-Q4_K_XL</text>
+    <rect x="190" y="608" width="226.30" height="28" fill="#475569"/>
+    <text x="424.3" y="629" font-size="17" font-weight="700" fill="#475569">611개</text>
+    <text x="52" y="662" font-size="16" fill="#475569">차이 +0.39%p, p 0.78</text>
+    <rect x="36" y="686" width="648.00" height="150" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="52" y="716" font-size="18" font-weight="700" fill="#0F172A">자유 2회차</text>
+    <rect x="578" y="730" width="90.00" height="30" rx="15" fill="#F0FDFA" stroke="#99D5CF" stroke-width="1.5"/>
+    <text x="623.0" y="751" font-size="17" font-weight="700" fill="#0F766E" text-anchor="middle">비열세</text>
+    <text x="176" y="755" font-size="17" font-weight="700" fill="#334155" text-anchor="end">AD-Q4-Quality</text>
+    <rect x="190" y="734" width="229.26" height="28" fill="#0F766E"/>
+    <text x="427.3" y="755" font-size="17" font-weight="700" fill="#0F766E">619개</text>
+    <text x="176" y="791" font-size="17" font-weight="700" fill="#334155" text-anchor="end">UD-Q4_K_XL</text>
+    <rect x="190" y="770" width="226.30" height="28" fill="#475569"/>
+    <text x="424.3" y="791" font-size="17" font-weight="700" fill="#475569">611개</text>
+    <text x="52" y="824" font-size="16" fill="#475569">차이 +0.78%p, p 0.53</text>
+    <text x="52" y="870" font-size="16" fill="#475569">비열세는 동등이라는 뜻이 아니다</text>
+    <line x1="36" y1="896" x2="684" y2="896" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="36" y="930" font-size="20" font-weight="700" fill="#0F172A">② 속도, 높을수록 빠르다</text>
+    <text x="36" y="962" font-size="18" font-weight="700" fill="#0F172A">CLI 순수 생성 (tok/s)</text>
+    <rect x="592" y="940" width="92.00" height="30" rx="15" fill="#F0FDFA" stroke="#99D5CF" stroke-width="1.5"/>
+    <text x="638.0" y="961" font-size="17" font-weight="700" fill="#0F766E" text-anchor="middle">+3.8%</text>
+    <text x="176" y="995" font-size="17" font-weight="700" fill="#334155" text-anchor="end">AD-Q4-Quality</text>
+    <rect x="190" y="974" width="244.00" height="28" fill="#0F766E"/>
+    <text x="442.0" y="995" font-size="17" font-weight="700" fill="#0F766E">48.80</text>
+    <text x="176" y="1031" font-size="17" font-weight="700" fill="#334155" text-anchor="end">UD-Q4_K_XL</text>
+    <rect x="190" y="1010" width="235.05" height="28" fill="#475569"/>
+    <text x="433.0" y="1031" font-size="17" font-weight="700" fill="#475569">47.01</text>
+    <text x="36" y="1080" font-size="18" font-weight="700" fill="#0F172A">서버 채팅 생성 (tok/s)</text>
+    <rect x="592" y="1058" width="92.00" height="30" rx="15" fill="#F0FDFA" stroke="#99D5CF" stroke-width="1.5"/>
+    <text x="638.0" y="1079" font-size="17" font-weight="700" fill="#0F766E" text-anchor="middle">+8.4%</text>
+    <text x="176" y="1113" font-size="17" font-weight="700" fill="#334155" text-anchor="end">AD-Q4-Quality</text>
+    <rect x="190" y="1092" width="380.75" height="28" fill="#0F766E"/>
+    <text x="578.8" y="1113" font-size="17" font-weight="700" fill="#0F766E">76.15</text>
+    <text x="176" y="1149" font-size="17" font-weight="700" fill="#334155" text-anchor="end">UD-Q4_K_XL</text>
+    <rect x="190" y="1128" width="351.25" height="28" fill="#475569"/>
+    <text x="549.2" y="1149" font-size="17" font-weight="700" fill="#475569">70.25</text>
+    <text x="36" y="1198" font-size="18" font-weight="700" fill="#0F172A">36K 문맥 생성 (tok/s)</text>
+    <rect x="592" y="1176" width="92.00" height="30" rx="15" fill="#F0FDFA" stroke="#99D5CF" stroke-width="1.5"/>
+    <text x="638.0" y="1197" font-size="17" font-weight="700" fill="#0F766E" text-anchor="middle">+9.6%</text>
+    <text x="176" y="1231" font-size="17" font-weight="700" fill="#334155" text-anchor="end">AD-Q4-Quality</text>
+    <rect x="190" y="1210" width="353.25" height="28" fill="#0F766E"/>
+    <text x="551.2" y="1231" font-size="17" font-weight="700" fill="#0F766E">70.65</text>
+    <text x="176" y="1267" font-size="17" font-weight="700" fill="#334155" text-anchor="end">UD-Q4_K_XL</text>
+    <rect x="190" y="1246" width="322.25" height="28" fill="#475569"/>
+    <text x="520.2" y="1267" font-size="17" font-weight="700" fill="#475569">64.45</text>
+    <line x1="190" y1="1286" x2="590" y2="1286" stroke="#94A3B8" stroke-width="1.2"/>
+    <line x1="190.0" y1="1286" x2="190.0" y2="1292" stroke="#94A3B8" stroke-width="1.2"/>
+    <text x="190.0" y="1310" font-size="16" fill="#475569" text-anchor="middle">0</text>
+    <line x1="290.0" y1="1286" x2="290.0" y2="1292" stroke="#94A3B8" stroke-width="1.2"/>
+    <text x="290.0" y="1310" font-size="16" fill="#475569" text-anchor="middle">20</text>
+    <line x1="390.0" y1="1286" x2="390.0" y2="1292" stroke="#94A3B8" stroke-width="1.2"/>
+    <text x="390.0" y="1310" font-size="16" fill="#475569" text-anchor="middle">40</text>
+    <line x1="490.0" y1="1286" x2="490.0" y2="1292" stroke="#94A3B8" stroke-width="1.2"/>
+    <text x="490.0" y="1310" font-size="16" fill="#475569" text-anchor="middle">60</text>
+    <line x1="590.0" y1="1286" x2="590.0" y2="1292" stroke="#94A3B8" stroke-width="1.2"/>
+    <text x="590.0" y="1310" font-size="16" fill="#475569" text-anchor="middle">80</text>
+    <rect x="36" y="1342" width="648.00" height="140" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="56" y="1374" font-size="18" font-weight="700" fill="#0F172A">입력 처리 속도는 차이가 0.4% 안쪽</text>
+    <text x="56" y="1402" font-size="16" fill="#334155">9K 1,090 대 1,094 tok/s, 36K 1,213 대 1,216 tok/s</text>
+    <text x="56" y="1434" font-size="16" fill="#475569">속도는 UD-Q4_K_XL, AD-Q4-Quality 순서를 두 차례 반복했다.</text>
+    <text x="56" y="1458" font-size="16" fill="#475569">KMMLU는 AD-Q4-Quality를 먼저 돌려 순서가 다르다</text>
+  </g>
+</svg>

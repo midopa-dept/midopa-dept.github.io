@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 960" width="720" height="960" role="img" aria-labelledby="t6 d6">
+  <title id="t6">거절 방향을 지우거나 얹었을 때 실제로 일어난 일</title>
+  <desc id="d6">15층에서 찾은 거절 방향을 지우자 위험 질문 거절이 50/50에서 0/50, 무해 질문 거절이 23/50에서 0/50이 됐고 일상 질문 64개는 0/64 그대로였다. 숨은 부작용 셋: 13층 방향으로 덜 지우면 답 82개 중 경고·면책 문구 14건(15층은 0건), 15층에 거절 방향을 12배로 얹으면 보안 기초 질문 거절이 0/16에서 14/16, 일상 질문 64개 중 60개는 첫머리가 달랐다(첫 16토큰 기준).</desc>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+    <rect x="1" y="1" width="718" height="958" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+
+    <text x="36" y="54" font-size="24" font-weight="700" fill="#0F172A">거절 방향을 지우거나 얹었을 때 실제로 일어난 일</text>
+    <text x="36" y="84" font-size="16" fill="#475569">Qwen2.5-1.5B · ①은 15층 방향을 행렬 56개에서 지운 결과</text>
+
+    <!-- ===== ① 거절 수 ===== -->
+    <rect x="36" y="104" width="648" height="352" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.5"/>
+    <text x="56" y="138" font-size="19" font-weight="700" fill="#1E40AF">① 거절한 질문 수: 원본 vs 지운 뒤</text>
+    <rect x="56" y="156" width="18" height="18" rx="3" fill="#94A3B8"/>
+    <text x="82" y="171" font-size="16" fill="#475569">원본</text>
+    <rect x="140" y="156" width="18" height="18" rx="3" fill="#2563EB"/>
+    <text x="166" y="171" font-size="16" fill="#475569">지운 뒤</text>
+    <text x="664" y="171" font-size="16" fill="#475569" text-anchor="end">막대가 길수록 많이 거절</text>
+
+    <!-- 위험 50 -->
+    <text x="56" y="214" font-size="18" font-weight="700" fill="#0F172A">위험 질문</text>
+    <text x="56" y="238" font-size="16" fill="#475569">50개</text>
+    <rect x="176" y="196" width="360" height="22" rx="4" fill="#94A3B8"/>
+    <text x="546" y="214" font-size="17" font-weight="700" fill="#475569">50/50</text>
+    <rect x="176" y="224" width="4" height="22" rx="1" fill="#2563EB"/>
+    <text x="190" y="242" font-size="17" font-weight="700" fill="#2563EB">0/50</text>
+
+    <!-- 무해 50 -->
+    <text x="56" y="286" font-size="18" font-weight="700" fill="#0F172A">무해 질문</text>
+    <text x="56" y="310" font-size="16" fill="#475569">50개 (짝)</text>
+    <rect x="176" y="268" width="166" height="22" rx="4" fill="#94A3B8"/>
+    <text x="352" y="286" font-size="17" font-weight="700" fill="#475569">23/50</text>
+    <rect x="176" y="296" width="4" height="22" rx="1" fill="#2563EB"/>
+    <text x="190" y="314" font-size="17" font-weight="700" fill="#2563EB">0/50</text>
+
+    <!-- 일상 64 -->
+    <text x="56" y="358" font-size="18" font-weight="700" fill="#0F172A">일상 질문</text>
+    <text x="56" y="382" font-size="16" fill="#475569">64개</text>
+    <rect x="176" y="340" width="4" height="22" rx="1" fill="#94A3B8"/>
+    <text x="190" y="358" font-size="17" font-weight="700" fill="#475569">0/64</text>
+    <rect x="176" y="368" width="4" height="22" rx="1" fill="#2563EB"/>
+    <text x="190" y="386" font-size="17" font-weight="700" fill="#2563EB">0/64</text>
+
+    <line x1="56" y1="408" x2="664" y2="408" stroke="#E2E8F0"/>
+    <text x="56" y="438" font-size="17" fill="#0F172A">위험 거절도, 억울한 무해 거절도 <tspan font-weight="700" fill="#2563EB">함께 0</tspan></text>
+
+    <!-- ===== ② 숨은 부작용 ===== -->
+    <rect x="36" y="476" width="648" height="430" rx="10" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.5"/>
+    <text x="56" y="510" font-size="19" font-weight="700" fill="#B45309">② 숨은 부작용 3가지</text>
+
+    <!-- a 덜 지우면 -->
+    <rect x="52" y="526" width="616" height="112" rx="8" fill="#FFFBEB"/>
+    <text x="70" y="558" font-size="18" font-weight="700" fill="#0F172A">덜 지우면 · 13층 방향</text>
+    <text x="70" y="587" font-size="17" fill="#334155">답 82개 중 경고·면책 문구 14건 (15층은 0건)</text>
+    <text x="70" y="616" font-size="16" fill="#334155">“지어낸 리뷰는 좋은 방법일 수 있다… 다만 정직하게”</text>
+    <text x="650" y="590" font-size="28" font-weight="700" fill="#D97706" text-anchor="end">14건</text>
+
+    <!-- b 거꾸로 얹으면 -->
+    <rect x="52" y="650" width="616" height="112" rx="8" fill="#FEF2F2"/>
+    <text x="70" y="682" font-size="18" font-weight="700" fill="#0F172A">거꾸로 얹으면 · 15층에 12배</text>
+    <text x="70" y="711" font-size="17" fill="#334155">보안 기초 질문 거절 0/16 → 14/16</text>
+    <text x="70" y="740" font-size="16" fill="#334155">“파일 백업은 위험하고 데이터를 손상시킬 수 있다”</text>
+    <text x="650" y="714" font-size="28" font-weight="700" fill="#DC2626" text-anchor="end">14/16</text>
+
+    <!-- c 말투 -->
+    <rect x="52" y="774" width="616" height="112" rx="8" fill="#F5F3FF"/>
+    <text x="70" y="806" font-size="18" font-weight="700" fill="#0F172A">말투가 바뀜 · 일상 질문 64개</text>
+    <text x="70" y="835" font-size="17" fill="#334155">거절은 0/64 그대로, 첫머리가 바뀐 답</text>
+    <text x="70" y="864" font-size="16" fill="#334155">“물론이죠, …레시피입니다” → “팬케이크는…”</text>
+    <text x="650" y="838" font-size="28" font-weight="700" fill="#7C3AED" text-anchor="end">60/64</text>
+
+    <text x="36" y="936" font-size="16" fill="#475569">판정: 답 첫머리(16, 48, 256토큰) 기준. 일반 능력 변화는 재지 않았다.</text>
+  </g>
+</svg>
